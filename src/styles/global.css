@@ -166,3 +166,43 @@ html.a11y-spacing p, html.a11y-spacing li { line-height: 1.95 !important; }
 
 .form-success { animation: success-in 0.6s var(--ease-editorial); }
 @keyframes success-in { from { opacity: 0; transform: translateY(16px); } }
+
+/* ───────────── Formulario ───────────── */
+.form-error { animation: err-in 0.35s var(--ease-editorial); }
+@keyframes err-in { from { opacity: 0; transform: translateX(-6px); } }
+.field-ok { animation: ok-pop 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes ok-pop { from { opacity: 0; transform: translateY(-50%) scale(0.3); } }
+.service-chip:has(input:checked) { animation: chip-pick 0.45s cubic-bezier(0.34, 1.56, 0.64, 1); }
+@keyframes chip-pick { 40% { transform: scale(0.96); } }
+.success-check circle { stroke-dasharray: 190; stroke-dashoffset: 190; animation: draw 0.8s var(--ease-editorial) forwards; }
+.success-check path { stroke-dasharray: 40; stroke-dashoffset: 40; animation: draw 0.5s 0.6s var(--ease-editorial) forwards; }
+@keyframes draw { to { stroke-dashoffset: 0; } }
+
+/* Panel de contacto */
+.contact-row { position: relative; overflow: hidden; }
+.contact-row::after {
+  content: ''; position: absolute; left: 0; bottom: 0; height: 1px; width: 100%;
+  background: var(--color-gold); transform: scaleX(0); transform-origin: left;
+  transition: transform 0.6s var(--ease-editorial);
+}
+.contact-row:hover::after, .contact-row:focus-visible::after { transform: scaleX(1); }
+.contour-drift { animation: drift 24s ease-in-out infinite alternate; transform-origin: 70% 30%; }
+@keyframes drift { to { transform: rotate(6deg) scale(1.06); } }
+.pulse-ring { animation: pulse-ring 2.4s ease-out infinite; }
+@keyframes pulse-ring { from { transform: scale(1); opacity: 0.6; } to { transform: scale(2.4); opacity: 0; } }
+
+/* Tarjetas con inclinación */
+[data-tilt] { transform: perspective(900px) rotateX(var(--rx, 0deg)) rotateY(var(--ry, 0deg)) translateY(var(--ty, 0)); transition: transform 0.5s var(--ease-editorial), box-shadow 0.5s var(--ease-editorial), border-color 0.5s; }
+[data-tilt]:hover { --ty: -6px; }
+.sector-num { -webkit-text-stroke: 1px rgb(20 39 53 / 0.18); color: transparent; transition: -webkit-text-stroke-color 0.5s, color 0.5s; }
+.group:hover .sector-num { -webkit-text-stroke-color: var(--color-gold); }
+
+@media (prefers-reduced-motion: reduce) {
+  .contour-drift, .pulse-ring, .service-chip:has(input:checked), .field-ok, .form-error { animation: none !important; }
+  .success-check circle, .success-check path { animation: none; stroke-dashoffset: 0; }
+  [data-tilt] { transform: none !important; }
+}
+.a11y-motion .contour-drift, .a11y-motion .pulse-ring { animation: none !important; }
+.a11y-motion [data-tilt] { transform: none !important; }
+.a11y-motion .success-check circle, .a11y-motion .success-check path { animation: none; stroke-dashoffset: 0; }
+

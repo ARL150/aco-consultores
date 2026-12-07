@@ -3,53 +3,75 @@ import Icon from './Icon.astro';
 import ContactFormIsland from './islands/ContactFormIsland';
 import { site, addressLines, canShow, mapLinks } from '@/config/site';
 import { getLang, routes, serviceOptions, ui } from '@/i18n/ui';
+import { contourPaths } from '@/lib/contours';
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
-const { phone, email } = site.contact;
+const { phone, email, whatsapp } = site.contact;
+const waHref = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(t.whatsapp.message)}`;
+const rings = contourPaths({ cx: 420, cy: 80, rings: 11, minR: 20, maxR: 420, seed: 91069, squash: 0.7 });
+
+type Row = { icon: string; label: string; value: string; href: string; external?: boolean; pending?: boolean };
+const rows: Row[] = [];
+if (canShow(phone)) rows.push({ icon: 'Phone', label: t.contact.phone, value: phone.display, href: `tel:+${phone.value}`, pending: !phone.confirmed });
+if (canShow(email)) rows.push({ icon: 'Mail', label: t.contact.email, value: email.value, href: `mailto:${email.value}`, pending: !email.confirmed });
+if (canShow(whatsapp)) rows.push({ icon: 'MessageCircle', label: 'WhatsApp', value: t.contact.whatsapp, href: waHref, external: true, pending: !whatsapp.confirmed });
+rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join(', '), href: mapLinks.google, external: true });
 ---
-<section id="contacto" class="section" aria-labelledby="contact-title">
-  <div class="container-aco grid gap-14 lg:grid-cols-12 lg:gap-10">
-    <div class="lg:col-span-4">
+<section id="contacto" class="section relative overflow-clip" aria-labelledby="contact-title">
+  <div class="pointer-events-none absolute -right-40 top-20 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
+
+  <div class="container-aco">
+    <div class="max-w-3xl">
       <p class="eyebrow" data-reveal="fade">{t.contact.eyebrow}</p>
       <h2 id="contact-title" class="h-section mt-6" data-split>{t.contact.title}</h2>
       <p class="mt-6 text-lg leading-relaxed text-graphite" data-reveal>{t.contact.text}</p>
-
-      <dl class="mt-12 space-y-7 border-t border-navy/10 pt-8" data-reveal="stagger">
-        <div class="flex gap-4" data-reveal-item>
-          <dt><Icon name="MapPin" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.address}</span></dt>
-          <dd class="leading-relaxed text-graphite">
-            <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="hover:text-navy">
-              {addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}
-              <span class="sr-only">{t.contact.openMaps}</span>
-            </a>
-          </dd>
-        </div>
-        {canShow(phone) && (
-          <div class="flex gap-4" data-reveal-item>
-            <dt><Icon name="Phone" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.phone}</span></dt>
-            <dd>
-              <a href={`tel:+${phone.value}`} class="link-underline text-navy">{phone.display}</a>
-              {!phone.confirmed && <span class="pending-tag">{t.contact.pending}</span>}
-            </dd>
-          </div>
-        )}
-        {canShow(email) && (
-          <div class="flex gap-4" data-reveal-item>
-            <dt><Icon name="Mail" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.email}</span></dt>
-            <dd class="min-w-0">
-              <a href={`mailto:${email.value}`} class="link-underline break-all text-navy">{email.value}</a>
-              {!email.confirmed && <span class="pending-tag">{t.contact.pending}</span>}
-            </dd>
-          </div>
-        )}
-      </dl>
     </div>
 
-    <div class="lg:col-span-7 lg:col-start-6" data-reveal data-reveal-delay="0.1">
-      <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} />
-      <noscript>
-        <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
-      </noscript>
+    <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
+      <!-- Panel de contacto -->
+      <aside class="on-dark relative overflow-hidden rounded-[2px] bg-navy p-8 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
+        <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
+        </svg>
+
+        <div class="relative">
+          <span class="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold text-navy-900">
+            <span class="pulse-ring absolute inset-0 rounded-full border border-gold" aria-hidden="true"></span>
+            <Icon name="Headset" size={20} />
+          </span>
+          <p class="mt-8 font-serif text-[1.9rem] leading-tight text-paper">{t.contact.panelTitle}</p>
+
+          <ul class="mt-8 border-t border-paper/10" data-reveal="stagger">
+            {rows.map((r) => (
+              <li data-reveal-item>
+                <a
+                  href={r.href}
+                  {...(r.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})}
+                  class="contact-row group flex items-center gap-4 border-b border-paper/10 py-5"
+                >
+                  <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold transition-[background-color,color,border-color,transform] duration-500 ease-editorial group-hover:rotate-[-8deg] group-hover:border-gold group-hover:bg-gold group-hover:text-navy-900">
+                    <Icon name={r.icon} size={17} />
+                  </span>
+                  <span class="min-w-0 flex-1">
+                    <span class="block text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-paper/50">{r.label}</span>
+                    <span class="mt-1 block text-[0.95rem] text-paper [overflow-wrap:anywhere]">{r.value}</span>
+                    {r.pending && <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.14em] text-gold/80">{t.contact.pending}</span>}
+                  </span>
+                  <Icon name="ArrowUpRight" size={16} class="shrink-0 text-paper/35 transition-[color,transform] duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
+                  {r.external && <span class="sr-only">{t.footer.newTab}</span>}
+                </a>
+              </li>
+            ))}
+          </ul>
+        </div>
+      </aside>
+
+      <div class="lg:col-span-8" data-reveal data-reveal-delay="0.1">
+        <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} />
+        <noscript>
+          <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
+        </noscript>
+      </div>
     </div>
   </div>
 </section>

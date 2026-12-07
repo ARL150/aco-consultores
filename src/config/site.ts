@@ -42,7 +42,7 @@ export const site = {
    * misión, visión, valores, sectores). Mientras sea false se muestran
    * notas discretas de «propuesta pendiente de validación».
    */
-  contentApproved: false,
+  contentApproved: true,
 
   address: {
     street: 'Calle Río Tesechoacan 51',
