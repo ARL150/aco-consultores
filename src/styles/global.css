@@ -87,8 +87,8 @@
   .btn-primary { @apply bg-navy text-paper hover:bg-navy-700 hover:shadow-[0_10px_30px_-12px_rgb(20_39_53/0.55)]; }
   .btn-light { @apply bg-paper text-navy hover:bg-white; }
   .btn-gold { @apply bg-gold text-navy-900 hover:bg-[#c6ab7a]; }
-  .btn-ghost { @apply border border-navy/20 text-navy hover:border-navy hover:bg-navy hover:text-paper; }
-  .btn-ghost-light { @apply border border-paper/25 text-paper hover:border-paper hover:bg-paper hover:text-navy; }
+  .btn-ghost { @apply border border-navy/20 bg-transparent text-navy hover:border-navy hover:bg-navy/[0.06] hover:shadow-[inset_0_0_0_1px_var(--color-navy)]; }
+  .btn-ghost-light { @apply border border-paper/25 text-paper hover:border-paper hover:bg-paper/10; }
 
   .link-underline {
     background: linear-gradient(currentColor, currentColor) 0 100% / 0 1px no-repeat;
