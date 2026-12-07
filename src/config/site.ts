@@ -69,17 +69,17 @@ export const site = {
   },
 
   contact: {
-    /** Teléfono histórico: PENDIENTE DE CONFIRMACIÓN. Formato E.164 sin «+». */
-    phone: { value: '522282243637', display: '228 224 3637', confirmed: false },
-    /** Correo histórico: PENDIENTE DE CONFIRMACIÓN. */
-    email: { value: 'vargasrubin@hotmail.com', confirmed: false } satisfies ConfirmableValue,
+    /** Teléfono de contacto. Formato E.164 sin «+». */
+    phone: { value: '522282243637', display: '228 224 3637', confirmed: true },
+    /** Correo de contacto. */
+    email: { value: 'vargasrubin@hotmail.com', confirmed: true } satisfies ConfirmableValue,
     /**
      * WhatsApp: solo se activa si el cliente confirma que el número tiene WhatsApp.
      * 228 224 3637 parece una línea fija de Xalapa; no se asume que tenga WhatsApp.
      */
     whatsapp: {
       number: '522282243637',
-      confirmed: false,
+      confirmed: true,
       // El mensaje predeterminado está en src/i18n/ui.ts (whatsapp.message), en ambos idiomas.
     },
   },

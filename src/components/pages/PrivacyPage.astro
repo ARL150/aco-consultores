@@ -1,59 +1,149 @@
 ---
 import MainLayout from '@/layouts/MainLayout.astro';
-import { site, fullAddress, reviewMode } from '@/config/site';
-import { getLang, ui } from '@/i18n/ui';
+import Icon from '@/components/Icon.astro';
+import { site, fullAddress, addressLines, mapLinks } from '@/config/site';
+import { getLang, sectionHref, ui } from '@/i18n/ui';
+import { contourPaths } from '@/lib/contours';
+
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang].privacy;
-const { email } = site.contact;
 const owner = site.privacyOwner ?? site.name;
-const arcoChannel = email.confirmed
-  ? (lang === 'es' ? `en el correo ${email.value}` : `at ${email.value}`)
-  : (lang === 'es' ? 'en el domicilio indicado' : 'at the address above');
+const { email } = site.contact;
+const channelEs = email.confirmed ? `al correo electrónico ${email.value} o en el domicilio señalado` : 'en el domicilio señalado, o mediante el formulario de contacto de este sitio';
+const channelEn = email.confirmed ? `to ${email.value} or at the address above` : 'at the address above, or through the contact form on this website';
+const rings = contourPaths({ cx: 1100, cy: 120, rings: 10, minR: 30, maxR: 460, seed: 7, squash: 0.55 });
+
+type Section = { id: string; title: string; body: string[]; list?: string[] };
+
+const sections: Section[] = lang === 'es'
+  ? [
+      { id: 'responsable', title: 'Identidad y domicilio del responsable', body: [`<strong>${owner}</strong>, con domicilio en ${fullAddress}, es responsable del uso y protección de los datos personales que usted nos proporcione, en términos de la Ley Federal de Protección de Datos Personales en Posesión de los Particulares y demás normativa aplicable.`] },
+      { id: 'datos', title: 'Datos personales que recabamos', body: ['Recabamos únicamente los datos que usted nos proporciona de forma directa y voluntaria a través del formulario de contacto:'], list: ['Nombre completo.', 'Empresa u organización (opcional).', 'Correo electrónico.', 'Número telefónico.', 'Servicio de interés y el contenido de su mensaje.'] },
+      { id: 'sensibles', title: 'Datos personales sensibles', body: ['No solicitamos ni tratamos datos personales sensibles. Le pedimos no incluirlos en su mensaje.'] },
+      { id: 'finalidades', title: 'Finalidades del tratamiento', body: ['Sus datos se utilizan exclusivamente para las siguientes finalidades, necesarias para atender su solicitud:'], list: ['Responder su solicitud de información o asesoría.', 'Contactarle por correo electrónico, teléfono o el medio que usted indique.', 'Dar seguimiento a la conversación que usted inicie.'] },
+      { id: 'secundarias', title: 'Finalidades secundarias', body: ['No utilizamos sus datos con fines publicitarios, de mercadotecnia o prospección comercial, ni para elaborar perfiles. Tampoco los vendemos ni los cedemos.'] },
+      { id: 'transferencias', title: 'Encargados y transferencias', body: ['Para recibir los mensajes del formulario utilizamos el servicio Formspree, que actúa como encargado del tratamiento y procesa la información únicamente para entregarnos su mensaje.', 'No realizamos transferencias de sus datos a terceros, salvo aquellas previstas por la ley o requeridas por autoridad competente.'] },
+      { id: 'arco', title: 'Derechos ARCO y revocación del consentimiento', body: [`Usted tiene derecho a <strong>Acceder</strong> a sus datos, <strong>Rectificarlos</strong> si son inexactos, <strong>Cancelarlos</strong> cuando considere que no se requieren para las finalidades señaladas y <strong>Oponerse</strong> a su tratamiento. También puede revocar en cualquier momento el consentimiento otorgado.`, `Para ejercer estos derechos, envíe su solicitud ${channelEs}, indicando su nombre, un medio para comunicarle la respuesta, una descripción clara de los datos y del derecho que desea ejercer, y un documento que acredite su identidad. Daremos respuesta en los plazos que establece la ley.`] },
+      { id: 'limitar', title: 'Limitación del uso o divulgación', body: ['Puede solicitar en cualquier momento que limitemos el uso o divulgación de sus datos personales por el mismo medio señalado para el ejercicio de los derechos ARCO.'] },
+      { id: 'tecnologias', title: 'Tecnologías de rastreo y servicios externos', body: ['Este sitio no utiliza cookies propias de rastreo ni herramientas de analítica publicitaria.', 'Las preferencias de accesibilidad que usted elija (tamaño de texto, contraste, etc.) se guardan únicamente en su dispositivo, mediante el almacenamiento local del navegador, y nunca se envían a un servidor.', 'El mapa de ubicación se carga desde Google Maps. Al visualizarlo, su navegador se conecta con ese servicio, que puede registrar datos técnicos como su dirección IP conforme a sus propias políticas de privacidad.'] },
+      { id: 'cambios', title: 'Cambios al aviso de privacidad', body: ['Este aviso puede modificarse para atender cambios legales, de nuestros servicios o de nuestras prácticas de privacidad. Cualquier modificación se publicará en esta misma página, indicando la fecha de la última actualización.'] },
+    ]
+  : [
+      { id: 'responsable', title: 'Identity and address of the data controller', body: [`<strong>${owner}</strong>, located at ${fullAddress}, is responsible for the use and protection of the personal data you provide, under Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties and other applicable regulations.`] },
+      { id: 'datos', title: 'Personal data we collect', body: ['We only collect the data you provide directly and voluntarily through the contact form:'], list: ['Full name.', 'Company or organization (optional).', 'Email address.', 'Phone number.', 'Service of interest and the content of your message.'] },
+      { id: 'sensibles', title: 'Sensitive personal data', body: ['We do not request or process sensitive personal data. Please do not include it in your message.'] },
+      { id: 'finalidades', title: 'Purposes of processing', body: ['Your data is used exclusively for the following purposes, which are necessary to respond to your request:'], list: ['Responding to your request for information or advice.', 'Contacting you by email, phone or the means you indicate.', 'Following up on the conversation you start.'] },
+      { id: 'secundarias', title: 'Secondary purposes', body: ['We do not use your data for advertising, marketing or sales prospecting, nor to build profiles. We do not sell or share it.'] },
+      { id: 'transferencias', title: 'Processors and transfers', body: ['To receive form messages we use Formspree, which acts as a data processor and handles the information solely to deliver your message to us.', 'We do not transfer your data to third parties, except as required by law or by a competent authority.'] },
+      { id: 'arco', title: 'ARCO rights and withdrawal of consent', body: ['You have the right to <strong>Access</strong> your data, <strong>Rectify</strong> it if inaccurate, <strong>Cancel</strong> it when you consider it is no longer needed for the stated purposes, and <strong>Object</strong> to its processing. You may also withdraw your consent at any time.', `To exercise these rights, send your request ${channelEn}, including your name, a means to receive our response, a clear description of the data and the right you wish to exercise, and a document proving your identity. We will respond within the time limits set by law.`] },
+      { id: 'limitar', title: 'Limiting use or disclosure', body: ['You may ask us at any time to limit the use or disclosure of your personal data through the same means described for exercising ARCO rights.'] },
+      { id: 'tecnologias', title: 'Tracking technologies and external services', body: ['This website does not use its own tracking cookies or advertising analytics tools.', 'The accessibility preferences you choose (text size, contrast, etc.) are stored only on your device, using the browser’s local storage, and are never sent to a server.', 'The location map is loaded from Google Maps. When displayed, your browser connects to that service, which may log technical data such as your IP address under its own privacy policies.'] },
+      { id: 'cambios', title: 'Changes to this privacy notice', body: ['This notice may be updated to reflect legal changes or changes to our services or privacy practices. Any update will be published on this page, together with the date of the latest revision.'] },
+    ];
+
+const updated = lang === 'es' ? '7 de diciembre de 2026' : 'December 7, 2026';
+const L = lang === 'es'
+  ? { updated: 'Última actualización', toc: 'Contenido', contact: '¿Dudas sobre tus datos?', contactText: 'Escríbenos y atenderemos tu solicitud.', contactBtn: 'Ir al formulario', address: 'Domicilio', lead: `Este aviso explica qué datos personales recaba ${site.name} a través de este sitio, para qué los utiliza y cómo puedes ejercer tus derechos.`, top: 'Volver al inicio del aviso', print: 'Imprimir' }
+  : { updated: 'Last updated', toc: 'Contents', contact: 'Questions about your data?', contactText: 'Write to us and we will handle your request.', contactBtn: 'Go to the form', address: 'Address', lead: `This notice explains what personal data ${site.name} collects through this website, why it is used and how you can exercise your rights.`, top: 'Back to the top of the notice', print: 'Print' };
 ---
 <MainLayout title={t.title} description={t.description} route="privacy">
-  <article class="container-aco max-w-3xl py-20 sm:py-28">
-    <p class="eyebrow">{t.eyebrow}</p>
-    <h1 class="h-section mt-6">{t.title}</h1>
-    {reviewMode && <p class="draft-note mt-6 !rounded-lg !py-2">{t.draft}</p>}
-
-    <div class="mt-12 space-y-6 text-[1.02rem] leading-relaxed text-graphite [&_h2]:mt-12 [&_h2]:text-2xl">
-      {lang === 'es' ? (
-        <>
-          <p><strong class="text-navy">{owner}</strong>, con domicilio en {fullAddress}, es responsable del tratamiento de los datos personales que nos proporcione, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
-          <h2>Datos que recabamos</h2>
-          <p>A través del formulario de contacto recabamos: nombre completo, empresa u organización, correo electrónico, teléfono, servicio de interés y el contenido de su mensaje. No solicitamos datos personales sensibles.</p>
-          <h2>Finalidades</h2>
-          <p>Utilizamos sus datos únicamente para atender su solicitud de información, comunicarnos con usted y dar seguimiento a la conversación que usted inicie. No los utilizamos con fines publicitarios ni los vendemos.</p>
-          <h2>Transferencias y encargados</h2>
-          <p>Para recibir los mensajes del formulario utilizamos el servicio Formspree, que actúa como encargado del tratamiento. Sus datos no se transfieren a terceros con fines distintos a los descritos, salvo las excepciones previstas por la ley.</p>
-          <h2>Derechos ARCO</h2>
-          <p>Usted puede acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales, así como revocar su consentimiento, mediante solicitud dirigida al responsable {arcoChannel}.</p>
-          <h2>Mapa y servicios externos</h2>
-          <p>El mapa de este sitio se carga desde Google Maps. Al visualizarlo, su navegador se conecta con ese servicio, que puede registrar datos técnicos como su dirección IP conforme a sus propias políticas.</p>
-          <h2>Preferencias de accesibilidad</h2>
-          <p>Las opciones de accesibilidad que elija se guardan solo en su dispositivo (almacenamiento local del navegador) y no se envían a ningún servidor.</p>
-          <h2>Cambios a este aviso</h2>
-          <p>Cualquier modificación a este aviso de privacidad se publicará en esta misma página.</p>
-        </>
-      ) : (
-        <>
-          <p><strong class="text-navy">{owner}</strong>, located at {fullAddress}, is responsible for the processing of the personal data you provide, in accordance with Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties.</p>
-          <h2>Data we collect</h2>
-          <p>Through the contact form we collect: full name, company or organization, email, phone number, service of interest and the content of your message. We do not request sensitive personal data.</p>
-          <h2>Purposes</h2>
-          <p>We use your data only to respond to your information request, contact you and follow up on the conversation you start. We do not use it for advertising and we do not sell it.</p>
-          <h2>Transfers and processors</h2>
-          <p>To receive form messages we use Formspree, which acts as a data processor. Your data is not transferred to third parties for purposes other than those described, except as required by law.</p>
-          <h2>ARCO rights</h2>
-          <p>You may access, rectify, cancel or object to the processing of your personal data, and revoke your consent, by sending a request to the data controller {arcoChannel}.</p>
-          <h2>Map and external services</h2>
-          <p>The map on this site is loaded from Google Maps. When displayed, your browser connects to that service, which may log technical data such as your IP address under its own policies.</p>
-          <h2>Accessibility preferences</h2>
-          <p>The accessibility options you choose are stored only on your device (browser local storage) and are never sent to any server.</p>
-          <h2>Changes to this notice</h2>
-          <p>Any changes to this privacy notice will be published on this page.</p>
-        </>
-      )}
+  <!-- Encabezado -->
+  <header class="on-dark relative -mt-[4.75rem] overflow-hidden bg-navy pb-16 pt-40 text-paper sm:pb-20 sm:pt-44" id="aviso-top">
+    <svg viewBox="0 0 1400 360" preserveAspectRatio="xMidYMid slice" class="pointer-events-none absolute inset-0 h-full w-full" aria-hidden="true" data-draw>
+      {rings.map((d, i) => <path d={d} fill="none" stroke={i === 6 ? '#B79B69' : '#F8F7F4'} stroke-opacity={i === 6 ? 0.55 : 0.07} />)}
+    </svg>
+    <div class="container-aco relative">
+      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+      <h1 class="mt-6 font-serif text-[2.6rem] leading-[1.05] !text-paper sm:text-6xl lg:text-7xl" style="font-weight:450" data-split>{t.title}</h1>
+      <p class="mt-6 max-w-2xl text-lg leading-relaxed text-paper/70" data-reveal>{L.lead}</p>
+      <div class="mt-10 flex flex-wrap items-center gap-x-8 gap-y-3 text-sm text-paper/60" data-reveal="fade" data-reveal-delay="0.2">
+        <span class="inline-flex items-center gap-2"><Icon name="CalendarCheck" size={16} class="text-gold" />{L.updated}: <time datetime="2026-12-07" class="text-paper">{updated}</time></span>
+        <span class="inline-flex items-center gap-2"><Icon name="ShieldCheck" size={16} class="text-gold" />LFPDPPP</span>
+        <button type="button" onclick="window.print()" class="inline-flex items-center gap-2 rounded-full border border-paper/20 px-4 py-1.5 text-paper/80 transition-colors hover:border-paper hover:text-paper print:hidden">
+          <Icon name="Printer" size={15} />{L.print}
+        </button>
+      </div>
     </div>
-  </article>
+  </header>
+
+  <div class="container-aco grid gap-12 py-16 sm:py-20 lg:grid-cols-12 lg:gap-10">
+    <!-- Índice -->
+    <aside class="lg:col-span-4 xl:col-span-3 print:hidden">
+      <nav aria-label={L.toc} class="lg:sticky lg:top-28">
+        <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{L.toc}</p>
+        <ol class="mt-5 space-y-1 border-l border-navy/10">
+          {sections.map((s, i) => (
+            <li>
+              <a href={`#${s.id}`} data-toc={s.id} class="toc-link -ml-px flex gap-3 border-l-2 border-transparent py-2 pl-4 text-sm leading-snug text-graphite-500 transition-colors duration-300 hover:text-navy">
+                <span class="font-serif text-xs tabular-nums text-gold-ink">{String(i + 1).padStart(2, '0')}</span>
+                <span>{s.title}</span>
+              </a>
+            </li>
+          ))}
+        </ol>
+
+        <div class="mt-10 hidden rounded-[2px] border border-navy/10 bg-paper p-6 lg:block">
+          <p class="font-serif text-xl text-navy">{L.contact}</p>
+          <p class="mt-2 text-sm leading-relaxed text-graphite-500">{L.contactText}</p>
+          <a href={sectionHref(lang, 'contacto')} class="btn btn-primary mt-5 min-h-10 w-full px-5 text-sm">
+            {L.contactBtn}<Icon name="ArrowRight" size={15} class="arrow" />
+          </a>
+        </div>
+      </nav>
+    </aside>
+
+    <!-- Contenido -->
+    <article class="lg:col-span-8 xl:col-span-8 xl:col-start-5">
+      {sections.map((s, i) => (
+        <section id={s.id} class="privacy-section scroll-mt-28 border-b border-navy/10 py-10 first:pt-0 last:border-0" aria-labelledby={`${s.id}-title`} data-reveal>
+          <div class="flex items-baseline gap-5">
+            <span class="font-serif text-3xl leading-none text-gold sm:text-4xl" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            <h2 id={`${s.id}-title`} class="font-serif text-[1.6rem] leading-tight sm:text-[2rem]">{s.title}</h2>
+          </div>
+          <div class="mt-5 space-y-4 text-[1.04rem] leading-[1.8] text-graphite sm:pl-[3.75rem]">
+            {s.body.map((p) => <p set:html={p} />)}
+            {s.list && (
+              <ul class="space-y-2.5 pt-1">
+                {s.list.map((li) => (
+                  <li class="flex gap-3"><Icon name="Check" size={18} class="mt-1 shrink-0 text-gold-ink" /><span>{li}</span></li>
+                ))}
+              </ul>
+            )}
+            {s.id === 'responsable' && (
+              <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="mt-2 flex items-start gap-4 rounded-[2px] border border-navy/10 bg-stone/50 p-5 transition-colors hover:border-navy/25">
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-gold"><Icon name="MapPin" size={17} /></span>
+                <span>
+                  <span class="block text-xs font-semibold uppercase tracking-[0.2em] text-gold-ink">{L.address}</span>
+                  <span class="mt-1 block font-serif text-lg leading-snug text-navy">{addressLines.map((l, j) => <>{l}{j < addressLines.length - 1 && <br />}</>)}</span>
+                </span>
+              </a>
+            )}
+          </div>
+        </section>
+      ))}
+
+      <a href="#aviso-top" class="mt-6 inline-flex items-center gap-2 text-sm font-semibold text-navy print:hidden">
+        <Icon name="ArrowUp" size={16} /><span class="link-underline">{L.top}</span>
+      </a>
+    </article>
+  </div>
 </MainLayout>
+
+<style>
+  .toc-link[aria-current='true'] { border-left-color: var(--color-gold); color: var(--color-navy); font-weight: 600; }
+  .privacy-section :global(strong) { color: var(--color-navy); font-weight: 650; }
+</style>
+
+<script>
+  const links = [...document.querySelectorAll<HTMLAnchorElement>('[data-toc]')];
+  const io = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((e) => {
+        if (!e.isIntersecting) return;
+        links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.toc === e.target.id)));
+      });
+    },
+    { rootMargin: '-30% 0px -60% 0px' },
+  );
+  links.forEach((l) => { const s = document.getElementById(l.dataset.toc!); if (s) io.observe(s); });
+</script>

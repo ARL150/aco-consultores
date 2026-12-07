@@ -1,76 +1,125 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { site, navIds, serviceIcons, addressLines, canShow, mapLinks, reviewMode, type ServiceSlug } from '@/config/site';
+import { site, navIds, serviceIcons, addressLines, canShow, mapLinks, type ServiceSlug } from '@/config/site';
 import { getLang, routes, sectionHref, ui } from '@/i18n/ui';
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
+const f = t.footer;
 const { phone, email, whatsapp } = site.contact;
 const waHref = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(t.whatsapp.message)}`;
 const year = 2026;
 ---
-<footer class="on-dark relative overflow-hidden bg-navy-900 text-paper/75">
-  <div class="container-aco grid gap-12 py-16 sm:py-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
-    <div class="lg:col-span-4">
-      <a href={routes.home[lang]} aria-label={t.header.home}><Logo tone="light" size="md" /></a>
-      <p class="mt-6 max-w-xs text-sm leading-relaxed">{t.footer.text}</p>
+<footer class="on-dark relative overflow-hidden bg-navy-900 text-paper/70">
+  <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-gold/[0.06] blur-3xl" aria-hidden="true"></div>
+  <!-- Llamado a la acción -->
+  <div class="container-aco">
+    <div class="flex flex-col gap-8 border-b border-paper/10 py-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
+      <div>
+        <Logo tone="light" size="md" />
+        <p class="mt-8 max-w-xl font-serif text-[2rem] leading-[1.1] text-paper sm:text-5xl" style="font-weight:450">{f.ctaTitle}</p>
+      </div>
+      <a href={sectionHref(lang, 'contacto')} class="btn btn-gold group/cta w-full gap-3 py-0 pl-7 pr-2 sm:w-auto">
+        {f.ctaButton}
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-gold transition-transform duration-500 ease-editorial group-hover/cta:rotate-[-45deg]">
+          <Icon name="ArrowRight" size={16} />
+        </span>
+      </a>
+    </div>
+  </div>
+
+  <!-- Columnas -->
+  <div class="container-aco grid gap-10 pb-16 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-3">
+      <p class="max-w-xs text-sm leading-relaxed">{f.text}</p>
+      <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="group mt-6 inline-flex items-start gap-3 text-sm leading-relaxed transition-colors hover:text-paper">
+        <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold transition-colors group-hover:border-gold"><Icon name="MapPin" size={16} /></span>
+        <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {f.mapsTab}</span></span>
+      </a>
     </div>
 
-    <nav class="lg:col-span-2" aria-label={t.footer.navLabel}>
-      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.nav}</h2>
+    <nav class="lg:col-span-2 lg:col-start-5" aria-label={f.navLabel}>
+      <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.nav}</h2>
       <ul class="mt-5 space-y-2.5 text-sm">
-        {navIds.map((id) => <li><a href={sectionHref(lang, id)} class="link-underline hover:text-paper">{t.nav[id]}</a></li>)}
+        {navIds.map((id) => <li><a href={sectionHref(lang, id)} class="link-underline transition-colors hover:text-paper">{t.nav[id]}</a></li>)}
       </ul>
     </nav>
 
     <div class="lg:col-span-3">
-      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.services}</h2>
+      <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.services}</h2>
       <ul class="mt-5 space-y-2.5 text-sm">
-        {(Object.keys(serviceIcons) as ServiceSlug[]).map((s) => <li><a href={sectionHref(lang, 'servicios')} class="link-underline hover:text-paper">{t.services.items[s].title}</a></li>)}
+        {(Object.keys(serviceIcons) as ServiceSlug[]).map((s) => <li><a href={sectionHref(lang, 'servicios')} class="link-underline transition-colors hover:text-paper">{t.services.items[s].title}</a></li>)}
       </ul>
     </div>
 
     <div class="lg:col-span-3">
-      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.contact}</h2>
-      <address class="mt-5 space-y-4 text-sm not-italic leading-relaxed">
-        <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="flex gap-3 hover:text-paper">
-          <Icon name="MapPin" size={16} class="mt-1 shrink-0 text-gold" />
-          <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {t.footer.mapsTab}</span></span>
-        </a>
+      <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.contact}</h2>
+      <ul class="mt-5 space-y-3 text-sm">
         {canShow(phone) && (
-          <a href={`tel:+${phone.value}`} class="flex flex-wrap items-center gap-x-3 gap-y-1 hover:text-paper">
-            <Icon name="Phone" size={16} class="shrink-0 text-gold" />{phone.display}
-            {!phone.confirmed && <span class="pending-tag !ml-0">{t.contact.pending}</span>}
-          </a>
+          <li>
+            <a href={`tel:+${phone.value}`} class="inline-flex items-center gap-2.5 transition-colors hover:text-paper">
+              <Icon name="Phone" size={15} class="text-gold" />{phone.display}
+            </a>
+            {!phone.confirmed && <span class="pending-dot">{t.contact.pending}</span>}
+          </li>
         )}
         {canShow(email) && (
-          <a href={`mailto:${email.value}`} class="flex items-start gap-3 hover:text-paper">
-            <Icon name="Mail" size={16} class="mt-0.5 shrink-0 text-gold" />
-            <span class="min-w-0"><span class="break-all">{email.value}</span>
-            {!email.confirmed && <span class="pending-tag !ml-0 mt-1.5 !block w-fit">{t.contact.pending}</span>}</span>
-          </a>
+          <li class="min-w-0">
+            <a href={`mailto:${email.value}`} class="inline-flex items-center gap-2.5 [overflow-wrap:anywhere] transition-colors hover:text-paper">
+              <Icon name="Mail" size={15} class="shrink-0 text-gold" />{email.value}
+            </a>
+            {!email.confirmed && <span class="pending-dot">{t.contact.pending}</span>}
+          </li>
         )}
         {canShow(whatsapp) && (
-          <a href={waHref} target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center gap-x-3 gap-y-1 hover:text-paper">
-            <Icon name="MessageCircle" size={16} class="shrink-0 text-gold" />WhatsApp
-            {!whatsapp.confirmed && <span class="pending-tag !ml-0">{t.contact.pending}</span>}
-            <span class="sr-only">{t.footer.newTab}</span>
-          </a>
+          <li>
+            <a href={waHref} target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-2.5 transition-colors hover:text-paper">
+              <Icon name="MessageCircle" size={15} class="text-gold" />WhatsApp<span class="sr-only"> {f.newTab}</span>
+            </a>
+            {!whatsapp.confirmed && <span class="pending-dot">{t.contact.pending}</span>}
+          </li>
         )}
-      </address>
+      </ul>
     </div>
   </div>
 
-  <!-- Marca de agua editorial -->
-  <p class="pointer-events-none select-none text-center font-serif text-[22vw] leading-[0.75] text-paper/[0.035] lg:text-[16rem]" aria-hidden="true">ACO</p>
+  <!-- Barra inferior -->
+  <div class="relative border-t border-paper/10 bg-navy-900">
+    <div class="container-aco flex flex-col items-center gap-5 pb-28 pt-8 text-xs sm:pb-8 md:flex-row md:justify-between md:px-24 lg:px-28">
+      <p class="order-3 text-center md:order-1 md:text-left">© {year} {site.name}. {f.rights}</p>
 
-  <div class="border-t border-paper/10">
-    <div class="container-aco flex flex-col gap-4 py-7 pl-20 pr-24 text-xs sm:flex-row sm:items-center sm:justify-between sm:pl-24 sm:pr-28">
-      <p>© {year} {site.name}. {t.footer.rights}</p>
-      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
-        <a href={routes.privacy[lang]} class="link-underline hover:text-paper">{t.footer.privacy}</a>
-        {site.logoIsProvisional && reviewMode && <span class="text-paper/45">{t.footer.provisional}</span>}
-      </div>
+      <a
+        href="https://www.softnext.tech/"
+        target="_blank"
+        rel="noopener"
+        aria-label={f.madeByLabel}
+        class="softnext group order-1 inline-flex items-center gap-3 rounded-full border border-paper/10 bg-paper/[0.03] py-1.5 pl-1.5 pr-4 transition-[border-color,background-color] duration-500 hover:border-[#7c5cff]/60 hover:bg-paper/[0.06] md:order-2"
+      >
+        <picture class="relative">
+          <source srcset="/images/softnext-logo.webp" type="image/webp" />
+          <img src="/images/softnext-logo.png" alt="" width="28" height="28" loading="lazy" decoding="async" class="h-7 w-7 rounded-[8px] transition-transform duration-500 ease-editorial group-hover:rotate-[-8deg] group-hover:scale-110" />
+        </picture>
+        <span class="text-paper/55">{f.madeBy}</span>
+        <strong class="softnext-name font-semibold tracking-wide text-paper">Softnext</strong>
+        <Icon name="ArrowUpRight" size={14} class="text-paper/40 transition-[color,transform] duration-300 group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-paper" />
+      </a>
+
+      <a href={routes.privacy[lang]} class="link-underline order-2 transition-colors hover:text-paper md:order-3">{f.privacy}</a>
     </div>
   </div>
 </footer>
+
+<style>
+  @reference '../styles/global.css';
+
+  .softnext:hover .softnext-name {
+    background: linear-gradient(90deg, #5ab3ff, #7c5cff, #c35cff);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+  .pending-dot {
+    @apply mt-1 ml-[1.6rem] flex items-center gap-1.5 text-[0.65rem] font-semibold uppercase tracking-[0.14em] text-gold/80;
+  }
+  .pending-dot::before { content: ''; @apply h-1 w-1 rounded-full bg-gold; }
+</style>
