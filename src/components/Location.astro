@@ -70,7 +70,7 @@ const facts = [
 
       <!-- Tarjeta de dirección: flota sobre el mapa en escritorio, debajo en móvil -->
       <address class="not-italic">
-        <div class="relative z-20 mx-3 -mt-10 flex flex-col overflow-hidden rounded-[2px] border border-paper/60 bg-paper/95 p-7 shadow-[0_30px_60px_-30px_rgb(20_39_53/0.5)] backdrop-blur-md sm:mx-6 lg:absolute lg:bottom-6 lg:left-6 lg:top-6 lg:m-0 lg:w-[24rem] lg:p-8">
+        <div class="relative z-20 mx-3 -mt-10 flex flex-col overflow-hidden rounded-[2px] border border-paper/60 bg-paper/95 p-6 shadow-[0_30px_60px_-30px_rgb(20_39_53/0.5)] backdrop-blur-md sm:mx-6 lg:absolute lg:bottom-6 lg:left-6 lg:top-6 lg:m-0 lg:w-[24rem] lg:p-8">
           <span class="absolute inset-y-0 left-0 w-[3px] bg-gold" aria-hidden="true"></span>
           <div class="flex items-center gap-3">
             <span class="relative inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
@@ -104,7 +104,7 @@ const facts = [
             <ul class="mt-3 grid grid-cols-3 gap-2">
               {apps.map((b) => (
                 <li>
-                  <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.label} ${t.newTab}`} class="group/app flex flex-col items-center gap-1.5 rounded-[2px] border border-navy/15 bg-white/70 px-1 py-3 text-center text-[0.72rem] font-semibold text-navy transition-[border-color,background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-white hover:shadow-[0_14px_30px_-20px_rgb(20_39_53/0.5)]">
+                  <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.label} ${t.newTab}`} class="group/app flex flex-col items-center gap-1.5 rounded-[2px] border border-navy/15 bg-white/70 whitespace-nowrap px-1 py-3 text-center text-[0.68rem] font-semibold sm:text-[0.72rem] text-navy transition-[border-color,background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-white hover:shadow-[0_14px_30px_-20px_rgb(20_39_53/0.5)]">
                     <span class="inline-flex h-8 w-8 items-center justify-center rounded-full bg-navy/5 text-gold-ink transition-colors duration-300 group-hover/app:bg-navy group-hover/app:text-gold"><Icon name={b.icon} size={15} /></span>
                     {b.short}
                   </a>
@@ -117,7 +117,7 @@ const facts = [
     </div>
 
     <!-- Datos de la dirección -->
-    <dl class="mt-10 grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-navy/10 bg-navy/10 lg:grid-cols-4" data-reveal="stagger">
+    <dl class="mt-10 hidden gap-px sm:grid sm:grid-cols-2 overflow-hidden rounded-[2px] border border-navy/10 bg-navy/10 lg:grid-cols-4" data-reveal="stagger">
       {facts.map((f) => (
         <div class="group flex items-center gap-4 bg-paper p-5 transition-colors duration-500 hover:bg-white sm:p-6" data-reveal-item>
           <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/15 text-gold-ink transition-[background-color,color,border-color,transform] duration-500 ease-editorial group-hover:rotate-[-10deg] group-hover:border-navy group-hover:bg-navy group-hover:text-gold">

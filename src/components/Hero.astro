@@ -7,10 +7,14 @@ import { emphasize, getLang, sectionHref, ui } from '@/i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang].hero;
-const steps = ui[lang].method.steps;
+const method = ui[lang].method;
+const steps = method.steps;
+const stepIcons = ['Search', 'ChartLine', 'Route', 'RefreshCcw'];
+const badge = `${t.eyebrow} · Xalapa · `.toUpperCase();
 const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, seed: 91069, squash: 0.78 });
 ---
-<section id="inicio" class="relative -mt-20 overflow-hidden pt-20" aria-labelledby="hero-title">
+<section id="inicio" class="relative -mt-20 overflow-hidden pt-20" aria-labelledby="hero-title" data-hero>
+  <div class="hero-glow pointer-events-none absolute inset-0 -z-10" aria-hidden="true"></div>
   <!-- Retícula editorial de fondo -->
   <div class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
     <div class="container-aco grid h-full grid-cols-4 lg:grid-cols-12">
@@ -23,7 +27,15 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
 
   <div class="container-aco grid items-center gap-14 pb-14 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-16">
     <div class="lg:col-span-7 xl:col-span-8">
-      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+      <p class="inline-flex items-center gap-3 whitespace-nowrap rounded-full border border-navy/10 bg-white/60 py-2 pl-3 pr-4 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-navy shadow-[0_10px_30px_-20px_rgb(20_39_53/0.4)] backdrop-blur" data-reveal="fade">
+        <span class="relative flex h-2 w-2">
+          <span class="pulse-ring absolute inset-0 rounded-full bg-gold"></span>
+          <span class="relative h-2 w-2 rounded-full bg-gold"></span>
+        </span>
+        {t.eyebrow}
+        <span class="hidden h-3 w-px bg-navy/20 sm:block" aria-hidden="true"></span>
+        <span class="hidden text-graphite-500 sm:inline">Xalapa, Ver.</span>
+      </p>
 
       <h1 id="hero-title" class="h-display mt-8">
         {t.lines.map((line, i) => (
@@ -36,9 +48,11 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
       <p class="lead mt-8 max-w-xl" data-reveal data-reveal-delay="0.45">{t.lead}</p>
 
       <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" data-reveal data-reveal-delay="0.6">
-        <a href={sectionHref(lang, 'servicios')} class="btn btn-primary">
+        <a href={sectionHref(lang, 'servicios')} class="btn btn-primary group/hp gap-3 py-0 pl-7 pr-2">
           {t.primary}
-          <Icon name="ArrowRight" size={17} class="arrow" />
+          <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-500 ease-editorial group-hover/hp:rotate-[-45deg]">
+            <Icon name="ArrowRight" size={16} />
+          </span>
         </a>
         <a href={sectionHref(lang, 'contacto')} class="btn btn-ghost">{t.secondary}</a>
       </div>
@@ -49,7 +63,37 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
     <div class="relative lg:col-span-5 xl:col-span-4" data-reveal="fade" data-reveal-delay="0.2">
       <div class="relative" data-parallax="-40">
         <span class="pointer-events-none absolute -bottom-4 -left-4 hidden h-2/3 w-2/3 border border-gold/50 sm:block" aria-hidden="true"></span>
-        <figure class="on-dark grain relative aspect-[4/5] overflow-hidden rounded-[2px] bg-navy sm:aspect-[16/11] lg:aspect-[4/5]">
+        <!-- Sello giratorio -->
+        <div class="pointer-events-none absolute -right-8 top-[34%] z-20 hidden h-28 w-28 sm:block" aria-hidden="true">
+          <svg viewBox="0 0 120 120" class="hero-badge h-full w-full">
+            <defs><path id="hero-badge-circle" d="M60 60 m-44 0 a44 44 0 1 1 88 0 a44 44 0 1 1 -88 0" /></defs>
+            <circle cx="60" cy="60" r="58" fill="#F8F7F4" />
+            <text class="fill-navy text-[8.5px] font-semibold tracking-[0.24em]"><textPath href="#hero-badge-circle" textLength="274" lengthAdjust="spacing">{badge}</textPath></text>
+          </svg>
+          <span class="absolute inset-0 m-auto inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-gold"><Icon name="ArrowUpRight" size={18} /></span>
+        </div>
+
+        <!-- Tarjeta de etapas -->
+        <div class="hero-steps absolute -left-6 bottom-28 z-20 hidden w-60 overflow-hidden rounded-[2px] border border-navy/10 bg-paper/95 p-4 shadow-[0_30px_60px_-30px_rgb(20_39_53/0.6)] backdrop-blur sm:block lg:-left-10" aria-hidden="true">
+          <div class="flex items-center gap-3">
+            <span class="relative inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-navy text-gold">
+              {stepIcons.map((ic, i) => <span class="hero-step-icon absolute inset-0 flex items-center justify-center" data-i={i}><Icon name={ic} size={17} /></span>)}
+            </span>
+            <div class="relative h-10 flex-1 overflow-hidden">
+              {steps.map((st, i) => (
+                <div class="hero-step absolute inset-0 flex flex-col justify-center" data-i={i}>
+                  <span class="text-[0.6rem] font-semibold uppercase tracking-[0.22em] text-gold-ink">{method.stage} {String(i + 1).padStart(2, '0')}</span>
+                  <span class="font-serif text-lg leading-tight text-navy">{st.title}</span>
+                </div>
+              ))}
+            </div>
+          </div>
+          <div class="mt-3 flex gap-1">
+            {steps.map((_, i) => <span class="hero-step-bar h-0.5 flex-1 rounded-full bg-navy/10" data-i={i}></span>)}
+          </div>
+        </div>
+
+        <figure data-tilt data-spotlight class="on-dark grain relative aspect-[4/5] overflow-hidden rounded-[2px] bg-navy sm:aspect-[16/11] lg:aspect-[4/5]">
           {heroImage ? (
             <Picture src={heroImage.src} alt={heroImage.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
           ) : (
@@ -96,7 +140,39 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
 </section>
 
 <style>
-  #hero-title :global(em) { color: var(--color-navy-600); }
+  #hero-title :global(em) {
+    color: var(--color-navy-600);
+    background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C80 4 200 2 297 9' fill='none' stroke='%23B79B69' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 96% / 100% 0.22em;
+    padding-bottom: 0.04em;
+  }
+  .hero-glow {
+    background: radial-gradient(600px circle at var(--gx, 70%) var(--gy, 30%), rgb(183 155 105 / 0.12), transparent 60%);
+    transition: background 0.2s;
+  }
+  .hero-badge { animation: hero-spin 20s linear infinite; }
+  @keyframes hero-spin { to { transform: rotate(360deg); } }
+
+  .hero-step { opacity: 0; transform: translateY(100%); transition: opacity 0.5s, transform 0.6s var(--ease-editorial); }
+  .hero-step[data-on='true'] { opacity: 1; transform: none; }
+  .hero-step[data-past='true'] { transform: translateY(-100%); }
+  .hero-step-icon { opacity: 0; transform: scale(0.4) rotate(-40deg); transition: opacity 0.4s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
+  .hero-step-icon[data-on='true'] { opacity: 1; transform: none; }
+  .hero-step-bar { position: relative; overflow: hidden; }
+  .hero-step-bar::after { content: ''; position: absolute; inset: 0; background: var(--color-gold); transform: scaleX(0); transform-origin: left; }
+  .hero-step-bar[data-done='true']::after { transform: scaleX(1); }
+  .hero-step-bar[data-on='true']::after { animation: hero-bar 3s linear forwards; }
+  @keyframes hero-bar { to { transform: scaleX(1); } }
+  .hero-steps { animation: hero-float 6s ease-in-out infinite; }
+  @keyframes hero-float { 50% { transform: translateY(-8px); } }
+
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.a11y-motion)) #hero-title :global(em) { background-size: 0% 0.22em; animation: hero-underline 1s var(--ease-editorial) 1.1s forwards; }
+  }
+  @keyframes hero-underline { to { background-size: 100% 0.22em; } }
+  @media (prefers-reduced-motion: reduce) {
+    .hero-badge, .hero-steps { animation: none; }
+  }
+  :global(.a11y-motion) .hero-badge, :global(.a11y-motion) .hero-steps { animation: none; }
   @media (prefers-reduced-motion: no-preference) {
     :global(html:not(.a11y-motion)) .hero-line {
       transform: translateY(105%);
@@ -108,3 +184,33 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
   @keyframes rise { to { transform: translateY(0); } }
   @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
 </style>
+
+<script>
+  const hero = document.querySelector<HTMLElement>('[data-hero]');
+  if (hero) {
+    const reduce = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+    // Brillo que sigue al cursor
+    const glow = hero.querySelector<HTMLElement>('.hero-glow');
+    if (glow && matchMedia('(pointer: fine)').matches) {
+      hero.addEventListener('pointermove', (e) => {
+        if (reduce()) return;
+        const r = hero.getBoundingClientRect();
+        glow.style.setProperty('--gx', `${((e.clientX - r.left) / r.width) * 100}%`);
+        glow.style.setProperty('--gy', `${((e.clientY - r.top) / r.height) * 100}%`);
+      });
+    }
+    // Tarjeta de etapas que rota sola
+    const groups = ['.hero-step', '.hero-step-icon', '.hero-step-bar'].map((q) => [...hero.querySelectorAll<HTMLElement>(q)]);
+    const n = groups[0]!.length;
+    let i = 0;
+    const show = () => {
+      groups.forEach((g) => g.forEach((el, j) => {
+        el.dataset.on = String(j === i);
+        el.dataset.past = String(j < i);
+        el.dataset.done = String(j < i);
+      }));
+    };
+    show();
+    if (n) setInterval(() => { if (!document.hidden) { i = (i + 1) % n; show(); } }, 3000);
+  }
+</script>

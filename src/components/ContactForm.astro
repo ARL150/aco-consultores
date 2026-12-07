@@ -67,7 +67,7 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
       </aside>
 
       <div class="lg:col-span-8" data-reveal data-reveal-delay="0.1">
-        <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} />
+        <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} whatsapp={canShow(whatsapp) ? whatsapp.number : undefined} email={canShow(email) ? email.value : undefined} />
         <noscript>
           <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
         </noscript>

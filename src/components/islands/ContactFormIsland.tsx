@@ -9,6 +9,8 @@ import {
   CircleHelp,
   Compass,
   LoaderCircle,
+  Mail,
+  MessageCircle,
   Network,
   Target,
   Workflow,
@@ -22,6 +24,9 @@ interface Props {
   lang: Lang;
   t: Dict['form'];
   privacyHref: string;
+  /** Respaldo si el envío automático no está disponible. */
+  whatsapp?: string;
+  email?: string;
 }
 
 type Status = 'idle' | 'sending' | 'success' | 'error';
@@ -33,7 +38,7 @@ const serviceIcons: LucideIcon[] = [Compass, Building2, ChartPie, CalendarRange,
 const REQUIRED: Key[] = ['name', 'email', 'phone', 'service', 'message'];
 const MAX_MSG = 3000;
 
-export default function ContactFormIsland({ services, lang, t, privacyHref }: Props) {
+export default function ContactFormIsland({ services, lang, t, privacyHref, whatsapp, email }: Props) {
   const fields: { key: Key; label: string; type?: string; autoComplete?: string; optional?: boolean; inputMode?: 'tel' | 'email' }[] = [
     { key: 'name', label: t.name, autoComplete: 'name' },
     { key: 'company', label: t.company, autoComplete: 'organization', optional: true },
@@ -48,6 +53,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
   const [touched, setTouched] = useState<Partial<Record<Key, boolean>>>({});
   const [status, setStatus] = useState<Status>('idle');
   const [serverError, setServerError] = useState('');
+  const [fallback, setFallback] = useState(false);
 
   const id = (k: string) => `${uid}-${k}`;
 
@@ -91,6 +97,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
 
     setStatus('sending');
     setServerError('');
+    setFallback(false);
     try {
       const res = await fetch('/api/contact', {
         method: 'POST',
@@ -105,6 +112,12 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
         requestAnimationFrame(() => statusRef.current?.focus());
         return;
       }
+      if (res.status === 503 && (whatsapp || email)) {
+        setFallback(true);
+        setStatus('error');
+        requestAnimationFrame(() => statusRef.current?.focus());
+        return;
+      }
       if (data.errors) setErrors(data.errors);
       setServerError(data.error ?? t.generic);
       setStatus('error');
@@ -114,6 +127,19 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
     }
     requestAnimationFrame(() => statusRef.current?.focus());
   }
+
+  const summary = () =>
+    [
+      `${t.lblName}: ${values.name}`,
+      values.company && `${t.lblCompany}: ${values.company}`,
+      `${t.lblEmail}: ${values.email}`,
+      `${t.lblPhone}: ${values.phone}`,
+      `${t.lblService}: ${values.service}`,
+      '',
+      values.message,
+    ]
+      .filter((l): l is string => typeof l === 'string')
+      .join('\n');
 
   const ErrorText = ({ k }: { k: Key }) =>
     errors[k] ? (
@@ -320,7 +346,25 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
       </div>
 
       <div ref={statusRef} tabIndex={-1} aria-live="assertive" className="outline-none">
-        {status === 'error' && serverError && (
+        {status === 'error' && fallback && (
+          <div role="alert" className="form-error mt-6 rounded-[2px] border border-gold/40 bg-gold/[0.08] p-5">
+            <p className="font-serif text-xl text-navy">{t.fallbackTitle}</p>
+            <p className="mt-1.5 text-sm leading-relaxed text-graphite-500">{t.fallbackText}</p>
+            <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
+              {whatsapp && (
+                <a href={`https://wa.me/${whatsapp}?text=${encodeURIComponent(summary())}`} target="_blank" rel="noopener noreferrer" className="btn btn-primary gap-2.5">
+                  <MessageCircle size={17} aria-hidden="true" /> {t.viaWhatsapp}
+                </a>
+              )}
+              {email && (
+                <a href={`mailto:${email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(summary())}`} className="btn btn-ghost gap-2.5">
+                  <Mail size={17} aria-hidden="true" /> {t.viaEmail}
+                </a>
+              )}
+            </div>
+          </div>
+        )}
+        {status === 'error' && !fallback && serverError && (
           <p role="alert" className="form-error mt-6 flex items-start gap-2 rounded-[2px] border border-[#a33a2b]/30 bg-[#a33a2b]/5 p-4 text-sm text-[#7d2a1f]">
             <CircleAlert size={18} className="mt-px shrink-0" aria-hidden="true" />
             {serverError}
