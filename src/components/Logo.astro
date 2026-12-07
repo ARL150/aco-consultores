@@ -1,0 +1,22 @@
+---
+/**
+ * IDENTIFICADOR TIPOGRÁFICO PROVISIONAL — no es el logotipo oficial de ACO Consultores.
+ * Sustituir por el logotipo del cliente cuando esté disponible (ver site.logoIsProvisional).
+ */
+interface Props {
+  tone?: 'dark' | 'light';
+  size?: 'sm' | 'md' | 'lg';
+  class?: string;
+}
+const { tone = 'dark', size = 'md', class: className = '' } = Astro.props;
+const sizes = { sm: 'text-[1.35rem]', md: 'text-[1.6rem]', lg: 'text-[2.4rem]' };
+const ink = tone === 'dark' ? 'text-navy' : 'text-paper';
+---
+<span class:list={['inline-flex items-center gap-3 leading-none select-none', ink, className]}>
+  <span class:list={['font-serif font-medium tracking-[0.08em]', sizes[size]]} aria-hidden="true">
+    A<span class="relative">C<span class="absolute -bottom-1 left-1/2 h-[2px] w-[0.55em] -translate-x-1/2 bg-gold"></span></span>O
+  </span>
+  <span class="h-6 w-px bg-current opacity-25" aria-hidden="true"></span>
+  <span class="text-[0.62rem] font-semibold uppercase tracking-[0.34em] opacity-80" aria-hidden="true">Consultores</span>
+  <span class="sr-only">ACO Consultores</span>
+</span>

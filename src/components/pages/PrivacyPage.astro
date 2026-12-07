@@ -1,0 +1,59 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import { site, fullAddress, reviewMode } from '@/config/site';
+import { getLang, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].privacy;
+const { email } = site.contact;
+const owner = site.privacyOwner ?? site.name;
+const arcoChannel = email.confirmed
+  ? (lang === 'es' ? `en el correo ${email.value}` : `at ${email.value}`)
+  : (lang === 'es' ? 'en el domicilio indicado' : 'at the address above');
+---
+<MainLayout title={t.title} description={t.description} route="privacy">
+  <article class="container-aco max-w-3xl py-20 sm:py-28">
+    <p class="eyebrow">{t.eyebrow}</p>
+    <h1 class="h-section mt-6">{t.title}</h1>
+    {reviewMode && <p class="draft-note mt-6 !rounded-lg !py-2">{t.draft}</p>}
+
+    <div class="mt-12 space-y-6 text-[1.02rem] leading-relaxed text-graphite [&_h2]:mt-12 [&_h2]:text-2xl">
+      {lang === 'es' ? (
+        <>
+          <p><strong class="text-navy">{owner}</strong>, con domicilio en {fullAddress}, es responsable del tratamiento de los datos personales que nos proporcione, conforme a la Ley Federal de Protección de Datos Personales en Posesión de los Particulares.</p>
+          <h2>Datos que recabamos</h2>
+          <p>A través del formulario de contacto recabamos: nombre completo, empresa u organización, correo electrónico, teléfono, servicio de interés y el contenido de su mensaje. No solicitamos datos personales sensibles.</p>
+          <h2>Finalidades</h2>
+          <p>Utilizamos sus datos únicamente para atender su solicitud de información, comunicarnos con usted y dar seguimiento a la conversación que usted inicie. No los utilizamos con fines publicitarios ni los vendemos.</p>
+          <h2>Transferencias y encargados</h2>
+          <p>Para recibir los mensajes del formulario utilizamos el servicio Formspree, que actúa como encargado del tratamiento. Sus datos no se transfieren a terceros con fines distintos a los descritos, salvo las excepciones previstas por la ley.</p>
+          <h2>Derechos ARCO</h2>
+          <p>Usted puede acceder, rectificar, cancelar u oponerse al tratamiento de sus datos personales, así como revocar su consentimiento, mediante solicitud dirigida al responsable {arcoChannel}.</p>
+          <h2>Mapa y servicios externos</h2>
+          <p>El mapa de este sitio se carga desde Google Maps. Al visualizarlo, su navegador se conecta con ese servicio, que puede registrar datos técnicos como su dirección IP conforme a sus propias políticas.</p>
+          <h2>Preferencias de accesibilidad</h2>
+          <p>Las opciones de accesibilidad que elija se guardan solo en su dispositivo (almacenamiento local del navegador) y no se envían a ningún servidor.</p>
+          <h2>Cambios a este aviso</h2>
+          <p>Cualquier modificación a este aviso de privacidad se publicará en esta misma página.</p>
+        </>
+      ) : (
+        <>
+          <p><strong class="text-navy">{owner}</strong>, located at {fullAddress}, is responsible for the processing of the personal data you provide, in accordance with Mexico’s Federal Law on the Protection of Personal Data Held by Private Parties.</p>
+          <h2>Data we collect</h2>
+          <p>Through the contact form we collect: full name, company or organization, email, phone number, service of interest and the content of your message. We do not request sensitive personal data.</p>
+          <h2>Purposes</h2>
+          <p>We use your data only to respond to your information request, contact you and follow up on the conversation you start. We do not use it for advertising and we do not sell it.</p>
+          <h2>Transfers and processors</h2>
+          <p>To receive form messages we use Formspree, which acts as a data processor. Your data is not transferred to third parties for purposes other than those described, except as required by law.</p>
+          <h2>ARCO rights</h2>
+          <p>You may access, rectify, cancel or object to the processing of your personal data, and revoke your consent, by sending a request to the data controller {arcoChannel}.</p>
+          <h2>Map and external services</h2>
+          <p>The map on this site is loaded from Google Maps. When displayed, your browser connects to that service, which may log technical data such as your IP address under its own policies.</p>
+          <h2>Accessibility preferences</h2>
+          <p>The accessibility options you choose are stored only on your device (browser local storage) and are never sent to any server.</p>
+          <h2>Changes to this notice</h2>
+          <p>Any changes to this privacy notice will be published on this page.</p>
+        </>
+      )}
+    </div>
+  </article>
+</MainLayout>

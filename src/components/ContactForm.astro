@@ -1,0 +1,55 @@
+---
+import Icon from './Icon.astro';
+import ContactFormIsland from './islands/ContactFormIsland';
+import { site, addressLines, canShow, mapLinks } from '@/config/site';
+import { getLang, routes, serviceOptions, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { phone, email } = site.contact;
+---
+<section id="contacto" class="section" aria-labelledby="contact-title">
+  <div class="container-aco grid gap-14 lg:grid-cols-12 lg:gap-10">
+    <div class="lg:col-span-4">
+      <p class="eyebrow" data-reveal="fade">{t.contact.eyebrow}</p>
+      <h2 id="contact-title" class="h-section mt-6" data-split>{t.contact.title}</h2>
+      <p class="mt-6 text-lg leading-relaxed text-graphite" data-reveal>{t.contact.text}</p>
+
+      <dl class="mt-12 space-y-7 border-t border-navy/10 pt-8" data-reveal="stagger">
+        <div class="flex gap-4" data-reveal-item>
+          <dt><Icon name="MapPin" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.address}</span></dt>
+          <dd class="leading-relaxed text-graphite">
+            <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="hover:text-navy">
+              {addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}
+              <span class="sr-only">{t.contact.openMaps}</span>
+            </a>
+          </dd>
+        </div>
+        {canShow(phone) && (
+          <div class="flex gap-4" data-reveal-item>
+            <dt><Icon name="Phone" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.phone}</span></dt>
+            <dd>
+              <a href={`tel:+${phone.value}`} class="link-underline text-navy">{phone.display}</a>
+              {!phone.confirmed && <span class="pending-tag">{t.contact.pending}</span>}
+            </dd>
+          </div>
+        )}
+        {canShow(email) && (
+          <div class="flex gap-4" data-reveal-item>
+            <dt><Icon name="Mail" size={20} class="mt-0.5 text-gold-ink" /><span class="sr-only">{t.contact.email}</span></dt>
+            <dd class="min-w-0">
+              <a href={`mailto:${email.value}`} class="link-underline break-all text-navy">{email.value}</a>
+              {!email.confirmed && <span class="pending-tag">{t.contact.pending}</span>}
+            </dd>
+          </div>
+        )}
+      </dl>
+    </div>
+
+    <div class="lg:col-span-7 lg:col-start-6" data-reveal data-reveal-delay="0.1">
+      <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} />
+      <noscript>
+        <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
+      </noscript>
+    </div>
+  </div>
+</section>

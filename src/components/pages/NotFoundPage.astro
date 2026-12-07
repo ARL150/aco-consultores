@@ -1,0 +1,18 @@
+---
+import MainLayout from '@/layouts/MainLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { getLang, routes, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+---
+<MainLayout title={t.notFound.title} noindex route="home">
+  <section class="container-aco flex min-h-[70vh] flex-col items-start justify-center py-24">
+    <p class="eyebrow">Error 404</p>
+    <h1 class="h-section mt-6 max-w-2xl">{t.notFound.heading}</h1>
+    <p class="lead mt-6 max-w-lg">{t.notFound.text}</p>
+    <div class="mt-10 flex flex-wrap gap-3">
+      <a href={routes.home[lang]} class="btn btn-primary"><Icon name="ArrowLeft" size={17} /> {t.notFound.home}</a>
+      <a href={sectionHref(lang, 'contacto')} class="btn btn-ghost">{t.nav.contacto}</a>
+    </div>
+  </section>
+</MainLayout>

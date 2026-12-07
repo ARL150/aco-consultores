@@ -1,0 +1,36 @@
+---
+/** Resultado de envíos del formulario sin JavaScript. */
+import MainLayout from '@/layouts/MainLayout.astro';
+import Icon from '@/components/Icon.astro';
+import { getLang, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].request;
+---
+<MainLayout title={t.title} noindex route="request">
+  <section class="container-aco flex min-h-[60vh] max-w-3xl flex-col items-start justify-center py-24">
+    <div data-estado="ok" hidden>
+      <p class="eyebrow">{t.okEyebrow}</p>
+      <h1 class="h-section mt-6">{t.okTitle}</h1>
+      <p class="lead mt-6">{t.okText}</p>
+    </div>
+    <div data-estado="invalido" hidden>
+      <p class="eyebrow">{t.invalidEyebrow}</p>
+      <h1 class="h-section mt-6">{t.invalidTitle}</h1>
+      <p class="lead mt-6">{t.invalidText}</p>
+    </div>
+    <div data-estado="error">
+      <p class="eyebrow">{t.errorEyebrow}</p>
+      <h1 class="h-section mt-6">{t.errorTitle}</h1>
+      <p class="lead mt-6">{t.errorText}</p>
+    </div>
+    <a href={sectionHref(lang, 'contacto')} class="btn btn-primary mt-10"><Icon name="ArrowLeft" size={17} /> {t.back}</a>
+  </section>
+  <script is:inline>
+    (function () {
+      var e = new URLSearchParams(location.search).get('estado');
+      if (e !== 'ok' && e !== 'invalido') return;
+      document.querySelector('[data-estado="error"]').hidden = true;
+      document.querySelector('[data-estado="' + e + '"]').hidden = false;
+    })();
+  </script>
+</MainLayout>

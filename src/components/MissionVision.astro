@@ -1,0 +1,37 @@
+---
+import { site } from '@/config/site';
+import { useT } from '@/i18n/ui';
+const t = useT(Astro.currentLocale).identity;
+---
+<section id="filosofia" class="section" aria-labelledby="identity-title">
+  <div class="container-aco">
+    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+      <div>
+        <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+        <h2 id="identity-title" class="h-section mt-6" data-split>{t.title}</h2>
+      </div>
+      {!site.contentApproved && <p class="draft-note self-start sm:self-auto" data-reveal="fade">{t.draft}</p>}
+    </div>
+
+    <div class="mt-16 grid gap-px overflow-hidden rounded-[2px] border border-navy/10 bg-navy/10 lg:grid-cols-2" data-reveal="stagger">
+      {[{ label: t.missionLabel, text: t.mission, n: 'I' }, { label: t.visionLabel, text: t.vision, n: 'II' }].map((b) => (
+        <article class="relative bg-paper p-8 sm:p-12" data-reveal-item data-spotlight>
+          <div class="flex items-center justify-between">
+            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{b.label}</p>
+            <span class="font-serif text-sm text-navy/30" aria-hidden="true">{b.n}</span>
+          </div>
+          <p class="mt-6 font-serif text-[1.35rem] leading-[1.5] text-navy sm:text-[1.6rem]">{b.text}</p>
+        </article>
+      ))}
+    </div>
+
+    <div class="mt-14">
+      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink" data-reveal="fade">{t.valuesLabel}</p>
+      <ul class="mt-6 flex flex-wrap gap-x-3 gap-y-3" data-reveal="stagger">
+        {t.values.map((v) => (
+          <li class="cursor-default rounded-full border border-navy/15 px-5 py-2.5 font-serif text-lg text-navy transition-[background-color,color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-paper" data-reveal-item>{v}</li>
+        ))}
+      </ul>
+    </div>
+  </div>
+</section>

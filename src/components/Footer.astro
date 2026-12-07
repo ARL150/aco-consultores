@@ -1,0 +1,76 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { site, navIds, serviceIcons, addressLines, canShow, mapLinks, reviewMode, type ServiceSlug } from '@/config/site';
+import { getLang, routes, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const { phone, email, whatsapp } = site.contact;
+const waHref = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(t.whatsapp.message)}`;
+const year = 2026;
+---
+<footer class="on-dark relative overflow-hidden bg-navy-900 text-paper/75">
+  <div class="container-aco grid gap-12 py-16 sm:py-20 md:grid-cols-2 lg:grid-cols-12 lg:gap-8">
+    <div class="lg:col-span-4">
+      <a href={routes.home[lang]} aria-label={t.header.home}><Logo tone="light" size="md" /></a>
+      <p class="mt-6 max-w-xs text-sm leading-relaxed">{t.footer.text}</p>
+    </div>
+
+    <nav class="lg:col-span-2" aria-label={t.footer.navLabel}>
+      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.nav}</h2>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        {navIds.map((id) => <li><a href={sectionHref(lang, id)} class="link-underline hover:text-paper">{t.nav[id]}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.services}</h2>
+      <ul class="mt-5 space-y-2.5 text-sm">
+        {(Object.keys(serviceIcons) as ServiceSlug[]).map((s) => <li><a href={sectionHref(lang, 'servicios')} class="link-underline hover:text-paper">{t.services.items[s].title}</a></li>)}
+      </ul>
+    </div>
+
+    <div class="lg:col-span-3">
+      <h2 class="text-xs font-semibold uppercase tracking-[0.24em] !text-gold">{t.footer.contact}</h2>
+      <address class="mt-5 space-y-4 text-sm not-italic leading-relaxed">
+        <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="flex gap-3 hover:text-paper">
+          <Icon name="MapPin" size={16} class="mt-1 shrink-0 text-gold" />
+          <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {t.footer.mapsTab}</span></span>
+        </a>
+        {canShow(phone) && (
+          <a href={`tel:+${phone.value}`} class="flex flex-wrap items-center gap-x-3 gap-y-1 hover:text-paper">
+            <Icon name="Phone" size={16} class="shrink-0 text-gold" />{phone.display}
+            {!phone.confirmed && <span class="pending-tag !ml-0">{t.contact.pending}</span>}
+          </a>
+        )}
+        {canShow(email) && (
+          <a href={`mailto:${email.value}`} class="flex items-start gap-3 hover:text-paper">
+            <Icon name="Mail" size={16} class="mt-0.5 shrink-0 text-gold" />
+            <span class="min-w-0"><span class="break-all">{email.value}</span>
+            {!email.confirmed && <span class="pending-tag !ml-0 mt-1.5 !block w-fit">{t.contact.pending}</span>}</span>
+          </a>
+        )}
+        {canShow(whatsapp) && (
+          <a href={waHref} target="_blank" rel="noopener noreferrer" class="flex flex-wrap items-center gap-x-3 gap-y-1 hover:text-paper">
+            <Icon name="MessageCircle" size={16} class="shrink-0 text-gold" />WhatsApp
+            {!whatsapp.confirmed && <span class="pending-tag !ml-0">{t.contact.pending}</span>}
+            <span class="sr-only">{t.footer.newTab}</span>
+          </a>
+        )}
+      </address>
+    </div>
+  </div>
+
+  <!-- Marca de agua editorial -->
+  <p class="pointer-events-none select-none text-center font-serif text-[22vw] leading-[0.75] text-paper/[0.035] lg:text-[16rem]" aria-hidden="true">ACO</p>
+
+  <div class="border-t border-paper/10">
+    <div class="container-aco flex flex-col gap-4 py-7 pl-20 pr-24 text-xs sm:flex-row sm:items-center sm:justify-between sm:pl-24 sm:pr-28">
+      <p>© {year} {site.name}. {t.footer.rights}</p>
+      <div class="flex flex-wrap items-center gap-x-6 gap-y-2">
+        <a href={routes.privacy[lang]} class="link-underline hover:text-paper">{t.footer.privacy}</a>
+        {site.logoIsProvisional && reviewMode && <span class="text-paper/45">{t.footer.provisional}</span>}
+      </div>
+    </div>
+  </div>
+</footer>

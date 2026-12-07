@@ -1,0 +1,110 @@
+---
+import { Picture } from 'astro:assets';
+import Icon from './Icon.astro';
+import { contourPaths } from '@/lib/contours';
+import { heroImage } from '@/config/media';
+import { emphasize, getLang, sectionHref, ui } from '@/i18n/ui';
+
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].hero;
+const steps = ui[lang].method.steps;
+const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, seed: 91069, squash: 0.78 });
+---
+<section id="inicio" class="relative -mt-20 overflow-hidden pt-20" aria-labelledby="hero-title">
+  <!-- Retícula editorial de fondo -->
+  <div class="pointer-events-none absolute inset-0 -z-10 [mask-image:linear-gradient(to_bottom,black_55%,transparent)]" aria-hidden="true">
+    <div class="container-aco grid h-full grid-cols-4 lg:grid-cols-12">
+      {Array.from({ length: 12 }).map((_, i) => (
+        <span class:list={['border-l border-navy/[0.045]', i >= 4 && 'hidden lg:block']}></span>
+      ))}
+    </div>
+    <div class="absolute -left-40 top-1/3 h-[28rem] w-[28rem] rounded-full bg-gold/[0.07] blur-3xl"></div>
+  </div>
+
+  <div class="container-aco grid items-center gap-14 pb-14 pt-14 sm:pt-20 lg:grid-cols-12 lg:gap-8 lg:pb-20 lg:pt-16">
+    <div class="lg:col-span-7 xl:col-span-8">
+      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+
+      <h1 id="hero-title" class="h-display mt-8">
+        {t.lines.map((line, i) => (
+          <span class="block overflow-hidden pb-[0.08em]">
+            <span class="hero-line block" style={`--i:${i}`} set:html={emphasize(line)} />
+          </span>
+        ))}
+      </h1>
+
+      <p class="lead mt-8 max-w-xl" data-reveal data-reveal-delay="0.45">{t.lead}</p>
+
+      <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" data-reveal data-reveal-delay="0.6">
+        <a href={sectionHref(lang, 'servicios')} class="btn btn-primary">
+          {t.primary}
+          <Icon name="ArrowRight" size={17} class="arrow" />
+        </a>
+        <a href={sectionHref(lang, 'contacto')} class="btn btn-ghost">{t.secondary}</a>
+      </div>
+
+    </div>
+
+    <!-- Lámina editorial -->
+    <div class="relative lg:col-span-5 xl:col-span-4" data-reveal="fade" data-reveal-delay="0.2">
+      <div class="relative" data-parallax="-40">
+        <span class="pointer-events-none absolute -bottom-4 -left-4 hidden h-2/3 w-2/3 border border-gold/50 sm:block" aria-hidden="true"></span>
+        <figure class="on-dark grain relative aspect-[4/5] overflow-hidden rounded-[2px] bg-navy sm:aspect-[16/11] lg:aspect-[4/5]">
+          {heroImage ? (
+            <Picture src={heroImage.src} alt={heroImage.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
+          ) : (
+            <svg viewBox="0 0 600 720" class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid slice" aria-hidden="true" data-draw>
+              {rings.map((d, i) => (
+                <path d={d} fill="none" stroke={i % 5 === 4 ? '#B79B69' : '#F8F7F4'} stroke-opacity={i % 5 === 4 ? 0.75 : 0.16} stroke-width={i % 5 === 4 ? 1.1 : 0.8} />
+              ))}
+            </svg>
+          )}
+          <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-3 overflow-hidden p-6 text-[0.68rem] uppercase tracking-[0.22em] text-paper/60 sm:p-8">
+            {t.panelTags.map((tag) => <span>{tag}</span>)}
+          </div>
+          <figcaption class="absolute inset-x-0 bottom-0 bg-gradient-to-t from-navy-900/80 to-transparent p-6 pt-24 sm:p-8 sm:pt-28">
+            <span class="block h-px w-12 bg-gold"></span>
+            <span class="mt-5 block max-w-xs font-serif text-2xl leading-snug text-paper sm:text-[1.7rem]">{t.panelCaption}</span>
+          </figcaption>
+        </figure>
+      </div>
+    </div>
+  </div>
+
+  <!-- Franja editorial: ubicación, etapas y señal de scroll -->
+  <div class="container-aco" data-reveal="fade" data-reveal-delay="0.9">
+    <div class="flex items-center justify-between gap-6 border-t border-navy/10 py-6 sm:py-7">
+      <p class="flex shrink-0 items-center gap-2.5 text-sm text-graphite-500">
+        <Icon name="MapPin" size={16} class="text-gold-ink" />
+        Xalapa-Enríquez, Veracruz
+      </p>
+      <ol class="hidden items-center gap-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-graphite-500 lg:flex xl:gap-10" aria-hidden="true">
+        {steps.map((st, i) => (
+          <li class="flex items-center gap-2.5">
+            <span class="font-serif text-xs normal-case tracking-normal text-gold-ink">{String(i + 1).padStart(2, '0')}</span>{st.title}
+          </li>
+        ))}
+      </ol>
+      <a href={sectionHref(lang, 'nosotros')} class="group flex shrink-0 items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-navy">
+        {t.scroll}
+        <span class="relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-navy/15 transition-colors duration-300 group-hover:border-navy group-hover:bg-navy group-hover:text-paper">
+          <Icon name="ArrowDown" size={16} class="scroll-cue" />
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
+<style>
+  #hero-title :global(em) { color: var(--color-navy-600); }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.a11y-motion)) .hero-line {
+      transform: translateY(105%);
+      animation: rise 1.1s var(--ease-editorial) forwards;
+      animation-delay: calc(0.12s + var(--i) * 0.1s);
+    }
+    :global(html:not(.a11y-motion)) :global(.scroll-cue) { animation: cue 1.8s ease-in-out infinite 2s; }
+  }
+  @keyframes rise { to { transform: translateY(0); } }
+  @keyframes cue { 0%, 100% { transform: translateY(0); } 50% { transform: translateY(4px); } }
+</style>

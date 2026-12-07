@@ -1,0 +1,196 @@
+---
+import Logo from './Logo.astro';
+import Icon from './Icon.astro';
+import { navIds } from '@/config/site';
+import { getLang, routes, sectionHref, ui, type Lang, type RouteKey } from '@/i18n/ui';
+
+interface Props { route: RouteKey }
+const { route } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const other: Lang = lang === 'es' ? 'en' : 'es';
+const t = ui[lang];
+const isHome = route === 'home';
+const nav = navIds.map((id) => ({ id, label: t.nav[id], href: sectionHref(lang, id) }));
+const altHref = routes[route][other];
+---
+<header
+  id="site-header"
+  data-solid={isHome ? 'false' : 'true'}
+  data-hidden="false"
+  data-compact="false"
+  class="group/header sticky top-0 z-50 transition-[background-color,box-shadow,transform] duration-500 ease-editorial data-[hidden=true]:-translate-y-full data-[solid=true]:bg-paper/90 data-[solid=true]:shadow-[0_1px_0_rgb(20_39_53/0.08)] data-[solid=true]:backdrop-blur-md"
+>
+  <div id="header-row" class="container-aco flex h-20 items-center justify-between gap-6">
+    <a href={routes.home[lang]} class="brand rounded-sm" aria-label={t.header.home}>
+      <Logo size="md" />
+    </a>
+
+    <nav aria-label={t.header.mainNav} class="hidden lg:block group-data-[compact=true]/header:!hidden">
+      <ul class="flex items-center gap-0.5 xl:gap-1">
+        {nav.map((item) => (
+          <li>
+            <a
+              href={item.href}
+              data-nav={item.id}
+              class="relative rounded-full px-3 py-2 text-[0.9rem] font-medium text-graphite transition-colors duration-300 hover:text-navy aria-[current=true]:text-navy xl:px-3.5"
+            >
+              {item.label}
+              <span class="nav-dot absolute -bottom-0.5 left-1/2 h-1 w-1 -translate-x-1/2 scale-0 rounded-full bg-gold transition-transform duration-300" aria-hidden="true"></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="flex items-center gap-2 sm:gap-3">
+      <a
+        href={altHref}
+        hreflang={other}
+        lang={other}
+        class="lang-switch inline-flex h-11 shrink-0 items-center whitespace-nowrap gap-1.5 rounded-full px-3 text-xs font-bold uppercase tracking-[0.16em] text-navy transition-colors hover:bg-navy/5"
+        title={t.header.switchTo}
+      >
+        <Icon name="Globe" size={16} />
+        <span aria-hidden="true"><span class="hidden opacity-40 sm:inline">{lang} / </span>{other}</span>
+        <span class="sr-only">{t.header.switchTo}</span>
+      </a>
+      <a href={sectionHref(lang, 'contacto')} class="btn btn-primary hidden min-h-11 px-6 text-sm sm:inline-flex lg:hidden xl:inline-flex group-data-[compact=true]/header:!hidden">
+        {t.header.cta}
+        <Icon name="ArrowRight" size={16} class="arrow" />
+      </a>
+      <button
+        id="menu-toggle"
+        type="button"
+        class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 text-navy transition-colors hover:bg-navy hover:text-paper lg:hidden group-data-[compact=true]/header:!inline-flex"
+        aria-expanded="false"
+        aria-controls="mobile-menu"
+        data-open-label={t.header.openMenu}
+        data-close-label={t.header.closeMenu}
+      >
+        <span class="sr-only">{t.header.openMenu}</span>
+        <span class="relative block h-3 w-5" aria-hidden="true">
+          <span class="bar absolute left-0 top-0 h-[1.5px] w-5 bg-current transition-transform duration-300"></span>
+          <span class="bar absolute bottom-0 left-0 h-[1.5px] w-5 bg-current transition-transform duration-300"></span>
+        </span>
+      </button>
+    </div>
+  </div>
+
+  <!-- Menú móvil -->
+  <div id="mobile-menu" class="on-dark fixed inset-x-0 top-0 -z-10 hidden h-dvh flex-col overflow-y-auto bg-navy px-6 pb-10 pt-28 text-paper">
+    <nav aria-label={t.header.mobileNav} class="flex-1">
+      <ul class="space-y-1">
+        {nav.map((item, i) => (
+          <li>
+            <a href={item.href} class="mobile-link flex items-baseline gap-4 border-b border-paper/10 py-4 font-serif text-3xl text-paper">
+              <span class="font-sans text-xs tracking-widest text-gold">{String(i + 1).padStart(2, '0')}</span>
+              {item.label}
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+    <a href={sectionHref(lang, 'contacto')} class="mobile-link btn btn-gold mt-8 w-full">
+      {t.header.cta}
+      <Icon name="ArrowRight" size={16} class="arrow" />
+    </a>
+  </div>
+</header>
+
+<style>
+  #site-header[data-open='true'] .bar:first-child { transform: translateY(5.25px) rotate(45deg); }
+  #site-header[data-open='true'] .bar:last-child { transform: translateY(-5.25px) rotate(-45deg); }
+  #site-header[data-open='true'] #menu-toggle { color: var(--color-paper); border-color: rgb(248 247 244 / 0.3); }
+  #site-header[data-open='true'] :is(.brand, .lang-switch) { color: var(--color-paper); }
+  #site-header[data-open='true'] .brand :global(.text-navy) { color: var(--color-paper); }
+  #site-header[data-open='true'] { background: transparent !important; box-shadow: none !important; transform: none !important; }
+  [aria-current='true'] .nav-dot { transform: translate(-50%, 0) scale(1); }
+</style>
+
+<script>
+  import { animate, stagger } from 'motion';
+
+  const header = document.getElementById('site-header')!;
+  const toggle = document.getElementById('menu-toggle') as HTMLButtonElement;
+  const menu = document.getElementById('mobile-menu')!;
+  const label = toggle.querySelector('.sr-only')!;
+  const isHome = header.dataset.solid === 'false';
+  const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+
+  // Fondo sólido al hacer scroll; se oculta al bajar y reaparece al subir.
+  let lastY = scrollY;
+  const onScroll = () => {
+    if (header.dataset.open === 'true') return;
+    const y = scrollY;
+    header.dataset.solid = String(!isHome || y > 24);
+    const goingDown = y > lastY + 4;
+    const goingUp = y < lastY - 4;
+    if (goingDown && y > 480 && !header.contains(document.activeElement)) header.dataset.hidden = 'true';
+    else if (goingUp || y < 480) header.dataset.hidden = 'false';
+    if (goingDown || goingUp) lastY = y;
+  };
+  onScroll();
+  addEventListener('scroll', onScroll, { passive: true });
+  header.addEventListener('focusin', () => (header.dataset.hidden = 'false'));
+
+  // Menú móvil accesible.
+  const focusables = () => [toggle, ...menu.querySelectorAll<HTMLElement>('a')];
+  const setOpen = (open: boolean) => {
+    header.dataset.open = String(open);
+    header.dataset.hidden = 'false';
+    toggle.setAttribute('aria-expanded', String(open));
+    label.textContent = open ? toggle.dataset.closeLabel! : toggle.dataset.openLabel!;
+    document.body.style.overflow = open ? 'hidden' : '';
+    if (open) {
+      header.dataset.solid = 'false';
+      menu.classList.replace('hidden', 'flex');
+      if (!reduced()) {
+        animate(menu, { opacity: [0, 1] }, { duration: 0.35 });
+        animate(menu.querySelectorAll('.mobile-link'), { opacity: [0, 1], y: [16, 0] }, { delay: stagger(0.05, { startDelay: 0.1 }), duration: 0.5, ease: [0.22, 1, 0.36, 1] });
+      }
+    } else {
+      menu.classList.replace('flex', 'hidden');
+      onScroll();
+    }
+  };
+  toggle.addEventListener('click', () => setOpen(header.dataset.open !== 'true'));
+  menu.querySelectorAll('a').forEach((a) => a.addEventListener('click', () => setOpen(false)));
+  document.addEventListener('keydown', (e) => {
+    if (header.dataset.open !== 'true') return;
+    if (e.key === 'Escape') { setOpen(false); toggle.focus(); }
+    if (e.key === 'Tab') {
+      const els = focusables();
+      const first = els[0]!, last = els[els.length - 1]!;
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    }
+  });
+  // Modo compacto: si la navegación no cabe (p. ej. texto ampliado), se usa el menú hamburguesa.
+  const row = document.getElementById('header-row')!;
+  const desktop = matchMedia('(min-width: 1024px)');
+  const fit = () => {
+    header.dataset.compact = 'false';
+    const compact = desktop.matches && row.scrollWidth > row.clientWidth + 1;
+    header.dataset.compact = String(compact);
+    if (desktop.matches && !compact && header.dataset.open === 'true') setOpen(false);
+  };
+  fit();
+  addEventListener('resize', fit);
+  document.fonts?.ready.then(fit);
+
+  // Indicador de sección activa.
+  const links = document.querySelectorAll<HTMLAnchorElement>('[data-nav]');
+  const sections = [...links].map((l) => document.getElementById(l.dataset.nav!)).filter(Boolean) as HTMLElement[];
+  if (sections.length) {
+    const io = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((en) => {
+          if (!en.isIntersecting) return;
+          links.forEach((l) => l.setAttribute('aria-current', String(l.dataset.nav === en.target.id)));
+        });
+      },
+      { rootMargin: '-45% 0px -50% 0px' },
+    );
+    sections.forEach((s) => io.observe(s));
+  }
+</script>

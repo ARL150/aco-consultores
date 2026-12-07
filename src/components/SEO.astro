@@ -1,0 +1,83 @@
+---
+import { site, reviewMode, fullAddress, mapLinks } from '@/config/site';
+import { getLang, routes, ui, type RouteKey } from '@/i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  route: RouteKey;
+  ogImage?: string;
+}
+
+const { title, description, noindex = false, route, ogImage = '/og-image.png' } = Astro.props;
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const desc = description ?? t.meta.description;
+const pageTitle = title ? `${title} | ${site.name}` : t.meta.homeTitle;
+const canonical = new URL(routes[route][lang], Astro.site);
+const ogUrl = new URL(ogImage, Astro.site);
+const robots = reviewMode || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+
+const c = site.contact;
+const a = site.address;
+// JSON-LD: solo datos verificados. Sin ratings, reseñas, horarios ni perfiles no confirmados.
+const jsonLd: Record<string, unknown> = {
+  '@context': 'https://schema.org',
+  '@type': 'ProfessionalService',
+  '@id': new URL('/#organizacion', Astro.site).href,
+  name: site.name,
+  description: desc,
+  url: new URL(routes.home[lang], Astro.site).href,
+  image: ogUrl.href,
+  inLanguage: t.meta.htmlLang,
+  address: {
+    '@type': 'PostalAddress',
+    streetAddress: a.street,
+    addressLocality: a.city,
+    addressRegion: a.state,
+    postalCode: a.postalCode,
+    addressCountry: a.countryCode,
+  },
+  areaServed: [
+    { '@type': 'City', name: 'Xalapa-Enríquez' },
+    { '@type': 'State', name: 'Veracruz' },
+  ],
+  hasMap: mapLinks.google,
+};
+if (c.phone.confirmed) jsonLd.telephone = `+${c.phone.value}`;
+if (c.email.confirmed) jsonLd.email = c.email.value;
+if (site.geo.verified && site.geo.pin) {
+  jsonLd.geo = { '@type': 'GeoCoordinates', latitude: site.geo.pin.lat, longitude: site.geo.pin.lng };
+}
+if (site.social.length) jsonLd.sameAs = site.social.map((s) => s.href);
+---
+<title>{pageTitle}</title>
+<meta name="description" content={desc} />
+<link rel="canonical" href={canonical.href} />
+<link rel="alternate" hreflang="es-MX" href={new URL(routes[route].es, Astro.site).href} />
+<link rel="alternate" hreflang="en" href={new URL(routes[route].en, Astro.site).href} />
+<link rel="alternate" hreflang="x-default" href={new URL(routes[route].es, Astro.site).href} />
+<meta name="robots" content={robots} />
+<meta name="geo.region" content={`${a.countryCode}-${a.stateCode}`} />
+<meta name="geo.placename" content={a.city} />
+<meta name="author" content={site.name} />
+
+<meta property="og:type" content="website" />
+<meta property="og:locale" content={t.meta.ogLocale} />
+<meta property="og:locale:alternate" content={lang === 'es' ? 'en_US' : 'es_MX'} />
+<meta property="og:site_name" content={site.name} />
+<meta property="og:title" content={pageTitle} />
+<meta property="og:description" content={desc} />
+<meta property="og:url" content={canonical.href} />
+<meta property="og:image" content={ogUrl.href} />
+<meta property="og:image:width" content="1200" />
+<meta property="og:image:height" content="630" />
+<meta property="og:image:alt" content={`${site.name} — ${fullAddress}`} />
+
+<meta name="twitter:card" content="summary_large_image" />
+<meta name="twitter:title" content={pageTitle} />
+<meta name="twitter:description" content={desc} />
+<meta name="twitter:image" content={ogUrl.href} />
+
+<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />

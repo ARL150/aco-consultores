@@ -1,0 +1,65 @@
+---
+import '@fontsource-variable/manrope';
+import '@fontsource-variable/playfair-display';
+import '@/styles/global.css';
+import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
+import playfairWoff2 from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import SEO from '@/components/SEO.astro';
+import Header from '@/components/Header.astro';
+import Footer from '@/components/Footer.astro';
+import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import ScrollProgress from '@/components/ScrollProgress.astro';
+import A11yPanel from '@/components/A11yPanel.astro';
+import { useT, type RouteKey } from '@/i18n/ui';
+
+interface Props {
+  title?: string;
+  description?: string;
+  noindex?: boolean;
+  route: RouteKey;
+}
+const { title, description, noindex, route } = Astro.props;
+const t = useT(Astro.currentLocale);
+---
+<!doctype html>
+<html lang={t.meta.htmlLang}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="theme-color" content="#142735" />
+    <meta name="format-detection" content="telephone=no" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={playfairWoff2} as="font" type="font/woff2" crossorigin />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <SEO title={title} description={description} noindex={noindex} route={route} />
+    <!-- Preferencias de accesibilidad aplicadas antes de pintar (evita parpadeo) -->
+    <script is:inline>
+      (function () {
+        var d = document.documentElement;
+        d.classList.add('js');
+        try {
+          var p = JSON.parse(localStorage.getItem('aco-a11y') || '{}');
+          if (p.size) d.dataset.textSize = String(p.size);
+          ['contrast', 'motion', 'links', 'spacing'].forEach(function (k) { if (p[k]) d.classList.add('a11y-' + k); });
+        } catch (e) {}
+      })();
+    </script>
+  </head>
+  <body class="min-h-dvh">
+    <a href="#contenido" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-full focus:bg-navy focus:px-5 focus:py-3 focus:text-paper">
+      {t.meta.skip}
+    </a>
+    <ScrollProgress />
+    <Header route={route} />
+    <main id="contenido" tabindex="-1" class="outline-none">
+      <slot />
+    </main>
+    <Footer />
+    <A11yPanel />
+    <WhatsAppButton />
+    <script>
+      import '@/lib/reveal';
+    </script>
+  </body>
+</html>
