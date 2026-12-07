@@ -20,10 +20,10 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
   data-compact="false"
   class="group/header sticky top-0 z-50 transition-transform duration-500 ease-editorial data-[hidden=true]:-translate-y-[120%]"
 >
-  <div class="container-aco">
+  <div class="container-aco transition-[padding] duration-500 ease-editorial group-data-[solid=true]/header:pt-4">
     <div
       id="header-row"
-      class="relative flex h-20 items-center justify-between gap-4 rounded-full transition-[height,margin,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:mt-3 group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
+      class="relative flex h-20 items-center justify-between gap-4 rounded-full transition-[height,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
     >
       <a href={routes.home[lang]} class="brand shrink-0 rounded-sm" aria-label={t.header.home}>
         <Logo size="md" />
@@ -189,12 +189,14 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
 
   // Sección activa.
   const sections = links.map((l) => document.getElementById(l.dataset.nav!)).filter(Boolean) as HTMLElement[];
-  if (sections.length) {
+  const hero = document.getElementById('inicio');
+  if (hero) sections.unshift(hero);
+  if (sections.length > 1) {
     const io = new IntersectionObserver(
       (entries) => {
         entries.forEach((en) => {
           if (!en.isIntersecting) return;
-          active = links.find((l) => l.dataset.nav === en.target.id) ?? null;
+          active = en.target.id === 'inicio' ? null : links.find((l) => l.dataset.nav === en.target.id) ?? null;
           links.forEach((l) => l.setAttribute('aria-current', String(l === active)));
           if (!list?.matches(':hover')) movePill(active);
         });
