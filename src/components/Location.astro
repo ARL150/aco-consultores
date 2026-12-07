@@ -7,8 +7,9 @@ const lang = getLang(Astro.currentLocale);
 const t = ui[lang].location;
 const buttons = [
   { label: t.directions, href: mapLinks.directions, icon: 'Navigation', primary: true },
-  { label: t.google, href: mapLinks.google, icon: 'Map' },
-  { label: t.apple, href: mapLinks.apple, icon: 'MapPinned' },
+  { label: t.google, short: 'Google Maps', href: mapLinks.google, icon: 'Map' },
+  { label: t.apple, short: 'Apple Maps', href: mapLinks.apple, icon: 'MapPinned' },
+  { label: t.waze, short: 'Waze', href: mapLinks.waze, icon: 'Car' },
 ];
 ---
 <section id="ubicacion" class="section relative overflow-hidden bg-stone/60" aria-labelledby="location-title">
@@ -35,14 +36,21 @@ const buttons = [
         </div>
       </address>
 
-      <ul class="mt-8 flex flex-col gap-3 sm:flex-row sm:flex-wrap" data-reveal="stagger">
+      <ul class="mt-8 grid grid-cols-3 gap-2.5" data-reveal="stagger">
         {buttons.map((b) => (
-          <li data-reveal-item>
-            <a href={b.href} target="_blank" rel="noopener noreferrer" class:list={['btn w-full sm:w-auto', b.primary ? 'btn-primary' : 'btn-ghost']}>
-              <Icon name={b.icon} size={17} />
-              {b.label}
-              <span class="sr-only">{t.newTab}</span>
-            </a>
+          <li data-reveal-item class={b.primary ? 'col-span-3' : ''}>
+            {b.primary ? (
+              <a href={b.href} target="_blank" rel="noopener noreferrer" class="btn btn-primary group/dir w-full justify-between py-0 pl-7 pr-2">
+                <span class="inline-flex items-center gap-2.5"><Icon name={b.icon} size={17} />{b.label}</span>
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-500 ease-editorial group-hover/dir:rotate-[-45deg]"><Icon name="ArrowRight" size={16} /></span>
+                <span class="sr-only">{t.newTab}</span>
+              </a>
+            ) : (
+              <a href={b.href} target="_blank" rel="noopener noreferrer" aria-label={`${b.label} ${t.newTab}`} class="group/app flex h-full flex-col items-center justify-center gap-2 rounded-[2px] border border-navy/15 bg-paper px-2 py-4 text-center text-[0.8rem] font-semibold text-navy transition-[border-color,background-color,transform,box-shadow] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-white hover:shadow-[0_14px_30px_-20px_rgb(20_39_53/0.5)]">
+                <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy/5 text-gold-ink transition-colors duration-300 group-hover/app:bg-navy group-hover/app:text-gold"><Icon name={b.icon} size={17} /></span>
+                {b.short}
+              </a>
+            )}
           </li>
         ))}
       </ul>

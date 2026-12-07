@@ -103,6 +103,8 @@ const es = {
     title: 'Un proceso claro, de principio a fin.',
     intro: 'Una forma de trabajo ordenada en cuatro etapas, pensada para avanzar con información, acuerdos y seguimiento.',
     draft: 'Metodología propuesta · pendiente de validación por la empresa',
+    stage: 'Etapa',
+    of: 'de',
     steps: [
       { title: 'Diagnóstico', text: 'Comprender la situación y las necesidades de la organización.' },
       { title: 'Análisis', text: 'Identificar oportunidades, áreas de mejora y alternativas.' },
@@ -148,6 +150,7 @@ const es = {
     google: 'Abrir en Google Maps',
     directions: 'Cómo llegar',
     apple: 'Abrir en Apple Maps',
+    waze: 'Abrir en Waze',
     newTab: '(se abre en una pestaña nueva)',
     loading: 'Cargando mapa…',
     mapCard: 'Nuestra oficina',
@@ -353,6 +356,8 @@ const en: Dict = {
     title: 'A clear process, from start to finish.',
     intro: 'An orderly four-stage way of working, designed to move forward with information, agreements and follow-up.',
     draft: 'Proposed approach · pending validation by the firm',
+    stage: 'Stage',
+    of: 'of',
     steps: [
       { title: 'Diagnosis', text: "Understand the organization's situation and needs." },
       { title: 'Analysis', text: 'Identify opportunities, areas for improvement and alternatives.' },
@@ -398,6 +403,7 @@ const en: Dict = {
     google: 'Open in Google Maps',
     directions: 'Get directions',
     apple: 'Open in Apple Maps',
+    waze: 'Open in Waze',
     newTab: '(opens in a new tab)',
     loading: 'Loading map…',
     mapCard: 'Our office',

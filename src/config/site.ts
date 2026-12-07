@@ -144,6 +144,9 @@ export const mapLinks = {
   apple: pin
     ? `https://maps.apple.com/?ll=${pin.lat},${pin.lng}&q=${encodeURIComponent(site.name)}`
     : `https://maps.apple.com/?address=${q}&q=${encodeURIComponent(site.name)}`,
+  waze: pin
+    ? `https://waze.com/ul?ll=${pin.lat},${pin.lng}&navigate=yes`
+    : `https://waze.com/ul?q=${q}&navigate=yes`,
 };
 
 
