@@ -70,6 +70,8 @@ const es = {
     text2:
       'Creemos que cada organización enfrenta retos particulares. Por eso, el análisis, la planeación y la comprensión de sus objetivos son elementos fundamentales para construir soluciones que generen valor.',
     figureTag: 'Análisis · Planeación',
+    figureChip: 'Xalapa, Veracruz',
+    figureMetric: 'Claridad',
     pillars: [
       { title: 'Comprender', text: 'Escuchar a la organización y entender su contexto antes de proponer.' },
       { title: 'Analizar', text: 'Revisar información, procesos y recursos con criterio y método.' },
@@ -323,6 +325,8 @@ const en: Dict = {
     text2:
       'We believe every organization faces its own challenges. That is why analysis, planning and a clear understanding of its goals are essential to building solutions that create value.',
     figureTag: 'Analysis · Planning',
+    figureChip: 'Xalapa, Veracruz',
+    figureMetric: 'Clarity',
     pillars: [
       { title: 'Understand', text: 'Listen to the organization and understand its context before proposing.' },
       { title: 'Analyze', text: 'Review information, processes and resources with judgment and method.' },
