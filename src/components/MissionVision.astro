@@ -1,37 +1,95 @@
 ---
+import Icon from './Icon.astro';
 import { site } from '@/config/site';
 import { useT } from '@/i18n/ui';
+import { contourPaths } from '@/lib/contours';
 const t = useT(Astro.currentLocale).identity;
+const valueIcons = ['BriefcaseBusiness', 'ShieldCheck', 'Handshake', 'Scale', 'HeartHandshake', 'Award'];
+const rings = contourPaths({ cx: 520, cy: 40, rings: 12, minR: 20, maxR: 520, seed: 1069, squash: 0.62 });
+const badge = `${t.valuesLabel} · ${site.name} · `.toUpperCase();
 ---
-<section id="filosofia" class="section" aria-labelledby="identity-title">
+<section id="filosofia" class="section relative overflow-clip" aria-labelledby="identity-title">
+  <div class="pointer-events-none absolute -right-32 top-24 h-[28rem] w-[28rem] rounded-full bg-gold/[0.08] blur-3xl" aria-hidden="true"></div>
+
   <div class="container-aco">
-    <div class="flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
-      <div>
-        <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
-        <h2 id="identity-title" class="h-section mt-6" data-split>{t.title}</h2>
-      </div>
-      {!site.contentApproved && <p class="draft-note self-start sm:self-auto" data-reveal="fade">{t.draft}</p>}
+    <div class="max-w-3xl">
+      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+      <h2 id="identity-title" class="h-section mt-6" data-split>{t.title}</h2>
     </div>
 
-    <div class="mt-16 grid gap-px overflow-hidden rounded-[2px] border border-navy/10 bg-navy/10 lg:grid-cols-2" data-reveal="stagger">
-      {[{ label: t.missionLabel, text: t.mission, n: 'I' }, { label: t.visionLabel, text: t.vision, n: 'II' }].map((b) => (
-        <article class="relative bg-paper p-8 sm:p-12" data-reveal-item data-spotlight>
+    <!-- Misión y visión -->
+    <div class="mt-16 grid gap-6 lg:grid-cols-12" data-reveal="stagger">
+      <article class="on-dark group relative overflow-hidden rounded-[2px] bg-navy p-8 text-paper sm:p-12 lg:col-span-7" data-reveal-item>
+        <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" viewBox="0 0 640 420" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+          {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
+        </svg>
+        <div class="relative">
           <div class="flex items-center justify-between">
-            <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{b.label}</p>
-            <span class="font-serif text-sm text-navy/30" aria-hidden="true">{b.n}</span>
+            <span class="inline-flex items-center gap-3">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-700 ease-editorial group-hover:rotate-[-12deg]"><Icon name="Target" size={20} /></span>
+              <span class="text-xs font-semibold uppercase tracking-[0.24em] text-gold">{t.missionLabel}</span>
+            </span>
+            <span class="font-serif text-sm text-paper/30" aria-hidden="true">I</span>
           </div>
-          <p class="mt-6 font-serif text-[1.35rem] leading-[1.5] text-navy sm:text-[1.6rem]">{b.text}</p>
-        </article>
-      ))}
+          <Icon name="Quote" size={56} strokeWidth={1} class="mt-10 text-gold/40" />
+          <p class="mt-4 font-serif text-[1.45rem] leading-[1.5] text-paper sm:text-[1.85rem]">{t.mission}</p>
+          <span class="mt-10 block h-px w-16 bg-gold transition-[width] duration-1000 ease-editorial group-hover:w-full" aria-hidden="true"></span>
+        </div>
+      </article>
+
+      <article class="group relative flex flex-col overflow-hidden rounded-[2px] border border-navy/10 bg-white p-8 sm:p-12 lg:col-span-5 lg:mt-16" data-reveal-item data-spotlight>
+        <div class="flex items-center justify-between">
+          <span class="inline-flex items-center gap-3">
+            <span class="inline-flex h-11 w-11 items-center justify-center rounded-full bg-navy text-gold transition-transform duration-700 ease-editorial group-hover:rotate-[12deg]"><Icon name="Telescope" size={20} /></span>
+            <span class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink">{t.visionLabel}</span>
+          </span>
+          <span class="font-serif text-sm text-navy/30" aria-hidden="true">II</span>
+        </div>
+        <p class="mt-10 font-serif text-[1.35rem] leading-[1.5] text-navy sm:text-[1.6rem]">{t.vision}</p>
+        <!-- Horizonte -->
+        <svg viewBox="0 0 300 60" class="mt-auto w-full pt-10" aria-hidden="true" data-draw>
+          <path d="M0 50 H300" fill="none" stroke="rgb(20 39 53 / 0.15)" stroke-width="1" />
+          <path d="M0 50 C60 50 90 20 150 20 S240 50 300 50" fill="none" stroke="#B79B69" stroke-width="1.5" />
+        </svg>
+      </article>
     </div>
 
-    <div class="mt-14">
-      <p class="text-xs font-semibold uppercase tracking-[0.24em] text-gold-ink" data-reveal="fade">{t.valuesLabel}</p>
-      <ul class="mt-6 flex flex-wrap gap-x-3 gap-y-3" data-reveal="stagger">
-        {t.values.map((v) => (
-          <li class="cursor-default rounded-full border border-navy/15 px-5 py-2.5 font-serif text-lg text-navy transition-[background-color,color,border-color,transform] duration-300 hover:-translate-y-0.5 hover:border-navy hover:bg-navy hover:text-paper" data-reveal-item>{v}</li>
+    <!-- Valores -->
+    <div class="mt-24 grid gap-10 lg:grid-cols-12 lg:items-center">
+      <div class="flex items-center gap-8 lg:col-span-3 lg:flex-col lg:items-start">
+        <div class="relative h-32 w-32 shrink-0" aria-hidden="true" data-reveal="fade">
+          <svg viewBox="0 0 120 120" class="badge-spin h-full w-full">
+            <defs><path id="badge-circle" d="M60 60 m-46 0 a46 46 0 1 1 92 0 a46 46 0 1 1 -92 0" /></defs>
+            <text class="fill-navy text-[9.5px] font-semibold tracking-[0.28em]"><textPath href="#badge-circle" textLength="286" lengthAdjust="spacing">{badge}</textPath></text>
+          </svg>
+          <span class="absolute inset-0 m-auto inline-flex h-12 w-12 items-center justify-center rounded-full bg-gold font-serif text-lg text-navy-900">{String(t.values.length).padStart(2, '0')}</span>
+        </div>
+        <div>
+          <p class="eyebrow" data-reveal="fade">{t.valuesLabel}</p>
+        </div>
+      </div>
+
+      <ul class="grid grid-cols-2 gap-px overflow-hidden rounded-[2px] border border-navy/10 bg-navy/10 sm:grid-cols-3 lg:col-span-9" data-reveal="stagger">
+        {t.values.map((v, i) => (
+          <li class="value group relative isolate overflow-hidden bg-paper p-6 sm:p-8" data-reveal-item>
+            <span class="value-fill pointer-events-none absolute inset-0 -z-10 translate-y-full bg-navy transition-transform duration-700 ease-editorial group-hover:translate-y-0" aria-hidden="true"></span>
+            <div class="flex items-start justify-between">
+              <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-navy/15 text-gold-ink transition-[border-color,color,transform] duration-500 ease-editorial group-hover:rotate-[-10deg] group-hover:border-gold group-hover:text-gold">
+                <Icon name={valueIcons[i] ?? 'Sparkles'} size={19} />
+              </span>
+              <span class="font-serif text-sm text-navy/30 transition-colors duration-500 group-hover:text-gold" aria-hidden="true">{String(i + 1).padStart(2, '0')}</span>
+            </div>
+            <p class="mt-10 font-serif text-xl text-navy transition-[color,transform] duration-500 ease-editorial group-hover:translate-x-1 group-hover:text-paper sm:text-2xl">{v}</p>
+          </li>
         ))}
       </ul>
     </div>
   </div>
 </section>
+
+<style>
+  .badge-spin { animation: spin 22s linear infinite; }
+  @keyframes spin { to { transform: rotate(360deg); } }
+  @media (prefers-reduced-motion: reduce) { .badge-spin { animation: none; } }
+  :global(.a11y-motion) .badge-spin { animation: none; }
+</style>
