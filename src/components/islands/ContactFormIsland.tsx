@@ -1,4 +1,4 @@
-import { useId, useRef, useState, type SubmitEvent } from 'react';
+import { useEffect, useId, useRef, useState, type SubmitEvent } from 'react';
 import {
   ArrowRight,
   Building2,
@@ -50,6 +50,19 @@ export default function ContactFormIsland({ services, lang, t, privacyHref }: Pr
   const [serverError, setServerError] = useState('');
 
   const id = (k: string) => `${uid}-${k}`;
+
+  // Preselección desde la sección de servicios («Solicitar este servicio»).
+  useEffect(() => {
+    const onPick = (e: Event) => {
+      const service = (e as CustomEvent<string>).detail;
+      if (!services.includes(service)) return;
+      setStatus((st) => (st === 'success' ? 'idle' : st));
+      setValues((v) => ({ ...v, service }));
+      setErrors((prev) => ({ ...prev, service: undefined }));
+    };
+    window.addEventListener('aco:pick-service', onPick);
+    return () => window.removeEventListener('aco:pick-service', onPick);
+  }, [services]);
   const validNow = validateContact(values, services, lang);
   const done = REQUIRED.filter((k) => !validNow[k]).length;
   const pct = Math.round((done / REQUIRED.length) * 100);

@@ -84,6 +84,9 @@ const es = {
     otherTitle: '¿Tu necesidad no aparece aquí?',
     otherText: 'Cuéntanos tu caso y lo revisamos contigo.',
     otherLink: 'Escríbenos',
+    request: 'Solicitar este servicio',
+    explore: 'Pasa el cursor o selecciona un área',
+    areas: 'áreas',
     items: {
       'consultoria-empresarial': { title: 'Consultoría empresarial', description: 'Acompañamiento para analizar necesidades organizacionales y definir oportunidades de mejora.' },
       'administracion-gestion': { title: 'Administración y gestión', description: 'Orientación para fortalecer la organización y administración de recursos.' },
@@ -331,6 +334,9 @@ const en: Dict = {
     otherTitle: "Don't see what you need?",
     otherText: 'Tell us about your case and we will review it with you.',
     otherLink: 'Write to us',
+    request: 'Request this service',
+    explore: 'Hover or select an area',
+    areas: 'areas',
     items: {
       'consultoria-empresarial': { title: 'Business consulting', description: 'Support to analyze organizational needs and define opportunities for improvement.' },
       'administracion-gestion': { title: 'Administration & management', description: 'Guidance to strengthen how the organization is structured and its resources are managed.' },
