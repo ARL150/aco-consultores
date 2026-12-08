@@ -133,6 +133,7 @@ const es = {
     missionLabel: 'Misión',
     visionLabel: 'Visión',
     valuesLabel: 'Valores',
+    valuesTitle: 'Los principios que guían cada acompañamiento.',
     mission:
       'Contribuir al desarrollo y fortalecimiento de las organizaciones mediante soluciones de consultoría, análisis y acompañamiento profesional, orientadas a mejorar su gestión y apoyar la toma de decisiones.',
     vision: 'Ser una firma de consultoría reconocida por su profesionalismo, compromiso y capacidad para aportar valor al desarrollo de las organizaciones.',
@@ -409,6 +410,7 @@ const en: Dict = {
     missionLabel: 'Mission',
     visionLabel: 'Vision',
     valuesLabel: 'Values',
+    valuesTitle: 'The principles behind every engagement.',
     mission:
       'To contribute to the development and strengthening of organizations through consulting, analysis and professional guidance, aimed at improving their management and supporting decision-making.',
     vision: 'To be a consulting firm recognized for its professionalism, commitment and ability to add value to the development of organizations.',

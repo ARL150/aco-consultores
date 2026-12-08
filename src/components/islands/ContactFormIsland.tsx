@@ -150,7 +150,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
 
   const StepTitle = ({ n, children }: { n: number; children: string }) => (
     <span className="mb-5 flex items-center gap-3">
-      <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full bg-navy font-serif text-xs text-gold">{n}</span>
+      <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[0.8rem] font-bold text-paper ring-4 ring-gold/20">{n}</span>
       <span className="font-serif text-xl text-navy">{children}</span>
       <span className="h-px flex-1 bg-navy/10" aria-hidden="true" />
     </span>
@@ -272,9 +272,9 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
               <label
                 key={s}
                 className={[
-                  'service-chip group relative flex cursor-pointer flex-col gap-3 rounded-[2px] border p-3.5 text-[0.84rem] font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
+                  'service-chip group relative flex min-h-[6.5rem] cursor-pointer flex-col justify-between gap-3 rounded-[2px] border p-3.5 text-[0.84rem] font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
                   checked
-                    ? 'border-navy bg-navy text-paper shadow-[0_14px_30px_-16px_rgb(20_39_53/0.6)]'
+                    ? 'border-gold bg-gold/15 text-navy shadow-[0_0_0_1px_var(--color-gold),0_14px_30px_-18px_rgb(0_0_0/0.5)]'
                     : errors.service
                       ? 'border-[#a33a2b]/50 bg-white text-navy hover:border-navy/40'
                       : 'border-navy/15 bg-white text-navy hover:border-navy/40',
@@ -290,7 +290,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                   className="sr-only"
                 />
                 <span className="flex items-center justify-between">
-                  <Icon size={18} strokeWidth={1.6} className={checked ? 'text-gold' : 'text-gold-ink'} aria-hidden="true" />
+                  <Icon size={18} strokeWidth={1.6} className={checked ? 'text-navy' : 'text-gold-ink'} aria-hidden="true" />
                   <span
                     className={[
                       'inline-flex h-4 w-4 items-center justify-center rounded-full border transition-colors duration-300',
