@@ -2,6 +2,11 @@
 import Icon from './Icon.astro';
 import { useT } from '@/i18n/ui';
 const t = useT(Astro.currentLocale).a11y;
+const themes = [
+  { key: 'dark', label: t.themeDark, icon: 'Moon' },
+  { key: 'light', label: t.themeLight, icon: 'Sun' },
+  { key: 'system', label: t.themeSystem, icon: 'MonitorSmartphone' },
+];
 const toggles = [
   { key: 'contrast', label: t.contrast, icon: 'Contrast' },
   { key: 'motion', label: t.motion, icon: 'Pause' },
@@ -32,6 +37,19 @@ const toggles = [
       <button type="button" data-close class="inline-flex h-10 w-10 items-center justify-center rounded-full text-navy hover:bg-stone" aria-label={t.close}>
         <Icon name="X" size={20} />
       </button>
+    </div>
+
+    <div class="mt-6">
+      <p id="a11y-theme-label" class="text-xs font-semibold uppercase tracking-[0.18em] text-gold-ink">{t.theme}</p>
+      <div role="radiogroup" aria-labelledby="a11y-theme-label" class="theme-seg relative mt-3 grid grid-cols-3 rounded-xl bg-stone p-1">
+        <span class="theme-thumb absolute inset-y-1 left-1 w-[calc((100%-0.5rem)/3)] rounded-lg bg-navy shadow-sm" aria-hidden="true"></span>
+        {themes.map((th) => (
+          <button type="button" role="radio" aria-checked="false" data-theme-opt={th.key} class="theme-opt relative z-10 flex flex-col items-center gap-1.5 rounded-lg px-1 py-2.5 text-[0.72rem] font-semibold text-navy transition-colors duration-300">
+            <Icon name={th.icon} size={18} />
+            {th.label}
+          </button>
+        ))}
+      </div>
     </div>
 
     <fieldset class="mt-6">
@@ -77,12 +95,16 @@ const toggles = [
   .a11y-switch[aria-checked='true'] { border-color: var(--color-navy); }
   .a11y-switch[aria-checked='true'] .track { background: var(--color-navy); }
   .a11y-switch[aria-checked='true'] .knob { transform: translateX(1.25rem); }
+  .theme-thumb { transform: translateX(calc(var(--ti, 0) * 100%)); transition: transform 0.45s cubic-bezier(0.22, 1, 0.36, 1); }
+  .theme-opt[aria-checked='true'] { color: var(--color-paper); }
+  .theme-opt:not([aria-checked='true']):hover { color: var(--color-navy-600); }
   dialog[open] { animation: a11y-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes a11y-in { from { opacity: 0; transform: translateY(12px); } }
 </style>
 
 <script>
-  type Prefs = { size: number; contrast?: boolean; motion?: boolean; links?: boolean; spacing?: boolean };
+  type Theme = 'dark' | 'light' | 'system';
+  type Prefs = { size: number; theme?: Theme; contrast?: boolean; motion?: boolean; links?: boolean; spacing?: boolean };
   const KEY = 'aco-a11y';
   const SIZES = [-1, 0, 1, 2, 3]; // 90 %, 100 %, 112.5 %, 125 %, 140 %
   const PCT: Record<number, number> = { [-1]: 90, 0: 100, 1: 112, 2: 125, 3: 140 };
@@ -97,7 +119,23 @@ const toggles = [
   };
   let prefs = load();
 
+  const THEMES: Theme[] = ['dark', 'light', 'system'];
+  const darkMq = matchMedia('(prefers-color-scheme: dark)');
+  const resolve = () => {
+    const th = prefs.theme ?? 'dark';
+    return th === 'dark' || (th === 'system' && darkMq.matches) ? 'dark' : 'light';
+  };
+  const paintTheme = () => {
+    root.dataset.theme = resolve();
+    document.querySelector('meta[name="theme-color"]')?.setAttribute('content', root.dataset.theme === 'dark' ? '#1e1e21' : '#142735');
+  };
+  darkMq.addEventListener('change', () => { if ((prefs.theme ?? 'dark') === 'system') paintTheme(); });
+
   const apply = () => {
+    paintTheme();
+    const ti = THEMES.indexOf(prefs.theme ?? 'dark');
+    dialog.querySelector<HTMLElement>('.theme-thumb')!.style.setProperty('--ti', String(ti));
+    dialog.querySelectorAll<HTMLElement>('[data-theme-opt]').forEach((b) => b.setAttribute('aria-checked', String(b.dataset.themeOpt === THEMES[ti])));
     if (prefs.size) root.dataset.textSize = String(prefs.size);
     else delete root.dataset.textSize;
     (['contrast', 'motion', 'links', 'spacing'] as const).forEach((k) => root.classList.toggle(`a11y-${k}`, !!prefs[k]));
@@ -117,6 +155,24 @@ const toggles = [
     const btn = target.closest<HTMLButtonElement>('button');
     if (!btn) return;
     if (btn.hasAttribute('data-close')) return dialog.close();
+    if (btn.dataset.themeOpt) {
+      const next = btn.dataset.themeOpt as Theme;
+      if (next === (prefs.theme ?? 'dark')) return;
+      const before = resolve();
+      prefs.theme = next;
+      const reduced = matchMedia('(prefers-reduced-motion: reduce)').matches || root.classList.contains('a11y-motion');
+      const doc = document as Document & { startViewTransition?: (cb: () => void) => unknown };
+      if (resolve() !== before && doc.startViewTransition && !reduced) {
+        const r = btn.getBoundingClientRect();
+        const x = r.left + r.width / 2;
+        const y = r.top + r.height / 2;
+        root.style.setProperty('--vt-x', `${x}px`);
+        root.style.setProperty('--vt-y', `${y}px`);
+        root.style.setProperty('--vt-r', `${Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y))}px`);
+        doc.startViewTransition(apply);
+      } else apply();
+      return;
+    }
     if (btn.dataset.size) {
       const i = SIZES.indexOf(prefs.size) + Number(btn.dataset.size);
       prefs.size = SIZES[Math.max(0, Math.min(SIZES.length - 1, i))]!;

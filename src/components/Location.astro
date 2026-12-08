@@ -138,6 +138,9 @@ const facts = [
   .map-frame iframe { filter: saturate(0.7) contrast(1.03); }
   .map-frame.is-live iframe, .map-frame:hover iframe { filter: none; }
   .map-frame.is-live #map-shield { display: none; }
+  :global(html[data-theme='dark']) .map-frame iframe { filter: invert(0.88) hue-rotate(180deg) grayscale(1) contrast(0.9) brightness(1.08); }
+  :global(html[data-theme='dark']) .map-frame.is-live iframe,
+  :global(html[data-theme='dark']) .map-frame:hover iframe { filter: invert(0.92) hue-rotate(180deg) grayscale(0.35) contrast(0.95); }
 
   .copy-b { opacity: 0; transform: scale(0.4); transition: opacity 0.3s, transform 0.4s cubic-bezier(0.34, 1.56, 0.64, 1); }
   .copy-a { transition: opacity 0.2s, transform 0.3s; }

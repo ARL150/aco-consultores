@@ -22,11 +22,11 @@ const { title, description, noindex, route } = Astro.props;
 const t = useT(Astro.currentLocale);
 ---
 <!doctype html>
-<html lang={t.meta.htmlLang}>
+<html lang={t.meta.htmlLang} data-theme="dark">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <meta name="theme-color" content="#142735" />
+    <meta name="theme-color" content="#1e1e21" />
     <meta name="format-detection" content="telephone=no" />
     <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
     <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
@@ -38,10 +38,14 @@ const t = useT(Astro.currentLocale);
       (function () {
         var d = document.documentElement;
         d.classList.add('js');
+        d.dataset.theme = 'dark';
         try {
           var p = JSON.parse(localStorage.getItem('aco-a11y') || '{}');
           if (p.size) d.dataset.textSize = String(p.size);
           ['contrast', 'motion', 'links', 'spacing'].forEach(function (k) { if (p[k]) d.classList.add('a11y-' + k); });
+          var th = p.theme || 'dark';
+          var dark = th === 'dark' || (th === 'system' && matchMedia('(prefers-color-scheme: dark)').matches);
+          d.dataset.theme = dark ? 'dark' : 'light';
         } catch (e) {}
       })();
     </script>

@@ -166,7 +166,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
       >
         <svg viewBox="0 0 64 64" className="success-check h-16 w-16" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="#B79B69" strokeWidth="2" />
-          <path d="M20 33 l8 8 l16 -18" fill="none" stroke="#142735" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
+          <path d="M20 33 l8 8 l16 -18" fill="none" className="stroke-navy" strokeWidth="3" strokeLinecap="round" strokeLinejoin="round" />
         </svg>
         <h3 className="mt-8 font-serif text-3xl text-navy sm:text-4xl">{t.successTitle}</h3>
         <p className="mt-4 max-w-md leading-relaxed text-graphite-500">{t.successText}</p>
