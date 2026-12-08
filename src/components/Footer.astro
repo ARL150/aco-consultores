@@ -1,6 +1,7 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
+import { contourPaths } from '@/lib/contours';
 import { site, navIds, serviceIcons, addressLines, canShow, mapLinks, type ServiceSlug } from '@/config/site';
 import { getLang, routes, sectionHref, ui } from '@/i18n/ui';
 const lang = getLang(Astro.currentLocale);
@@ -9,15 +10,35 @@ const f = t.footer;
 const { phone, email, whatsapp } = site.contact;
 const waHref = `https://wa.me/${whatsapp.number}?text=${encodeURIComponent(t.whatsapp.message)}`;
 const year = 2026;
+const rings = contourPaths({ cx: 1180, cy: 60, rings: 12, minR: 24, maxR: 520, seed: 51, squash: 0.6 });
+const quick = [
+  canShow(phone) && { label: f.call, href: `tel:+${phone.value}`, icon: 'Phone' },
+  canShow(whatsapp) && { label: 'WhatsApp', href: waHref, icon: 'MessageCircle', external: true },
+  canShow(email) && { label: f.mail, href: `mailto:${email.value}`, icon: 'Mail' },
+].filter(Boolean) as { label: string; href: string; icon: string; external?: boolean }[];
 ---
 <footer class="on-dark section-dark-grad relative overflow-hidden bg-navy-900 text-paper/70">
   <div class="pointer-events-none absolute -top-40 left-1/2 h-80 w-[60rem] -translate-x-1/2 rounded-full bg-gold/[0.06] blur-3xl" aria-hidden="true"></div>
+  <svg class="contour-drift pointer-events-none absolute right-0 top-0 h-[26rem] w-full max-w-5xl opacity-[0.12]" viewBox="0 0 1400 420" preserveAspectRatio="xMaxYMin slice" aria-hidden="true">
+    {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.2 : 0.6} />)}
+  </svg>
   <!-- Llamado a la acción -->
   <div class="container-aco">
     <div class="flex flex-col gap-8 border-b border-paper/10 py-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
       <div>
         <Logo tone="light" size="md" />
         <p class="mt-8 max-w-xl font-serif text-[2rem] leading-[1.1] text-paper sm:text-5xl" style="font-weight:450">{f.ctaTitle}</p>
+        <ul class="mt-7 flex flex-wrap gap-2.5">
+          {quick.map((q) => (
+            <li>
+              <a href={q.href} {...(q.external ? { target: '_blank', rel: 'noopener noreferrer' } : {})} class="group/q inline-flex items-center gap-2 rounded-full border border-paper/15 bg-paper/[0.04] py-2 pl-2 pr-4 text-sm text-paper/80 backdrop-blur transition-[border-color,background-color,color] duration-300 hover:border-gold/60 hover:bg-paper/[0.08] hover:text-paper">
+                <span class="inline-flex h-7 w-7 items-center justify-center rounded-full bg-gold/15 text-gold transition-colors duration-300 group-hover/q:bg-gold group-hover/q:text-navy-900"><Icon name={q.icon} size={14} /></span>
+                {q.label}
+                {q.external && <span class="sr-only">{f.newTab}</span>}
+              </a>
+            </li>
+          ))}
+        </ul>
       </div>
       <a href={sectionHref(lang, 'contacto')} class="btn btn-gold group/cta w-full gap-3 py-0 pl-7 pr-2 sm:w-auto">
         {f.ctaButton}
@@ -41,14 +62,14 @@ const year = 2026;
     <nav class="lg:col-span-2 lg:col-start-5" aria-label={f.navLabel}>
       <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.nav}</h2>
       <ul class="mt-5 space-y-2.5 text-sm">
-        {navIds.map((id) => <li><a href={sectionHref(lang, id)} class="link-underline transition-colors hover:text-paper">{t.nav[id]}</a></li>)}
+        {navIds.map((id) => <li><a href={sectionHref(lang, id)} class="foot-link group/l inline-flex items-center gap-0 transition-[color,gap] duration-300 hover:gap-2 hover:text-paper"><span class="h-px w-0 bg-gold transition-[width] duration-300 group-hover/l:w-3" aria-hidden="true"></span>{t.nav[id]}</a></li>)}
       </ul>
     </nav>
 
     <div class="lg:col-span-3">
       <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.services}</h2>
       <ul class="mt-5 space-y-2.5 text-sm">
-        {(Object.keys(serviceIcons) as ServiceSlug[]).map((s) => <li><a href={sectionHref(lang, 'servicios')} class="link-underline transition-colors hover:text-paper">{t.services.items[s].title}</a></li>)}
+        {(Object.keys(serviceIcons) as ServiceSlug[]).map((s) => <li><a href={sectionHref(lang, 'servicios')} class="group/l inline-flex items-center gap-0 transition-[color,gap] duration-300 hover:gap-2 hover:text-paper"><span class="h-px w-0 bg-gold transition-[width] duration-300 group-hover/l:w-3" aria-hidden="true"></span>{t.services.items[s].title}</a></li>)}
       </ul>
     </div>
 

@@ -264,7 +264,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
         <p id={id('service-hint')} className="-mt-2 mb-4 text-sm text-graphite-500">
           {t.serviceHint} <span aria-hidden="true" className="text-gold-ink">*</span>
         </p>
-        <div className="grid grid-cols-2 gap-2.5 md:grid-cols-4">
+        <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:grid-cols-4 md:gap-2.5">
           {services.map((s, i) => {
             const Icon = serviceIcons[i] ?? CircleHelp;
             const checked = values.service === s;
@@ -272,7 +272,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
               <label
                 key={s}
                 className={[
-                  'service-chip group relative flex min-h-[6.5rem] cursor-pointer flex-col justify-between gap-3 rounded-[2px] border p-3.5 text-[0.84rem] font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
+                  'service-chip group relative flex cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 min-[480px]:min-h-[6.5rem] min-[480px]:flex-col min-[480px]:items-stretch min-[480px]:justify-between min-[480px]:p-3.5 text-[0.84rem] font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
                   checked
                     ? 'border-gold bg-gold/15 text-navy shadow-[0_0_0_1px_var(--color-gold),0_14px_30px_-18px_rgb(0_0_0/0.5)]'
                     : errors.service
@@ -289,11 +289,11 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                   onChange={() => update('service', s)}
                   className="sr-only"
                 />
-                <span className="flex items-center justify-between">
+                <span className="contents min-[480px]:flex min-[480px]:items-center min-[480px]:justify-between">
                   <Icon size={18} strokeWidth={1.6} className={checked ? 'text-navy' : 'text-gold-ink'} aria-hidden="true" />
                   <span
                     className={[
-                      'inline-flex h-4 w-4 items-center justify-center rounded-full border transition-colors duration-300',
+                      'order-last inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 min-[480px]:order-none',
                       checked ? 'border-gold bg-gold text-navy-900' : 'border-navy/25',
                     ].join(' ')}
                     aria-hidden="true"
@@ -301,7 +301,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                     {checked && <Check size={10} strokeWidth={3.5} />}
                   </span>
                 </span>
-                <span>{s}</span>
+                <span className="flex-1 min-[480px]:flex-none">{s}</span>
               </label>
             );
           })}

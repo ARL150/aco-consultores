@@ -137,7 +137,8 @@ html[data-theme='dark'] {
   --color-graphite-500: #b1b1af;
   --color-gold-ink: #d4b98b;
 }
-html[data-theme='dark'] .on-dark {
+html[data-theme='dark'] .on-dark,
+html[data-theme='dark'] #site-header[data-open='true'] {
   --color-navy: #2c2c31;
   --color-navy-800: #2c2c31;
   --color-navy-900: #252529;
