@@ -119,6 +119,8 @@ const es = {
     title: 'Pensado para organizaciones con retos reales.',
     intro: 'Nuestro enfoque se dirige a organizaciones que buscan ordenar su gestión, planear mejor y crecer con bases sólidas.',
     draft: 'Categorías propuestas · pendientes de validación',
+    ctaText: '¿Tu organización enfrenta alguno de estos retos?',
+    ctaLink: 'Hablemos',
     items: [
       { title: 'Pequeñas y medianas empresas', text: 'Negocios que buscan ordenar su gestión y crecer con bases sólidas.' },
       { title: 'Organizaciones privadas', text: 'Entidades que requieren revisar estructuras, procesos y recursos.' },
@@ -396,6 +398,8 @@ const en: Dict = {
     title: 'Designed for organizations facing real challenges.',
     intro: 'Our focus is on organizations that want to put their management in order, plan better and grow on solid foundations.',
     draft: 'Proposed categories · pending validation',
+    ctaText: 'Is your organization facing any of these challenges?',
+    ctaLink: "Let's talk",
     items: [
       { title: 'Small and medium-sized businesses', text: 'Businesses looking to organize their management and grow on solid foundations.' },
       { title: 'Private organizations', text: 'Entities that need to review structures, processes and resources.' },

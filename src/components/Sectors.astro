@@ -1,41 +1,106 @@
 ---
 import Icon from './Icon.astro';
 import { sectorIcons } from '@/config/site';
-import { useT } from '@/i18n/ui';
-const t = useT(Astro.currentLocale).sectors;
+import { getLang, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].sectors;
+const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<section id="sectores" class="section relative overflow-clip bg-stone/60" aria-labelledby="sectors-title">
+<section id="sectores" class="section mesh-b relative overflow-clip bg-stone/60" aria-labelledby="sectors-title">
+  <div class="pointer-events-none absolute -left-40 top-1/4 h-[26rem] w-[26rem] rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true"></div>
+
   <div class="container-aco grid gap-14 lg:grid-cols-12 lg:gap-10">
     <div class="lg:col-span-4">
       <div class="lg:sticky lg:top-32">
         <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
         <h2 id="sectors-title" class="h-section mt-6" data-split>{t.title}</h2>
         <p class="mt-6 text-lg leading-relaxed text-graphite" data-reveal>{t.intro}</p>
-        <span class="mt-10 hidden h-px w-24 origin-left bg-gold lg:block" data-reveal="fade" aria-hidden="true"></span>
+        <ol class="mt-10 hidden space-y-3 border-t border-navy/10 pt-8 lg:block" aria-hidden="true" data-reveal="stagger">
+          {t.items.map((s, i) => (
+            <li class="flex items-center gap-3 text-sm text-graphite-500" data-reveal-item>
+              <span class="font-serif text-xs text-gold-ink">{num(i)}</span>
+              <span class="h-px w-4 bg-navy/20"></span>
+              {s.title}
+            </li>
+          ))}
+        </ol>
       </div>
     </div>
 
-    <ul class="grid gap-5 sm:grid-cols-2 sm:pb-12 lg:col-span-8" data-reveal="stagger">
-      {t.items.map((s, i) => (
-        <li data-reveal-item class={i % 2 === 1 ? 'sm:translate-y-12' : ''}>
-          <div
-            class="group relative h-full overflow-hidden rounded-[2px] border border-navy/10 bg-paper p-8 hover:border-navy/20 hover:shadow-[0_30px_60px_-32px_rgb(20_39_53/0.45)]"
-            data-spotlight
-            data-tilt
-          >
-            <span class="sector-num pointer-events-none absolute -right-2 -top-4 font-serif text-[6.5rem] leading-none" aria-hidden="true">
-              {String(i + 1).padStart(2, '0')}
-            </span>
-            <span class="relative inline-flex h-12 w-12 items-center justify-center rounded-full bg-navy text-paper transition-[background-color,color,transform] duration-500 ease-editorial group-hover:rotate-[-10deg] group-hover:scale-110 group-hover:bg-gold group-hover:text-navy-900">
-              <Icon name={sectorIcons[i]!} size={20} />
-            </span>
-            <h3 class="mt-10 font-serif text-[1.4rem] leading-snug">{s.title}</h3>
-            <p class="mt-3 text-[0.94rem] leading-relaxed text-graphite-500">{s.text}</p>
-            <span class="mt-8 block h-px w-10 bg-gold transition-[width] duration-700 ease-editorial group-hover:w-full" aria-hidden="true"></span>
-          </div>
-        </li>
-      ))}
-    </ul>
+    <div class="lg:col-span-8">
+      <ul class="grid gap-5 sm:grid-cols-2 sm:pb-12" data-reveal="stagger">
+        {t.items.map((s, i) => (
+          <li data-reveal-item class={i % 2 === 1 ? 'sm:translate-y-12' : ''}>
+            <article class="grad-border group relative flex h-full flex-col overflow-hidden rounded-[2px] border border-navy/10 bg-white hover:border-gold/60 hover:shadow-[0_30px_60px_-32px_rgb(0_0_0/0.45)]" data-tilt>
+              <!-- Ilustración -->
+              <div class="on-dark panel-grad relative h-44 overflow-hidden bg-navy">
+                <svg viewBox="0 0 300 170" class="absolute inset-0 h-full w-full" preserveAspectRatio="xMidYMid meet" aria-hidden="true" data-draw>
+                  <g fill="none" stroke="#F8F7F4" stroke-opacity=".08">
+                    {Array.from({ length: 5 }).map((_, k) => <path d={`M0 ${30 + k * 30} H300`} />)}
+                  </g>
+                  {i === 0 && (
+                    <g fill="none" stroke-linecap="butt">
+                      {[38, 56, 48, 74, 66, 96].map((h, k) => (
+                        <path d={`M${58 + k * 36} 148 V${148 - h}`} stroke={k === 5 ? '#B79B69' : '#F8F7F4'} stroke-opacity={k === 5 ? 1 : 0.35} stroke-width="16" />
+                      ))}
+                      <path d="M40 148 H262" stroke="#F8F7F4" stroke-opacity=".4" stroke-width="1.5" />
+                    </g>
+                  )}
+                  {i === 1 && (
+                    <g fill="none" stroke="#F8F7F4" stroke-opacity=".55" stroke-width="2" stroke-linejoin="round">
+                      <path d="M70 62 L150 26 L230 62 Z" stroke="#B79B69" stroke-opacity="1" />
+                      <path d="M66 70 H234" />
+                      {[88, 122, 156, 190].map((x) => <path d={`M${x + 6} 78 V136`} stroke-width="8" stroke-opacity=".35" />)}
+                      <path d="M58 144 H242" />
+                      <path d="M50 152 H250" stroke="#B79B69" stroke-opacity="1" />
+                    </g>
+                  )}
+                  {i === 2 && (
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2">
+                      <path d="M60 148 H240" stroke="#F8F7F4" stroke-opacity=".4" />
+                      <path d="M150 148 C150 118 152 100 150 70" stroke="#F8F7F4" stroke-opacity=".8" />
+                      <path d="M150 104 C128 102 112 88 108 68 C130 68 146 82 150 104" stroke="#B79B69" />
+                      <path d="M151 84 C170 80 186 66 190 46 C168 46 154 60 151 84" stroke="#B79B69" />
+                      <path d="M150 70 C150 60 150 52 150 44" stroke="#F8F7F4" stroke-opacity=".5" stroke-dasharray="2 6" />
+                    </g>
+                  )}
+                  {i === 3 && (
+                    <g fill="none" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M30 140 L85 118 L130 126 L180 90 L228 66 L272 32" stroke="#B79B69" stroke-width="2.4" />
+                      <path d="M256 30 L272 32 L268 48" stroke="#B79B69" stroke-width="2.4" />
+                      {[[85, 118], [130, 126], [180, 90], [228, 66]].map(([x, y]) => <circle cx={x} cy={y} r="3.5" class="fill-navy" stroke="#F8F7F4" stroke-width="1.5" />)}
+                    </g>
+                  )}
+                </svg>
+                <span class="absolute left-5 top-5 inline-flex h-11 w-11 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-700 ease-editorial group-hover:rotate-[-12deg] group-hover:scale-110">
+                  <Icon name={sectorIcons[i]!} size={19} />
+                </span>
+                <span class="absolute bottom-3 right-5 font-serif text-xs text-paper/45" aria-hidden="true">{num(i)} / {num(t.items.length - 1)}</span>
+              </div>
+
+              <div class="flex flex-1 flex-col p-7 sm:p-8">
+                <h3 class="font-serif text-[1.45rem] leading-snug">{s.title}</h3>
+                <p class="mt-3 text-[0.95rem] leading-relaxed text-graphite-500">{s.text}</p>
+                <span class="mt-auto block pt-7" aria-hidden="true">
+                  <span class="block h-px w-10 bg-gold transition-[width] duration-700 ease-editorial group-hover:w-full"></span>
+                </span>
+              </div>
+            </article>
+          </li>
+        ))}
+      </ul>
+
+      <!-- Llamado -->
+      <a href={sectionHref(lang, 'contacto')} class="group mt-12 flex flex-col gap-4 rounded-[2px] border border-navy/10 bg-white/60 p-6 transition-colors duration-500 hover:border-gold/60 sm:mt-16 sm:flex-row sm:items-center sm:justify-between sm:p-7" data-reveal>
+        <span class="font-serif text-[1.3rem] leading-snug text-navy">{t.ctaText}</span>
+        <span class="inline-flex shrink-0 items-center gap-3 text-sm font-semibold text-navy">
+          {t.ctaLink}
+          <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-navy text-gold transition-transform duration-500 ease-editorial group-hover:rotate-[-45deg]">
+            <Icon name="ArrowRight" size={16} />
+          </span>
+        </span>
+      </a>
+    </div>
   </div>
 </section>
 

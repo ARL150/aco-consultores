@@ -11,7 +11,7 @@ const contactHref = sectionHref(lang, 'contacto');
 const rings = contourPaths({ cx: 380, cy: 120, rings: 12, minR: 18, maxR: 460, seed: 2282, squash: 0.68 });
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
-<section id="servicios" class="on-dark section relative overflow-clip bg-navy text-paper" aria-labelledby="services-title">
+<section id="servicios" class="on-dark section section-dark-grad relative overflow-clip bg-navy text-paper" aria-labelledby="services-title">
   <div class="pointer-events-none absolute -right-40 -top-40 h-[34rem] w-[34rem] rounded-full border border-paper/[0.06]" aria-hidden="true" data-parallax="80"></div>
   <div class="pointer-events-none absolute -right-20 -top-20 h-[34rem] w-[34rem] rounded-full border border-gold/[0.12]" aria-hidden="true" data-parallax="40"></div>
   <div class="pointer-events-none absolute -left-40 bottom-0 h-96 w-96 rounded-full bg-gold/[0.07] blur-3xl" aria-hidden="true"></div>
@@ -75,7 +75,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
       <!-- Panel de detalle (escritorio) -->
       <div class="hidden lg:col-span-5 lg:block">
-        <div id="svc-panel" class="relative overflow-hidden rounded-[2px] border border-paper/10 bg-navy-900 lg:sticky lg:top-28" data-reveal data-reveal-delay="0.15">
+        <div id="svc-panel" class="panel-grad relative overflow-hidden rounded-[2px] border border-paper/10 bg-navy-900 lg:sticky lg:top-28" data-reveal data-reveal-delay="0.15">
           <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
           </svg>

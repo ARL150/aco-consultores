@@ -17,7 +17,7 @@ if (canShow(email)) rows.push({ icon: 'Mail', label: t.contact.email, value: ema
 if (canShow(whatsapp)) rows.push({ icon: 'MessageCircle', label: 'WhatsApp', value: t.contact.whatsapp, href: waHref, external: true, pending: !whatsapp.confirmed });
 rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join(', '), href: mapLinks.google, external: true });
 ---
-<section id="contacto" class="section relative overflow-clip" aria-labelledby="contact-title">
+<section id="contacto" class="section mesh-b relative overflow-clip" aria-labelledby="contact-title">
   <div class="pointer-events-none absolute -right-40 top-20 h-[30rem] w-[30rem] rounded-full bg-gold/10 blur-3xl" aria-hidden="true"></div>
 
   <div class="container-aco">
@@ -29,7 +29,7 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
 
     <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Panel de contacto -->
-      <aside class="on-dark relative overflow-hidden rounded-[2px] bg-navy p-8 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
+      <aside class="on-dark panel-grad relative overflow-hidden rounded-[2px] bg-navy p-8 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
         <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
         </svg>

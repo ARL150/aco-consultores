@@ -93,7 +93,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
           </div>
         </div>
 
-        <figure data-tilt data-spotlight class="on-dark grain relative aspect-[4/5] overflow-hidden rounded-[2px] bg-navy sm:aspect-[16/11] lg:aspect-[4/5]">
+        <figure data-tilt data-spotlight class="on-dark panel-grad grain relative aspect-[4/5] overflow-hidden rounded-[2px] bg-navy sm:aspect-[16/11] lg:aspect-[4/5]">
           {heroImage ? (
             <Picture src={heroImage.src} alt={heroImage.alt} formats={['avif', 'webp']} widths={[480, 800, 1200]} sizes="(min-width: 1024px) 40vw, 100vw" loading="eager" fetchpriority="high" class="h-full w-full object-cover" />
           ) : (
