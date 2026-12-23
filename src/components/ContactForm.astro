@@ -62,6 +62,13 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
                 </a>
               </li>
             ))}
+              <li class="flex items-center gap-4 border-b border-paper/10 py-5" data-reveal-item>
+                <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold"><Icon name="Clock" size={17} /></span>
+                <span class="min-w-0 flex-1">
+                  <span class="block text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-paper/50">{t.hours.label}</span>
+                  <span class="mt-1 block text-[0.95rem] text-paper">{t.hours.value}</span>
+                </span>
+              </li>
           </ul>
         </div>
       </aside>

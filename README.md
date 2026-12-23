@@ -23,7 +23,7 @@ cp .env.example .env     # complete FORMSPREE_FORM_ID para que el formulario env
 npm run dev              # http://localhost:4321
 npm run build            # astro check + build de producción
 npm run preview
-npm run og               # regenera public/og-image.png
+npm run brand            # regenera iconos e imagen para compartir
 ```
 
 Requiere Node.js 22 o superior.
@@ -66,17 +66,17 @@ Cada dato no confirmado tiene `confirmed: false` / `verified: false`:
 - `contentApproved: false`: servicios, metodología, sectores y misión/visión/valores muestran una nota de «propuesta».
 - `geo.mapsQuery`: consulta de la dirección en el formato que Google Maps reconoce.
 
-Fotografía: `src/config/media.ts` (instrucciones dentro). Logotipo provisional: `src/components/Logo.astro`.
+Fotografía: `src/config/media.ts` (instrucciones dentro). Logotipo: `src/config/logo.ts` y `src/components/Logo.astro`; tras modificarlo, `npm run brand` regenera los iconos y la imagen para compartir.
 
 ## Pendiente de confirmar con el cliente
 
 1. **Ubicación exacta.** Google Maps reconoce «C. Río Tesechoacan 51, Cuauhtémoc, 91069 Xalapa-Enríquez» y coloca su pin (se usa en el mapa y los botones). El cliente debe confirmar que el pin de Google está en la puerta correcta; si no, copiar las coordenadas exactas en `site.geo.pin` con `verified: true`.
-2. **Teléfono** 228 224 3637: vigencia. (WhatsApp confirmado: 228 104 9913.)
-3. **Correo** vargasrubin@hotmail.com: vigencia y si debe recibir las solicitudes.
+2. **Teléfono y WhatsApp** 228 212 3906: confirmado (dic. 2026).
+3. **Correo** vargasrubin@acoconsultores.com: verificar que el buzón ya exista y reciba mensajes.
 4. **Servicios** propuestos (7 áreas).
 5. **Metodología**, **sectores**, **misión, visión y valores**.
-6. **Logotipo oficial** (el actual es un identificador tipográfico provisional).
+6. **Logotipo oficial**: aplicado. Está vectorizado a partir de un JPG; si el cliente tiene el archivo original (AI/SVG), conviene usarlo.
 7. **Fotografía** autorizada para hero y sección Nosotros.
 8. **Aviso de privacidad**: responsable del tratamiento y revisión jurídica.
-9. Horarios, redes sociales y dominio definitivo (no se publicó nada de esto).
+9. Redes sociales y dominio definitivo (no se publicó nada de esto).
 10. Cualquier mención a integrantes del equipo (no se publicó ninguna).

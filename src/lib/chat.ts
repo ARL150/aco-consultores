@@ -1,7 +1,7 @@
 /** Lógica del asistente: menú guiado, búsqueda por palabras clave y solicitud para WhatsApp. */
 import type { ServiceSlug } from '@/config/site';
 import type { ChatData } from '@/components/ChatAssistant.astro';
-import { formatDate, mexicoDate } from '@/lib/validation';
+import { formatDate, isWeekend, mexicoDate } from '@/lib/validation';
 import { serviceKeywords, topicKeywords, type TopicId } from '@/i18n/chat';
 
 type Option = { label: string; run: () => void };
@@ -158,7 +158,7 @@ function nextDays() {
   const days: string[] = [];
   for (let i = 1; days.length < 5; i++) {
     const iso = mexicoDate(i);
-    if (![0, 6].includes(new Date(`${iso}T12:00:00Z`).getUTCDay()) && !/-(12-25|01-01)$/.test(iso)) days.push(formatDate(iso, data.lang));
+    if (!isWeekend(iso) && !/-(12-25|01-01)$/.test(iso)) days.push(formatDate(iso, data.lang));
   }
   return days;
 }

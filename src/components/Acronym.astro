@@ -2,9 +2,16 @@
 /** Significado de ACO: cada letra enlaza con la sección de la página que la desarrolla. */
 import Icon from './Icon.astro';
 import { site } from '@/config/site';
+import { letters, LOGO_H, type Letter } from '@/config/logo';
 import { getLang, sectionHref, ui } from '@/i18n/ui';
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang].acronym;
+/** Letra del logotipo como máscara, para que el destello la recorra. */
+const letterStyle = (k: Letter) => {
+  const l = letters[k];
+  const svg = `<svg xmlns='http://www.w3.org/2000/svg' viewBox='${l.x} 0 ${l.w} ${LOGO_H}'><path fill-rule='evenodd' d='${l.d}'/></svg>`;
+  return `aspect-ratio:${l.w}/${LOGO_H};--m:url("data:image/svg+xml,${encodeURIComponent(svg).replace(/'/g, '%27')}")`;
+};
 const targets = ['servicios', 'metodologia', 'sectores'];
 ---
 <section id="significado" class="mesh-b relative overflow-clip border-t border-navy/10 py-16 sm:py-24" aria-labelledby="acronym-title">
@@ -18,8 +25,8 @@ const targets = ['servicios', 'metodologia', 'sectores'];
     <ol class="mt-10 grid border-y border-navy/15 sm:mt-14 lg:grid-cols-3" data-reveal="stagger">
       {t.items.map((it, i) => (
         <li class="border-navy/15 max-lg:[&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-r" data-reveal-item>
-          <a href={sectionHref(lang, targets[i]!)} class="group grid h-full grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:py-9 lg:flex lg:flex-col lg:px-8 lg:py-10">
-            <span class="aco-letter self-start font-serif text-[4.5rem] leading-[0.85] text-gold-ink transition-transform duration-500 ease-editorial group-hover:-translate-y-1 sm:text-[6.5rem] lg:text-[8.5rem]" aria-hidden="true">{it.word[0]}</span>
+          <a href={sectionHref(lang, targets[i]!)} class="group grid h-full grid-cols-[72px_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:py-9 lg:flex lg:flex-col lg:px-8 lg:py-10">
+            <span class="aco-letter h-[40px] transition-transform duration-500 ease-editorial group-hover:-translate-y-1 sm:h-16 lg:h-20" style={letterStyle(it.word[0] as Letter)} aria-hidden="true"></span>
             <span class="min-w-0 lg:mt-8 lg:flex lg:flex-1 lg:flex-col">
               <span class="block font-serif text-[1.6rem] leading-tight text-navy [overflow-wrap:anywhere] sm:text-3xl" lang="es">
                 {it.link && <span class="block font-sans text-sm text-graphite-500">{it.link}</span>}{it.word}
@@ -41,9 +48,9 @@ const targets = ['servicios', 'metodologia', 'sectores'];
 <style>
   /* Destello dorado que recorre las letras una tras otra */
   .aco-letter {
-    padding-bottom: 0.08em;
+    display: block; justify-self: start; align-self: flex-start;
+    -webkit-mask: var(--m) left center / contain no-repeat; mask: var(--m) left center / contain no-repeat;
     background: linear-gradient(105deg, var(--color-gold-ink) 42%, color-mix(in srgb, var(--color-gold-ink) 30%, #fff) 50%, var(--color-gold-ink) 58%) 100% 0 / 300% 100%;
-    background-clip: text; -webkit-background-clip: text; color: transparent;
   }
   @media (prefers-reduced-motion: no-preference) {
     .aco-letter { animation: aco-shine 6s var(--ease-editorial) infinite; }
@@ -52,5 +59,5 @@ const targets = ['servicios', 'metodologia', 'sectores'];
   }
   @keyframes aco-shine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
   :global(html.a11y-motion) .aco-letter { animation: none; }
-  @media print { .aco-letter { background: none; color: #111; } }
+  @media print { .aco-letter { background: #111; print-color-adjust: exact; } }
 </style>

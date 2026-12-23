@@ -1,0 +1,70 @@
+---
+/** Ilustración animada de cada etapa de la metodología (SVG decorativo). */
+interface Props { step: number; class?: string }
+const { step, class: className } = Astro.props;
+---
+<svg viewBox="0 0 320 170" class:list={['method-art', className]} fill="none" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+  {step === 0 && (
+    <>
+      <rect class="l" x="92" y="18" width="136" height="134" rx="6" />
+      {[44, 64, 84, 104, 124].map((y, i) => <path class={i === 2 ? 'g' : 'l'} d={`M112 ${y}h${[70, 96, 60, 88, 48][i]}`} />)}
+      <g class="lens"><circle cx="150" cy="70" r="30" class="glass" /><circle class="g" cx="150" cy="70" r="30" stroke-width="3" /><path class="g" stroke-width="6" d="m172 92 22 22" /></g>
+    </>
+  )}
+  {step === 1 && (
+    <>
+      <path class="l" d="M48 22v124h226" />
+      {[52, 84, 64, 104, 78].map((h, i) => <rect class={`bar ${i === 3 ? 'gf' : 'lf'}`} style={`--n:${i}`} x={70 + i * 40} y={146 - h} width="22" height={h} />)}
+      <path class="g trend" pathLength="100" d="M66 104 L112 74 L152 88 L192 40 L262 26" />
+      <circle class="gf beat" cx="262" cy="26" r="6" />
+    </>
+  )}
+  {step === 2 && (
+    <>
+      <path class="l" d="M40 134c40 0 44-40 82-40s34 40 72 40 40-88 86-88" stroke-width="14" />
+      <path class="g flow" d="M40 134c40 0 44-40 82-40s34 40 72 40 40-88 86-88" />
+      {[[40, 134], [122, 94], [194, 134]].map(([x, y], i) => <circle class="stop beat" style={`--n:${i}`} cx={x} cy={y} r="8" />)}
+      <g class="flag"><path class="g" d="M280 46V8" stroke-width="3" /><path class="gf" d="M281 9h26l-7 9 7 9h-26Z" /></g>
+    </>
+  )}
+  {step === 3 && (
+    <>
+      <circle class="l" cx="160" cy="85" r="58" stroke-width="12" />
+      <g class="loop"><circle class="g" cx="160" cy="85" r="58" stroke-width="12" pathLength="100" stroke-dasharray="62 100" /></g>
+      <path class="check" pathLength="100" d="m134 86 18 18 36-38" />
+    </>
+  )}
+</svg>
+
+<style>
+  .l { stroke: rgb(248 247 244 / 0.24); }
+  .g { stroke: #b79b69; }
+  .gf { fill: #b79b69; }
+  .lf { fill: rgb(248 247 244 / 0.28); }
+  .glass { fill: rgb(183 155 105 / 0.16); }
+  .stop { fill: #f8f7f4; }
+  .check { stroke: #f8f7f4; stroke-width: 7; stroke-dasharray: 100; }
+  .beat, .loop, .bar, .flag { transform-box: fill-box; transform-origin: center; }
+  .bar { transform-origin: 50% 100%; }
+  .flag { transform-origin: 0 100%; }
+  .loop { transform-box: view-box; transform-origin: 160px 85px; rotate: -90deg; }
+  @media (prefers-reduced-motion: no-preference) {
+    .lens { animation: lens 6s ease-in-out infinite; }
+    .bar { animation: bar 4.5s cubic-bezier(0.22, 1, 0.36, 1) calc(var(--n) * 0.12s) infinite; }
+    .trend { stroke-dasharray: 100; animation: trend 4.5s ease-in-out infinite; }
+    .beat { animation: beat 2.2s ease-in-out calc(var(--n, 0) * 0.35s) infinite; }
+    .flow { stroke-dasharray: 8 9; animation: flow 1s linear infinite; }
+    .flag { animation: flag 2.6s ease-in-out infinite; }
+    .loop { animation: loop 5s linear infinite; }
+    .check { animation: check 5s ease-in-out infinite; }
+  }
+  :global(html.a11y-motion) .method-art * { animation: none; }
+  @keyframes lens { 0%, 100% { transform: translate(-14px, -22px); } 35% { transform: translate(34px, 0); } 70% { transform: translate(-6px, 32px); } }
+  @keyframes bar { 0% { transform: scaleY(0); } 28%, 90% { transform: none; } 100% { transform: scaleY(0); } }
+  @keyframes trend { 0%, 15% { stroke-dashoffset: 100; } 55%, 90% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+  @keyframes beat { 50% { transform: scale(1.35); } }
+  @keyframes flow { to { stroke-dashoffset: -17; } }
+  @keyframes flag { 50% { transform: skewY(-7deg); } }
+  @keyframes loop { from { rotate: -90deg; } to { rotate: 270deg; } }
+  @keyframes check { 0%, 20% { stroke-dashoffset: 100; } 45%, 92% { stroke-dashoffset: 0; opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+</style>

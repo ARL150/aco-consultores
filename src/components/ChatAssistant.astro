@@ -41,6 +41,7 @@ export type ChatData = typeof data;
   class="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-paper shadow-[0_14px_34px_-12px_rgb(13_27_38/0.6)] ring-1 ring-gold/40 transition-[transform,background-color] duration-300 ease-editorial hover:-translate-y-0.5 hover:bg-navy-700 sm:bottom-8 sm:right-8"
 >
   <Icon name="MessagesSquare" size={24} />
+  <span class="absolute right-0.5 top-0.5 h-3.5 w-3.5 rounded-full border-2 border-paper bg-gold" aria-hidden="true"></span>
   <span class="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-navy-900 px-4 py-2 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block" aria-hidden="true">{t.tip}</span>
 </button>
 
@@ -102,8 +103,12 @@ export type ChatData = typeof data;
     .chat-actions > :nth-child(4) { animation-delay: 0.15s !important; }
     .chat-actions > :nth-child(n + 5) { animation-delay: 0.2s !important; }
     html:not(.a11y-motion) #chat-open { animation: chat-launch 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards; }
-    html:not(.a11y-motion) #chat-open::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-gold); animation: pulse-ring 2.4s ease-out 2.5s 4 backwards; opacity: 0; pointer-events: none; }
+    html:not(.a11y-motion) #chat-open::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-gold); animation: chat-halo 3.6s ease-out 2.5s infinite; opacity: 0; pointer-events: none; }
+    html:not(.a11y-motion) #chat-open > svg { animation: chat-nudge 7.2s ease-in-out 2.5s infinite; }
   }
+  /* Halo corto: no llega a tocar la flecha de subir */
+  @keyframes chat-halo { 0% { opacity: 0.9; transform: scale(1); } 45%, 100% { opacity: 0; transform: scale(1.28); } }
+  @keyframes chat-nudge { 0%, 12%, 100% { transform: none; } 3% { transform: rotate(-12deg) scale(1.1); } 6% { transform: rotate(10deg) scale(1.1); } 9% { transform: rotate(-5deg); } }
   @keyframes chat-pop { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
   @keyframes chat-launch { from { opacity: 0; transform: translateY(20px) scale(0.7); } }
   #chat-dialog[open] { animation: chat-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }

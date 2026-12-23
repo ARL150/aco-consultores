@@ -10,7 +10,7 @@
     "preview": "astro preview",
     "check": "astro check",
     "astro": "astro",
-    "og": "node tools/generate-og.mjs"
+    "brand": "node tools/generate-brand.mjs"
   },
   "dependencies": {
     "@astrojs/react": "^7.1.9",

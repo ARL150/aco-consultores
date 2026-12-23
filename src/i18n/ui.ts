@@ -25,7 +25,7 @@ const es = {
     ogLocale: 'es_MX',
     homeTitle: 'ACO Consultores | Consultoría empresarial en Xalapa, Veracruz',
     description:
-      'ACO Consultores, Asesoría para la Calidad de las Organizaciones, ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz.',
+      'ACO Consultores, Asesoría para la Calidad en las Organizaciones, ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz.',
     skip: 'Saltar al contenido',
   },
   review: {
@@ -42,6 +42,8 @@ const es = {
   } satisfies Record<NavId, string>,
   header: {
     cta: 'Solicitar asesoría',
+    quote: 'Solicitar cotización',
+    quoteHint: 'Cuéntanos qué necesitas',
     openMenu: 'Abrir menú',
     closeMenu: 'Cerrar menú',
     mainNav: 'Principal',
@@ -53,7 +55,7 @@ const es = {
   hero: {
     eyebrow: 'Consultoría empresarial',
     lines: ['Transformamos los desafíos', 'empresariales en', '§oportunidades§ de crecimiento.'],
-    lead: 'Somos §Asesoría para la Calidad de las Organizaciones§. Impulsamos su desarrollo mediante soluciones estratégicas, análisis y acompañamiento profesional.',
+    lead: 'Somos §Asesoría para la Calidad en las Organizaciones§. Impulsamos su desarrollo mediante soluciones estratégicas, análisis y acompañamiento profesional.',
     primary: 'Conoce nuestros servicios',
     secondary: 'Contáctanos',
     panelTags: ['Análisis', 'Planeación', 'Estrategia'],
@@ -69,13 +71,13 @@ const es = {
     items: [
       { link: '', word: 'Asesoría', gloss: '', text: 'Escuchamos, analizamos tu situación y te orientamos para decidir con claridad.', cta: 'Ver servicios' },
       { link: 'para la', word: 'Calidad', gloss: '', text: 'Buscamos mejores procesos y damos seguimiento a las acciones acordadas.', cta: 'Ver metodología' },
-      { link: 'de las', word: 'Organizaciones', gloss: '', text: 'Acompañamos a empresas, emprendimientos y equipos que quieren gestionar mejor.', cta: 'Ver sectores' },
+      { link: 'en las', word: 'Organizaciones', gloss: '', text: 'Acompañamos a empresas, emprendimientos y equipos que quieren gestionar mejor.', cta: 'Ver sectores' },
     ],
   },
   story: {
     eyebrow: 'Nuestra historia',
     title: 'Nacida en Xalapa.',
-    text: 'ACO Consultores nació en Xalapa, Veracruz, con un propósito que lleva en el nombre: dar asesoría para la calidad de las organizaciones. Aquí está nuestra oficina y desde aquí acompañamos a quienes quieren trabajar mejor.',
+    text: 'ACO Consultores nació en Xalapa, Veracruz, con un propósito que lleva en el nombre: dar asesoría para la calidad en las organizaciones. Aquí está nuestra oficina y desde aquí acompañamos a quienes quieren trabajar mejor.',
     items: [
       { label: 'Nuestro origen', text: 'Xalapa, Veracruz: la ciudad donde empezamos y donde seguimos.' },
       { label: 'Nuestro propósito', text: 'Que cada organización trabaje con más orden, claridad y calidad.' },
@@ -203,6 +205,7 @@ const es = {
     factCity: 'Ciudad',
     openWith: 'Abrir con',
   },
+  hours: { label: 'Horario', value: 'Lunes a viernes, de 10:00 a 19:00' },
   contact: {
     eyebrow: 'Contacto',
     title: 'Estamos listos para escucharte.',
@@ -270,7 +273,7 @@ const es = {
     meetings: { reply: 'Llamada o correo', video: 'Videoconferencia', office: 'Visita en oficina' },
     date: 'Fecha que prefieres',
     slot: 'Horario que prefieres',
-    slots: { morning: 'Por la mañana', afternoon: 'Por la tarde' },
+    slots: { morning: 'Por la mañana (desde las 10:00)', afternoon: 'Por la tarde (hasta las 19:00)' },
     platform: 'Plataforma',
     platforms: { any: 'Sin preferencia', meet: 'Google Meet', zoom: 'Zoom', teams: 'Microsoft Teams' },
     meetingNote: 'Es una solicitud: te contactaremos para confirmar la hora exacta (hora del centro de México).',
@@ -286,7 +289,6 @@ const es = {
     contact: 'Contacto',
     rights: 'Todos los derechos reservados.',
     privacy: 'Aviso de privacidad',
-    provisional: 'Identidad gráfica provisional',
     ctaTitle: 'Hablemos de tu organización.',
     ctaButton: 'Solicitar asesoría',
     madeBy: 'Diseño y desarrollo por',
@@ -374,6 +376,8 @@ const en: Dict = {
   },
   header: {
     cta: 'Request a consultation',
+    quote: 'Request a quote',
+    quoteHint: 'Tell us what you need',
     openMenu: 'Open menu',
     closeMenu: 'Close menu',
     mainNav: 'Main',
@@ -385,7 +389,7 @@ const en: Dict = {
   hero: {
     eyebrow: 'Business consulting',
     lines: ['We turn business', 'challenges into', '§opportunities§ for growth.'],
-    lead: 'ACO stands for §Advisory for the Quality of Organizations§. We help them grow through strategic solutions, analysis and professional guidance.',
+    lead: 'ACO stands for §Advisory for Quality in Organizations§. We help them grow through strategic solutions, analysis and professional guidance.',
     primary: 'Explore our services',
     secondary: 'Contact us',
     panelTags: ['Analysis', 'Planning', 'Strategy'],
@@ -397,17 +401,17 @@ const en: Dict = {
     eyebrow: 'What ACO means',
     title: 'Our name says what we do.',
     intro: 'ACO stands for',
-    introEnd: ' (Advisory for the Quality of Organizations). Each word sums up part of our work.',
+    introEnd: ' (Advisory for Quality in Organizations). Each word sums up part of our work.',
     items: [
       { link: '', word: 'Asesoría', gloss: 'Advisory', text: 'We listen, analyze your situation and guide you toward clear decisions.', cta: 'See services' },
       { link: 'para la', word: 'Calidad', gloss: 'Quality', text: 'We look for better processes and follow up on the agreed actions.', cta: 'See our approach' },
-      { link: 'de las', word: 'Organizaciones', gloss: 'Organizations', text: 'We support companies, new ventures and teams that want to manage better.', cta: 'See sectors' },
+      { link: 'en las', word: 'Organizaciones', gloss: 'Organizations', text: 'We support companies, new ventures and teams that want to manage better.', cta: 'See sectors' },
     ],
   },
   story: {
     eyebrow: 'Our story',
     title: 'Born in Xalapa.',
-    text: 'ACO Consultores was born in Xalapa, Veracruz, with a purpose carried in its name: advisory for the quality of organizations. Our office is here, and from here we support those who want to work better.',
+    text: 'ACO Consultores was born in Xalapa, Veracruz, with a purpose carried in its name: advisory for quality in organizations. Our office is here, and from here we support those who want to work better.',
     items: [
       { label: 'Our origin', text: 'Xalapa, Veracruz: the city where we started and where we remain.' },
       { label: 'Our purpose', text: 'Helping every organization work with more order, clarity and quality.' },
@@ -535,6 +539,7 @@ const en: Dict = {
     factCity: 'City',
     openWith: 'Open with',
   },
+  hours: { label: 'Opening hours', value: 'Monday to Friday, 10:00 am to 7:00 pm' },
   contact: {
     eyebrow: 'Contact',
     title: 'We are ready to listen.',
@@ -602,7 +607,7 @@ const en: Dict = {
     meetings: { reply: 'Call or email', video: 'Video call', office: 'Office visit' },
     date: 'Preferred date',
     slot: 'Preferred time',
-    slots: { morning: 'Morning', afternoon: 'Afternoon' },
+    slots: { morning: 'Morning (from 10:00 am)', afternoon: 'Afternoon (until 7:00 pm)' },
     platform: 'Platform',
     platforms: { any: 'No preference', meet: 'Google Meet', zoom: 'Zoom', teams: 'Microsoft Teams' },
     meetingNote: 'This is a request: we will contact you to confirm the exact time (Central Mexico time).',
@@ -618,7 +623,6 @@ const en: Dict = {
     contact: 'Contact',
     rights: 'All rights reserved.',
     privacy: 'Privacy notice',
-    provisional: 'Provisional visual identity',
     ctaTitle: "Let's talk about your organization.",
     ctaButton: 'Request a consultation',
     madeBy: 'Designed & developed by',

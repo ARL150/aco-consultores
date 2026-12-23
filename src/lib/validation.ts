@@ -37,6 +37,9 @@ export const formatDate = (iso: string, lang: 'es' | 'en') =>
 
 const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
 
+/** El despacho atiende de lunes a viernes. */
+export const isWeekend = (iso: string) => [0, 6].includes(new Date(`${iso}T12:00:00Z`).getUTCDay());
+
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
 /** Teléfono mexicano: 10 dígitos, opcionalmente con +52 / 52 y separadores. */
@@ -61,7 +64,7 @@ const messages = {
     serviceBad: 'Selecciona una opción de la lista.',
     meetingBad: 'Selecciona una forma de atención.',
     dateEmpty: 'Elige una fecha.',
-    dateBad: 'Elige una fecha entre mañana y los próximos 90 días.',
+    dateBad: 'Elige un día de lunes a viernes, entre mañana y los próximos 90 días.',
     slotEmpty: 'Elige un horario.',
     platformBad: 'Selecciona una plataforma de la lista.',
     msgEmpty: 'Cuéntanos brevemente lo que necesitas.',
@@ -81,7 +84,7 @@ const messages = {
     serviceBad: 'Please select an option from the list.',
     meetingBad: 'Please select how you would like to meet.',
     dateEmpty: 'Please choose a date.',
-    dateBad: 'Choose a date between tomorrow and the next 90 days.',
+    dateBad: 'Choose a weekday (Monday to Friday) between tomorrow and the next 90 days.',
     slotEmpty: 'Please choose a time of day.',
     platformBad: 'Please select a platform from the list.',
     msgEmpty: 'Briefly tell us what you need.',
@@ -114,7 +117,7 @@ export function validateContact(p: ContactPayload, allowedServices: readonly str
   if (!(MEETINGS as readonly string[]).includes(p.meeting)) e.meeting = m.meetingBad;
   else if (needsDate(p.meeting)) {
     if (!p.date) { if (requireSchedule) e.date = m.dateEmpty; }
-    else if (!isDate(p.date) || p.date < mexicoDate(1) || p.date > mexicoDate(MAX_DAYS)) e.date = m.dateBad;
+    else if (!isDate(p.date) || isWeekend(p.date) || p.date < mexicoDate(1) || p.date > mexicoDate(MAX_DAYS)) e.date = m.dateBad;
     if (p.slot ? !(SLOTS as readonly string[]).includes(p.slot) : requireSchedule) e.slot = m.slotEmpty;
     if (p.meeting === 'video' && !(PLATFORMS as readonly string[]).includes(p.platform)) e.platform = m.platformBad;
   }

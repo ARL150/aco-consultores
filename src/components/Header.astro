@@ -1,13 +1,14 @@
 ---
 import Logo from './Logo.astro';
 import Icon from './Icon.astro';
-import { navIds, site, addressLines, mapLinks } from '@/config/site';
+import { navIds, site, addressLines, canShow, mapLinks } from '@/config/site';
 import { getLang, routes, sectionHref, ui, languages, type Lang, type RouteKey } from '@/i18n/ui';
 
 interface Props { route: RouteKey }
 const { route } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
+const wa = site.contact.whatsapp;
 const isHome = route === 'home';
 const nav = navIds.filter((id) => id !== 'inicio').map((id) => ({ id, label: t.nav[id], href: sectionHref(lang, id) }));
 const mobileNav = navIds.map((id) => ({ id, label: t.nav[id], href: sectionHref(lang, id) }));
@@ -26,7 +27,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
       class="relative flex h-20 items-center justify-between gap-2 rounded-full sm:gap-4 transition-[height,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
     >
       <a href={routes.home[lang]} class="brand shrink-0 rounded-sm" aria-label={t.header.home}>
-        <Logo size="md" />
+        <Logo />
       </a>
 
       <!-- Navegación de escritorio con indicador deslizante -->
@@ -93,15 +94,17 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
   </div>
 
   <!-- Menú móvil -->
-  <div id="mobile-menu" class="on-dark fixed inset-0 -z-10 hidden h-dvh w-full flex-col overflow-y-auto overflow-x-hidden overscroll-contain bg-navy px-6 pb-8 pt-28 text-paper sm:px-10">
+  <div id="mobile-menu" class="on-dark fixed inset-0 -z-10 hidden h-dvh w-full flex-col overflow-hidden bg-navy pt-24 text-paper">
     <svg class="pointer-events-none absolute bottom-0 right-0 h-[70%] max-w-full opacity-[0.07]" viewBox="0 0 200 200" aria-hidden="true">
       <g fill="none" stroke="#F8F7F4">{Array.from({ length: 9 }).map((_, i) => <circle cx="160" cy="160" r={20 + i * 18} />)}</g>
     </svg>
+    <!-- Solo se desplaza este bloque: así nunca pasa por debajo del logotipo -->
+    <div class="relative flex min-h-0 flex-1 flex-col overflow-y-auto overflow-x-hidden overscroll-contain px-6 pb-8 sm:px-10">
     <nav aria-label={t.header.mobileNav} class="relative flex-1">
       <ul>
         {mobileNav.map((item, i) => (
           <li>
-            <a href={item.href} class="mobile-link group flex items-center gap-5 border-b border-paper/10 py-4 font-serif text-[2rem] leading-tight text-paper">
+            <a href={item.href} class="mobile-link group flex items-center gap-5 border-b border-paper/10 py-3 font-serif text-[1.75rem] leading-tight text-paper">
               <span class="w-6 font-sans text-xs tracking-widest text-gold">{String(i + 1).padStart(2, '0')}</span>
               <span class="flex-1 transition-transform duration-500 ease-editorial group-hover:translate-x-2">{item.label}</span>
               <Icon name="ArrowUpRight" size={20} class="text-paper/30 transition-colors group-hover:text-gold" />
@@ -110,32 +113,44 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
         ))}
       </ul>
     </nav>
-    <div class="mobile-link relative mt-8 space-y-6">
-      <a href={sectionHref(lang, 'contacto')} class="btn btn-gold w-full">
-        {t.header.cta}
-        <Icon name="ArrowRight" size={16} class="arrow" />
+    <div class="mobile-link relative mt-7">
+      <a href={sectionHref(lang, 'contacto')} class="menu-quote group/m relative flex items-center gap-4 overflow-hidden rounded-2xl bg-gold p-4 text-[#121214]">
+        <span class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-[#121214] text-gold"><Icon name="FileText" size={20} /></span>
+        <span class="min-w-0 flex-1">
+          <span class="block text-lg font-bold leading-tight">{t.header.quote}</span>
+          <span class="mt-0.5 block text-sm">{t.header.quoteHint}</span>
+        </span>
+        <Icon name="ArrowRight" size={20} class="shrink-0 transition-transform duration-300 group-hover/m:translate-x-1" />
       </a>
-      <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="flex items-start gap-3 text-sm leading-relaxed text-paper/60">
+      <div class="menu-alts mt-3 grid grid-cols-[2fr_3fr] gap-3">
+        {canShow(wa) && (
+          <a href={`https://wa.me/${wa.number}?text=${encodeURIComponent(t.whatsapp.message)}`} target="_blank" rel="noopener noreferrer" class="menu-alt"><Icon name="MessageCircle" size={18} class="shrink-0 text-gold" />WhatsApp<span class="sr-only"> {t.footer.newTab}</span></a>
+        )}
+        <a href={sectionHref(lang, 'contacto')} data-pick-meeting="video" class="menu-alt"><Icon name="Video" size={18} class="shrink-0 text-gold" />{t.video.eyebrow}</a>
+      </div>
+      <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="mt-6 flex items-start gap-3 text-sm leading-relaxed text-paper/70">
         <Icon name="MapPin" size={16} class="mt-1 shrink-0 text-gold" />
-        <span>{site.name}<br />{addressLines.join(', ')}</span>
+        <span>{addressLines.join(', ')}<br />{t.hours.value}</span>
       </a>
+    </div>
     </div>
   </div>
 </header>
 
 <style>
-  /* Celular: el logotipo se compacta para que el botón de menú no se salga de la cápsula */
-  @media (max-width: 479px) {
-    .brand :global(> span) { gap: 0.5rem; }
-    .brand :global(> span > span:nth-child(3)) { letter-spacing: 0.18em; }
-  }
-  /* Con letra ampliada solo queda «ACO», para que el menú siempre quepa */
+  .menu-alt { display: flex; min-height: 3.25rem; align-items: center; justify-content: center; gap: 0.45rem; border-radius: 1rem; border: 1px solid rgb(248 247 244 / 0.2); background: rgb(248 247 244 / 0.05); padding: 0.5rem 0.4rem; font-size: min(0.9rem, 3.7vw); font-weight: 600; color: #f8f7f4; }
+  .menu-alt:hover { border-color: var(--color-gold); }
+  :global(html:is([data-text-size='2'], [data-text-size='3'])) .menu-alts { grid-template-columns: 1fr; }
+  .menu-quote:active, .menu-alt:active { transform: scale(0.98); }
+  .menu-quote::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.45) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
+  @media (prefers-reduced-motion: no-preference) { :global(html:not(.a11y-motion)) .menu-quote::after { animation: menu-shine 4.5s ease-in-out 0.9s infinite; } }
+  @keyframes menu-shine { 0% { transform: translateX(-100%); } 30%, 100% { transform: translateX(100%); } }
+  .brand :global(.logo) { width: 8rem; transition: opacity 0.3s; }
+  .brand:hover :global(.logo) { opacity: 0.8; }
+  /* Medidas fijas en celular para que el botón de menú siempre quepa, también con letra ampliada */
   @media (max-width: 639px) {
-    :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(> span > span:nth-child(2)),
-    :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(> span > span:nth-child(3)) { display: none; }
-  }
-  @media (max-width: 374px) {
-    .brand :global(> span > span:nth-child(2)), .brand :global(> span > span:nth-child(3)) { display: none; }
+    .brand :global(.logo) { width: 112px; }
+    :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(.logo) { width: 76px; }
   }
   #site-header[data-open='true'] .bar:first-child { transform: translateY(5.25px) rotate(45deg); }
   #site-header[data-open='true'] .bar:last-child { width: 1.25rem; transform: translateY(-5.25px) rotate(-45deg); }

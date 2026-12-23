@@ -31,7 +31,7 @@ export const site = {
   name: 'ACO Consultores',
   shortName: 'ACO',
   /** Significado de las siglas ACO. */
-  fullName: 'Asesoría para la Calidad de las Organizaciones',
+  fullName: 'Asesoría para la Calidad en las Organizaciones',
   tagline: 'Consultoría empresarial en Xalapa, Veracruz',
   description:
     'ACO Consultores ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz: análisis, planeación y soluciones estratégicas para organizaciones que buscan avanzar.',
@@ -72,30 +72,22 @@ export const site = {
 
   contact: {
     /** Teléfono de contacto. Formato E.164 sin «+». */
-    phone: { value: '522282243637', display: '228 224 3637', confirmed: true },
+    phone: { value: '522282123906', display: '228 212 3906', confirmed: true },
     /** Correo de contacto. */
-    email: { value: 'vargasrubin@hotmail.com', confirmed: true } satisfies ConfirmableValue,
-    /** WhatsApp: 228 104 9913 (distinto del teléfono). Formato internacional sin «+». */
+    email: { value: 'vargasrubin@acoconsultores.com', confirmed: true } satisfies ConfirmableValue,
+    /** WhatsApp del despacho: 228 212 3906 (el mismo número del teléfono). Formato internacional sin «+». */
     whatsapp: {
-      number: '522281049913',
+      number: '522282123906',
       confirmed: true,
       // El mensaje predeterminado está en src/i18n/ui.ts (whatsapp.message), en ambos idiomas.
     },
   },
 
-  /** Horario: PENDIENTE. Mientras sea null no se publica en ningún lugar. */
-  openingHours: null as string | null,
+  /** Horario: lunes a viernes. El texto visible está en src/i18n/ui.ts (hours). */
+  openingHours: { opens: '10:00', closes: '19:00', days: ['Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] },
 
   /** Perfiles sociales verificados. Vacío: no se inventan perfiles. */
   social: [] as { label: string; href: string }[],
-
-  /**
-   * LOGOTIPO
-   * El identificador «ACO / Consultores» del componente Logo.astro es PROVISIONAL.
-   * Cuando el cliente entregue su logotipo oficial, coloque el SVG en
-   * src/assets/logo.svg y sustitúyalo en Logo.astro.
-   */
-  logoIsProvisional: true,
 
   /** Responsable del tratamiento de datos para el aviso de privacidad. PENDIENTE. */
   privacyOwner: null as string | null,

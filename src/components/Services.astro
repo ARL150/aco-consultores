@@ -3,13 +3,11 @@ import Icon from './Icon.astro';
 import ServiceArt from './ServiceArt.astro';
 import { serviceIcons, type ServiceSlug } from '@/config/site';
 import { getLang, sectionHref, ui } from '@/i18n/ui';
-import { contourPaths } from '@/lib/contours';
 
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang].services;
 const items = (Object.keys(serviceIcons) as ServiceSlug[]).map((slug) => ({ slug, icon: serviceIcons[slug], ...t.items[slug] }));
 const contactHref = sectionHref(lang, 'contacto');
-const rings = contourPaths({ cx: 380, cy: 120, rings: 12, minR: 18, maxR: 460, seed: 2282, squash: 0.68 });
 const num = (i: number) => String(i + 1).padStart(2, '0');
 ---
 <section id="servicios" class="on-dark section section-dark-grad relative overflow-clip bg-navy text-paper" aria-labelledby="services-title">
@@ -19,9 +17,9 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
   <div class="container-aco relative">
     <div class="grid gap-8 lg:grid-cols-12 lg:items-end">
-      <div class="lg:col-span-7">
+      <div class="lg:col-span-8">
         <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
-        <h2 id="services-title" class="h-section mt-6 !text-paper" data-split>{t.title}</h2>
+        <h2 id="services-title" class="h-section mt-6 !text-paper lg:!text-[2.6rem] xl:!text-[3rem]" data-split>{t.title}</h2>
       </div>
       <div class="lg:col-span-4 lg:col-start-9" data-reveal data-reveal-delay="0.1">
         <p class="leading-relaxed text-paper/70">{t.intro}</p>
@@ -32,28 +30,28 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </div>
 
-    <div class="mt-16 grid gap-10 lg:mt-20 lg:grid-cols-12 lg:gap-12" data-services>
+    <div class="mt-16 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-10" data-services>
       <!-- Lista -->
       <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:block lg:gap-0 lg:border-t lg:border-paper/10" data-reveal="stagger">
         {items.map((s, i) => (
           <li data-reveal-item class="svc-item" style={`--i:${i}`}>
             <button
               type="button"
-              class="svc-row group relative flex h-full w-full flex-col gap-4 overflow-hidden rounded-xl border border-paper/15 p-5 text-left transition-colors duration-500 ease-editorial lg:flex-row lg:items-center lg:gap-6 lg:rounded-none lg:border-0 lg:border-b lg:border-paper/10 lg:px-2 lg:py-6"
+              class="svc-row group relative flex h-full w-full flex-col gap-4 overflow-hidden rounded-xl border border-paper/15 p-5 text-left transition-colors duration-500 ease-editorial lg:flex-row lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:border-b lg:border-paper/10 lg:px-4 lg:py-[1.05rem]"
               data-svc={i}
               aria-pressed={i === 0 ? 'true' : 'false'}
               aria-controls="svc-panel"
             >
-              <span class="svc-fill pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 bg-paper/[0.04] transition-transform duration-700 ease-editorial" aria-hidden="true"></span>
+              <span class="svc-fill pointer-events-none absolute inset-0 -z-10 origin-left scale-x-0 transition-transform duration-700 ease-editorial" aria-hidden="true"></span>
               <span class="flex items-center justify-between lg:contents">
-                <span class="svc-num font-serif text-sm text-paper/35 transition-colors duration-500 lg:w-8">{num(i)}</span>
-                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full border border-paper/15 text-gold lg:hidden">
+                <span class="svc-num font-serif text-sm text-paper/35 transition-colors duration-500 lg:w-6">{num(i)}</span>
+                <span class="inline-flex h-11 w-11 items-center justify-center rounded-full svc-ico border border-paper/15 text-gold transition-[background-color,color,transform] duration-500 ease-editorial">
                   <Icon name={s.icon} size={19} />
                 </span>
               </span>
               <span class="flex h-36 items-center justify-center rounded-lg bg-black/15 lg:hidden"><ServiceArt slug={s.slug} class="h-32 w-full" /></span>
               <span class="min-w-0 flex-1">
-                <span class="svc-title block font-serif text-[1.6rem] leading-tight text-paper transition-[color,transform] duration-500 ease-editorial lg:text-[1.75rem]">{s.title}</span>
+                <span class="svc-title block font-serif text-[1.6rem] leading-tight text-paper transition-[color,transform] duration-500 ease-editorial lg:text-[1.5rem] xl:text-[1.65rem]">{s.title}</span>
                 <span class="mt-2 block text-[0.95rem] leading-relaxed text-paper/75 lg:sr-only">{s.description}</span>
               </span>
               <span class="flex items-center justify-between gap-3 border-t border-paper/10 pt-4 text-sm font-semibold text-gold lg:hidden">
@@ -81,33 +79,29 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
       <!-- Panel de detalle (escritorio) -->
       <div class="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block lg:self-start">
-        <div id="svc-panel" class="panel-grad relative overflow-hidden rounded-[2px] border border-paper/10 bg-navy-900" data-reveal data-reveal-delay="0.15">
-          <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
-            {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
-          </svg>
-          <div class="relative grid min-h-[34rem] p-10">
+        <div id="svc-panel" class="relative overflow-hidden rounded-xl border border-paper/15 bg-navy-900 shadow-[0_40px_80px_-40px_rgb(0_0_0/0.8)]" data-reveal data-reveal-delay="0.15">
+          <div class="grid">
             {items.map((s, i) => (
               <article class="svc-card flex flex-col [grid-area:1/1]" data-card={i} data-active={i === 0 ? 'true' : 'false'} inert={i !== 0}>
-                <div class="flex items-start justify-between">
-                  <span class="svc-icon inline-flex h-16 w-16 items-center justify-center rounded-full bg-gold text-navy-900">
-                    <Icon name={s.icon} size={28} />
-                  </span>
-                  <span class="font-serif text-[5.5rem] leading-none text-paper/[0.07]" aria-hidden="true">{num(i)}</span>
+                <div class="svc-stage relative flex h-52 items-center justify-center overflow-hidden border-b border-paper/10 xl:h-60">
+                  <ServiceArt slug={s.slug} class="svc-pop h-[78%] w-full" />
+                  <span class="absolute left-6 top-5 text-sm font-semibold tabular-nums text-gold" aria-hidden="true">{num(i)}<span class="text-paper/40"> / {num(items.length - 1)}</span></span>
                 </div>
-                <ServiceArt slug={s.slug} class="svc-reveal my-6 w-full" />
-                <h3 class="svc-reveal mt-auto font-serif text-[2.1rem] leading-tight !text-paper">{s.title}</h3>
-                <p class="svc-reveal mt-4 max-w-sm leading-relaxed text-paper/70" style="--d:80ms">{s.description}</p>
-                <a href={contactHref} data-pick-service={s.title} class="svc-reveal btn btn-gold group/req mt-10 gap-3 self-start py-0 pl-6 pr-2" style="--d:160ms">
-                  {t.request}
-                  <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-gold transition-transform duration-500 ease-editorial group-hover/req:rotate-[-45deg]">
-                    <Icon name="ArrowRight" size={16} />
-                  </span>
-                </a>
+                <div class="flex flex-1 flex-col p-7 xl:p-8">
+                  <h3 class="svc-reveal font-serif text-[1.8rem] leading-tight !text-paper xl:text-[2rem]">{s.title}</h3>
+                  <p class="svc-reveal mb-6 mt-3 leading-relaxed text-paper/75" style="--d:70ms">{s.description}</p>
+                  <a href={contactHref} data-pick-service={s.title} class="svc-reveal btn btn-gold group/req mt-auto gap-3 self-start py-0 pl-6 pr-2" style="--d:140ms">
+                    {t.request}
+                    <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-navy-900 text-gold transition-transform duration-500 ease-editorial group-hover/req:rotate-[-45deg]">
+                      <Icon name="ArrowRight" size={16} />
+                    </span>
+                  </a>
+                </div>
               </article>
             ))}
           </div>
-          <div class="relative flex items-center gap-1.5 border-t border-paper/10 px-10 py-5" aria-hidden="true">
-            {items.map((_, i) => <span class="svc-dot h-1 flex-1 rounded-full bg-paper/10 transition-colors duration-500" data-dot={i}></span>)}
+          <div class="flex items-center gap-1.5 px-7 pb-6 xl:px-8" aria-hidden="true">
+            {items.map((_, i) => <span class="svc-dot relative h-1 flex-1 overflow-hidden rounded-full bg-paper/15" data-dot={i}></span>)}
           </div>
         </div>
         <p class="mt-4 flex items-center gap-2 text-xs text-paper/40" aria-hidden="true">
@@ -137,26 +131,38 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
   @media (max-width: 23.7rem) and (min-height: 40rem) { .svc-item { min-height: 30rem; } }
 
-  .svc-row[aria-pressed='true'] .svc-fill { transform: scaleX(1); }
   .svc-row[aria-pressed='true'] .svc-num { color: var(--color-gold); }
   .svc-row[aria-pressed='true'] .svc-title { color: var(--color-paper); }
   .svc-row[aria-pressed='true'] .svc-arrow { background: var(--color-gold); border-color: var(--color-gold); color: var(--color-navy-900); transform: rotate(-45deg); }
   @media (min-width: 64rem) {
-    .svc-row[aria-pressed='true'] .svc-title { transform: translateX(0.5rem); }
+    .svc-fill { background: linear-gradient(90deg, rgb(183 155 105 / 0.2), rgb(183 155 105 / 0.03)); box-shadow: inset 3px 0 0 var(--color-gold); }
+    .svc-row[aria-pressed='true'] .svc-fill { transform: scaleX(1); }
+    .svc-row[aria-pressed='true'] .svc-title { transform: translateX(0.35rem); }
+    .svc-row[aria-pressed='true'] .svc-ico { background: var(--color-gold); color: #121214; transform: scale(1.06); }
+    .svc-row:not([aria-pressed='true']) .svc-title { opacity: 0.72; }
   }
 
   .svc-card { opacity: 0; visibility: hidden; transition: opacity 0.5s var(--ease-editorial), visibility 0s 0.5s; }
   .svc-card[data-active='true'] { opacity: 1; visibility: visible; transition: opacity 0.5s var(--ease-editorial); }
   .svc-card .svc-reveal { opacity: 0; transform: translateY(14px); transition: opacity 0.6s var(--ease-editorial), transform 0.6s var(--ease-editorial); }
   .svc-card[data-active='true'] .svc-reveal { opacity: 1; transform: none; transition-delay: var(--d, 0ms); }
-  .svc-card .svc-icon { transform: scale(0.6) rotate(-30deg); transition: transform 0.7s cubic-bezier(0.34, 1.56, 0.64, 1); }
-  .svc-card[data-active='true'] .svc-icon { transform: none; }
-  .svc-dot[data-on='true'] { background: var(--color-gold); }
+  .svc-stage {
+    background:
+      radial-gradient(75% 90% at 50% 45%, rgb(183 155 105 / 0.2), transparent 70%),
+      radial-gradient(rgb(255 255 255 / 0.09) 1px, transparent 1.4px) 0 0 / 20px 20px,
+      rgb(0 0 0 / 0.22);
+  }
+  .svc-card .svc-pop { opacity: 0; transform: translateY(16px) scale(0.86); transition: opacity 0.5s, transform 0.8s cubic-bezier(0.34, 1.4, 0.64, 1); }
+  .svc-card[data-active='true'] .svc-pop { opacity: 1; transform: none; }
+  .svc-dot::after { content: ''; position: absolute; inset: 0; background: var(--color-gold); transform: scaleX(0); transform-origin: left; }
+  .svc-dot[data-on='true']::after { transform: none; }
+  [data-auto='true'] .svc-dot[data-current='true']::after { animation: svc-dot 5s linear; }
+  @keyframes svc-dot { from { transform: scaleX(0); } to { transform: none; } }
 
   @media (prefers-reduced-motion: reduce) {
-    .svc-card .svc-reveal, .svc-card .svc-icon { transform: none !important; transition: opacity 0.2s; }
+    .svc-card .svc-reveal, .svc-card .svc-pop { transform: none !important; transition: opacity 0.2s; }
   }
-  :global(.a11y-motion) .svc-card .svc-reveal, :global(.a11y-motion) .svc-card .svc-icon { transform: none !important; }
+  :global(.a11y-motion) .svc-card .svc-reveal, :global(.a11y-motion) .svc-card .svc-pop { transform: none !important; }
 </style>
 
 <script>
@@ -176,9 +182,26 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         c.dataset.active = String(j === i);
         c.inert = j !== i;
       });
-      dots.forEach((d, j) => (d.dataset.on = String(j <= i)));
+      paintDots();
     };
-    dots.forEach((d, j) => (d.dataset.on = String(j === 0)));
+    const paintDots = () => dots.forEach((d, j) => {
+      d.dataset.on = String(j <= current);
+      d.dataset.current = String(j === current);
+    });
+    paintDots();
+
+    // Recorrido automático en computadora: solo a la vista, y se detiene para siempre en cuanto la persona interactúa.
+    let timer: ReturnType<typeof setInterval> | undefined;
+    const stop = () => { clearInterval(timer); timer = undefined; root.dataset.auto = 'false'; };
+    const reduced = () => matchMedia('(prefers-reduced-motion: reduce)').matches || document.documentElement.classList.contains('a11y-motion');
+    const auto = new IntersectionObserver(([e]) => {
+      stop();
+      if (!e!.isIntersecting || !desktop.matches || reduced()) return;
+      root.dataset.auto = 'true';
+      timer = setInterval(() => (reduced() ? stop() : select((current + 1) % rows.length)), 5000);
+    }, { threshold: 0.35 });
+    auto.observe(root);
+    ['pointerover', 'focusin', 'pointerdown'].forEach((ev) => root.addEventListener(ev, () => { auto.disconnect(); stop(); }, { once: true }));
 
     rows.forEach((r, i) => {
       r.addEventListener('pointerenter', () => desktop.matches && select(i));

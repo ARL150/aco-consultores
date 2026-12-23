@@ -26,7 +26,7 @@ const quick = [
   <div class="container-aco">
     <div class="flex flex-col gap-8 border-b border-paper/10 py-14 sm:py-16 lg:flex-row lg:items-end lg:justify-between">
       <div>
-        <Logo tone="light" size="md" />
+        <Logo tone="light" variant="full" class="w-full max-w-[19rem] sm:max-w-[23rem]" />
         <p class="mt-8 max-w-xl font-serif text-[2rem] leading-[1.1] text-paper sm:text-5xl" style="font-weight:450">{f.ctaTitle}</p>
         <ul class="mt-7 flex flex-wrap gap-2.5">
           {quick.map((q) => (
@@ -52,8 +52,7 @@ const quick = [
   <!-- Columnas -->
   <div class="container-aco grid gap-10 pb-16 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
     <div class="lg:col-span-3">
-      <p class="max-w-xs font-serif text-lg leading-snug text-paper" lang="es">{site.fullName}</p>
-      <p class="mt-3 max-w-xs text-sm leading-relaxed">{f.text}</p>
+      <p class="max-w-xs text-sm leading-relaxed">{f.text}</p>
       <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="group mt-6 inline-flex items-start gap-3 text-sm leading-relaxed transition-colors hover:text-paper">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold transition-colors group-hover:border-gold"><Icon name="MapPin" size={16} /></span>
         <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {f.mapsTab}</span></span>
@@ -77,6 +76,7 @@ const quick = [
     <div class="lg:col-span-3">
       <h2 class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] !text-gold">{f.contact}</h2>
       <ul class="mt-5 space-y-3 text-sm">
+        <li class="flex items-start gap-2.5"><Icon name="Clock" size={15} class="mt-0.5 shrink-0 text-gold" /><span><span class="sr-only">{t.hours.label}: </span>{t.hours.value}</span></li>
         {canShow(phone) && (
           <li>
             <a href={`tel:+${phone.value}`} class="inline-flex items-center gap-2.5 transition-colors hover:text-paper">

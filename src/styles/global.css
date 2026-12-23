@@ -73,7 +73,7 @@
 
   .section { @apply py-20 sm:py-28 lg:py-32 xl:py-36; }
 
-  .h-display { @apply text-[2.35rem] leading-[1.06] min-[400px]:text-[2.6rem] sm:text-[3.5rem] lg:text-[3.6rem] xl:text-[3.9rem] 2xl:text-[4.5rem]; font-weight: 450; }
+  .h-display { @apply text-[min(2.35rem,11.6vw)] leading-[1.06] min-[400px]:text-[min(2.6rem,11.6vw)] sm:text-[3.5rem] lg:text-[3.6rem] xl:text-[3.9rem] 2xl:text-[4.5rem]; font-weight: 450; }
   .h-section { @apply text-[2rem] leading-[1.12] sm:text-[2.75rem] lg:text-[3.1rem] xl:text-[3.4rem]; font-weight: 450; }
   .lead { @apply text-lg leading-relaxed text-graphite-500 sm:text-xl; }
 
@@ -349,8 +349,6 @@ html.a11y-spacing p, html.a11y-spacing li { line-height: 1.95 !important; }
 html.a11y-motion::view-transition-new(root) { animation: none; }
 
 /* Resaltado al pasar por el centro de la pantalla (táctil) */
-.is-near.grad-border::after { opacity: 1; }
-.is-near .sector-num { -webkit-text-stroke-color: var(--color-gold); }
 .pillar.is-near .pillar-bg { transform: scaleX(1); scale: 1; }
 #servicios li > :is(button, a) { transition: border-color 0.5s, box-shadow 0.5s; }
 #servicios li.is-near > button { border-color: var(--color-gold); box-shadow: inset 3px 0 0 var(--color-gold); }
