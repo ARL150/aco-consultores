@@ -1,0 +1,73 @@
+---
+/** Atención por videoconferencia: explica el proceso y abre el formulario con esa opción elegida. */
+import Icon from './Icon.astro';
+import { getLang, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].video;
+const icons = ['CalendarDays', 'MailCheck', 'Video'];
+---
+<section id="videoconferencia" class="section mesh-b relative overflow-clip" aria-labelledby="video-title">
+  <div class="container-aco grid items-center gap-12 lg:grid-cols-12 lg:gap-8">
+    <div class="min-w-0 lg:col-span-6">
+      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+      <h2 id="video-title" class="h-section mt-6" data-split>{t.title}</h2>
+      <p class="mt-6 max-w-xl text-lg leading-relaxed text-graphite" data-reveal>{t.text}</p>
+      <ol class="mt-8 border-t border-navy/10" data-reveal="stagger">
+        {t.steps.map((s, i) => (
+          <li class="flex gap-4 border-b border-navy/10 py-5" data-reveal-item>
+            <span class="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-full border border-navy/15 text-gold-ink"><Icon name={icons[i]!} size={19} /></span>
+            <span class="min-w-0">
+              <strong class="block font-serif text-xl font-medium text-navy">{s.title}</strong>
+              <span class="mt-1 block text-[0.95rem] leading-relaxed text-graphite-500">{s.text}</span>
+            </span>
+          </li>
+        ))}
+      </ol>
+      <a href={sectionHref(lang, 'contacto')} data-pick-meeting="video" class="btn btn-primary group/v mt-8 w-full gap-3 py-0 pl-5 pr-2 sm:w-auto sm:pl-7">
+        {t.button}
+        <span class="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold text-[#121214]"><Icon name="Video" size={16} /></span>
+      </a>
+    </div>
+
+    <!-- Ilustración de una videollamada -->
+    <div class="min-w-0 lg:col-span-5 lg:col-start-8" data-reveal="fade" aria-hidden="true">
+      <div class="call-window on-dark panel-grad overflow-hidden rounded-xl bg-navy p-4 text-paper shadow-[0_40px_80px_-40px_rgb(0_0_0/0.6)] sm:p-5">
+        <div class="flex items-center justify-between text-xs text-paper/70">
+          <span class="inline-flex items-center gap-2"><span class="h-2 w-2 rounded-full bg-gold"></span>{t.eyebrow}</span>
+          <Icon name="LockKeyhole" size={14} />
+        </div>
+        <div class="mt-4 grid grid-cols-2 gap-3" data-reveal="stagger">
+          <div data-reveal-item class="relative col-span-2 flex aspect-[16/9] items-center justify-center rounded-lg bg-paper/[0.07]">
+            <span class="font-serif text-5xl min-[380px]:text-6xl tracking-[0.06em] text-gold sm:text-7xl">ACO</span>
+            <span class="absolute bottom-3 left-3 rounded-md bg-black/40 px-2.5 py-1 text-xs text-white">ACO Consultores</span>
+            <span class="voice absolute bottom-3 right-3 flex h-5 items-center gap-[3px]"><i></i><i></i><i></i><i></i></span>
+          </div>
+          <div data-reveal-item class="relative flex aspect-[4/3] items-center justify-center rounded-lg bg-paper/[0.07] text-paper/60"><Icon name="UserRound" size={38} strokeWidth={1.2} /><span class="absolute bottom-2 left-2 rounded-md bg-black/40 px-2 py-0.5 text-xs text-white">{t.you}</span></div>
+          <div data-reveal-item class="flex aspect-[4/3] items-end gap-[8%] rounded-lg bg-paper/[0.07] p-[8%]">
+            {[35, 55, 45, 80, 65].map((h, i) => <span class:list={['flex-1', i === 3 ? 'bg-gold' : 'bg-paper/35']} style={`height:${h}%`}></span>)}
+          </div>
+        </div>
+        <div class="mt-4 flex justify-center gap-3">
+          {['Mic', 'Video', 'ScreenShare', 'MessageSquare'].map((n) => <span class="inline-flex h-10 w-10 items-center justify-center rounded-full bg-paper/10"><Icon name={n} size={17} /></span>)}
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+  .voice i { width: 3px; height: 100%; border-radius: 2px; background: var(--color-gold); transform: scaleY(0.35); animation: voice 0.9s ease-in-out infinite alternate; }
+  .voice i:nth-child(2) { animation-delay: -0.5s; }
+  .voice i:nth-child(3) { animation-delay: -0.2s; }
+  .voice i:nth-child(4) { animation-delay: -0.7s; }
+  @media (prefers-reduced-motion: no-preference) { .call-window { animation: call-float 7s ease-in-out infinite; } }
+  :global(html.a11y-motion) :is(.call-window, .voice i) { animation: none; }
+  @keyframes call-float { 50% { transform: translateY(-10px); } }
+  @keyframes voice { to { transform: scaleY(1); } }
+</style>
+
+<script>
+  document.querySelectorAll<HTMLAnchorElement>('[data-pick-meeting]').forEach((a) =>
+    a.addEventListener('click', () => window.dispatchEvent(new CustomEvent('aco:pick-meeting', { detail: a.dataset.pickMeeting }))),
+  );
+</script>

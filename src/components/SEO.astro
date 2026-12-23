@@ -40,6 +40,7 @@ const jsonLd: Record<string, unknown> = {
     postalCode: a.postalCode,
     addressCountry: a.countryCode,
   },
+  foundingLocation: { '@type': 'Place', name: `${a.city}, ${a.state}, ${a.country}` },
   areaServed: [
     { '@type': 'City', name: 'Xalapa-Enríquez' },
     { '@type': 'State', name: 'Veracruz' },

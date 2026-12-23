@@ -29,7 +29,7 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
 
     <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
       <!-- Panel de contacto -->
-      <aside class="on-dark panel-grad relative overflow-hidden rounded-[2px] bg-navy p-8 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
+      <aside class="on-dark panel-grad relative overflow-hidden rounded-[2px] bg-navy p-6 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
         <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
         </svg>
@@ -66,7 +66,7 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
         </div>
       </aside>
 
-      <div class="lg:col-span-8" data-reveal data-reveal-delay="0.1">
+      <div id="contact-form" class="min-w-0 lg:col-span-8" data-reveal data-reveal-delay="0.1">
         <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} whatsapp={canShow(whatsapp) ? whatsapp.number : undefined} email={canShow(email) ? email.value : undefined} />
         <noscript>
           <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
@@ -75,3 +75,21 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
     </div>
   </div>
 </section>
+
+<style is:global>
+  /* En celular, los botones flotantes se ocultan mientras se llena el formulario para no tapar los campos. */
+  @media (max-width: 639px) {
+    html[data-form-view] :is(#chat-open, #a11y-open, #to-top) { visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+  }
+</style>
+
+<script>
+  const box = document.getElementById('contact-form');
+  if (box) {
+    // Activo cuando el formulario ocupa la parte baja de la pantalla, donde están los botones.
+    new IntersectionObserver(
+      ([e]) => document.documentElement.toggleAttribute('data-form-view', e!.isIntersecting),
+      { rootMargin: '-75% 0px 0px 0px' },
+    ).observe(box);
+  }
+</script>

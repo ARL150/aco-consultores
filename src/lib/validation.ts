@@ -7,6 +7,12 @@ export interface ContactPayload {
   phone: string;
   service: string;
   message: string;
+  /** Tipo de atención: reply (llamada o correo), video u office. */
+  meeting: string;
+  /** Fecha preferida AAAA-MM-DD (solo video u office). */
+  date: string;
+  slot: string;
+  platform: string;
   /** Campo trampa anti-spam: debe llegar vacío. */
   website?: string;
   /** Idioma de la página que envía. */
@@ -14,6 +20,22 @@ export interface ContactPayload {
 }
 
 export type FieldErrors = Partial<Record<keyof ContactPayload, string>>;
+
+export const MEETINGS = ['reply', 'video', 'office'] as const;
+export const SLOTS = ['morning', 'afternoon'] as const;
+export const PLATFORMS = ['any', 'meet', 'zoom', 'teams'] as const;
+export const needsDate = (meeting: string) => meeting === 'video' || meeting === 'office';
+
+/** Fecha AAAA-MM-DD en hora del centro de México, a `days` días de hoy. */
+export const mexicoDate = (days = 0) =>
+  new Intl.DateTimeFormat('en-CA', { timeZone: 'America/Mexico_City', year: 'numeric', month: '2-digit', day: '2-digit' }).format(Date.now() + days * 86_400_000);
+export const MAX_DAYS = 90;
+
+/** AAAA-MM-DD → «lunes, 4 de enero de 2027». */
+export const formatDate = (iso: string, lang: 'es' | 'en') =>
+  new Date(`${iso}T12:00:00Z`).toLocaleDateString(lang === 'es' ? 'es-MX' : 'en-US', { timeZone: 'UTC', weekday: 'long', day: 'numeric', month: 'long', year: 'numeric' });
+
+const isDate = (v: string) => /^\d{4}-\d{2}-\d{2}$/.test(v) && !Number.isNaN(Date.parse(v)) && new Date(v).toISOString().startsWith(v);
 
 const EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 
@@ -37,6 +59,11 @@ const messages = {
     phoneBad: 'Escribe un teléfono de 10 dígitos (puedes incluir +52).',
     serviceEmpty: 'Selecciona un servicio de interés.',
     serviceBad: 'Selecciona una opción de la lista.',
+    meetingBad: 'Selecciona una forma de atención.',
+    dateEmpty: 'Elige una fecha.',
+    dateBad: 'Elige una fecha entre mañana y los próximos 90 días.',
+    slotEmpty: 'Elige un horario.',
+    platformBad: 'Selecciona una plataforma de la lista.',
     msgEmpty: 'Cuéntanos brevemente lo que necesitas.',
     msgShort: 'Agrega un poco más de detalle (mínimo 15 caracteres).',
     msgLong: 'El mensaje es demasiado largo (máximo 3000 caracteres).',
@@ -52,13 +79,18 @@ const messages = {
     phoneBad: 'Enter a 10-digit phone number (you may include +52).',
     serviceEmpty: 'Please select a service of interest.',
     serviceBad: 'Please select an option from the list.',
+    meetingBad: 'Please select how you would like to meet.',
+    dateEmpty: 'Please choose a date.',
+    dateBad: 'Choose a date between tomorrow and the next 90 days.',
+    slotEmpty: 'Please choose a time of day.',
+    platformBad: 'Please select a platform from the list.',
     msgEmpty: 'Briefly tell us what you need.',
     msgShort: 'Please add a bit more detail (at least 15 characters).',
     msgLong: 'The message is too long (maximum 3000 characters).',
   },
 } as const;
 
-export function validateContact(p: ContactPayload, allowedServices: readonly string[], lang: 'es' | 'en' = 'es'): FieldErrors {
+export function validateContact(p: ContactPayload, allowedServices: readonly string[], lang: 'es' | 'en' = 'es', requireSchedule = true): FieldErrors {
   const m = messages[lang];
   const e: FieldErrors = {};
   const name = p.name.trim();
@@ -78,6 +110,14 @@ export function validateContact(p: ContactPayload, allowedServices: readonly str
 
   if (!p.service) e.service = m.serviceEmpty;
   else if (!allowedServices.includes(p.service)) e.service = m.serviceBad;
+
+  if (!(MEETINGS as readonly string[]).includes(p.meeting)) e.meeting = m.meetingBad;
+  else if (needsDate(p.meeting)) {
+    if (!p.date) { if (requireSchedule) e.date = m.dateEmpty; }
+    else if (!isDate(p.date) || p.date < mexicoDate(1) || p.date > mexicoDate(MAX_DAYS)) e.date = m.dateBad;
+    if (p.slot ? !(SLOTS as readonly string[]).includes(p.slot) : requireSchedule) e.slot = m.slotEmpty;
+    if (p.meeting === 'video' && !(PLATFORMS as readonly string[]).includes(p.platform)) e.platform = m.platformBad;
+  }
 
   const msg = p.message.trim();
   if (!msg) e.message = m.msgEmpty;

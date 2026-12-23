@@ -1,11 +1,12 @@
 /** Lógica del asistente: menú guiado, búsqueda por palabras clave y solicitud para WhatsApp. */
 import type { ServiceSlug } from '@/config/site';
 import type { ChatData } from '@/components/ChatAssistant.astro';
+import { formatDate, mexicoDate } from '@/lib/validation';
 import { serviceKeywords, topicKeywords, type TopicId } from '@/i18n/chat';
 
 type Option = { label: string; run: () => void };
 type Link = { label: string; href: string; external?: boolean; wa?: boolean };
-type Stage = 'service' | 'org' | 'name' | 'detail' | null;
+type Stage = 'service' | 'org' | 'name' | 'detail' | 'date' | 'slot' | 'platform' | null;
 
 const $ = <T extends HTMLElement>(id: string) => document.getElementById(id) as T;
 const data = JSON.parse($('chat-data').textContent!) as ChatData;
@@ -18,7 +19,7 @@ const mobile = matchMedia('(max-width: 639px)');
 const slugs = Object.keys(data.services) as ServiceSlug[];
 
 let stage: Stage = null;
-let draft: { service?: string; org?: string; name?: string; detail?: string } = {};
+let draft: { video?: boolean; service?: string; org?: string; name?: string; detail?: string; date?: string; slot?: string; platform?: string } = {};
 let timer: ReturnType<typeof setTimeout> | undefined;
 
 /* ───────── Mensajes ───────── */
@@ -101,7 +102,7 @@ const callLink = (): Link[] => (data.tel ? [{ label: `${t.links.call}: ${data.ph
 const formLink = (): Link => ({ label: t.links.form, href: data.form });
 
 const topicOption = (id: keyof typeof t.options): Option => ({ label: t.options[id], run: () => answer(id) });
-const mainMenu = () => (['diagnose', 'services', 'quote', 'price', 'location', 'method', 'about', 'human'] as const).map(topicOption);
+const mainMenu = () => (['diagnose', 'services', 'quote', 'video', 'price', 'location', 'method', 'about', 'human'] as const).map(topicOption);
 const menuOption = (): Option => ({ label: t.menu, run: () => { setStage(null); say(t.menuAgain, mainMenu()); } });
 
 /* ───────── Temas ───────── */
@@ -127,6 +128,8 @@ function answer(id: TopicId) {
     ]);
     case 'privacy': return say(t.answers.privacy, [menuOption()]);
     case 'thanks': return say(t.answers.thanks, [menuOption()]);
+    case 'story': return say(t.answers.story, [topicOption('about'), topicOption('video'), menuOption()]);
+    case 'video': draft = { video: true }; return nextStep(t.answers.video);
     case 'quote': draft = {}; return nextStep();
   }
 }
@@ -145,17 +148,27 @@ function showService(slug: ServiceSlug, recommended = false, need?: string) {
 
 function setStage(s: Stage) {
   stage = s;
-  const label = s === 'name' ? t.namePlaceholder : s === 'detail' ? t.detailPlaceholder : t.placeholder;
+  const label = s === 'name' ? t.namePlaceholder : s === 'detail' ? t.detailPlaceholder : s === 'date' ? t.datePlaceholder : t.placeholder;
   input.placeholder = label;
   input.setAttribute('aria-label', label);
 }
 
-function nextStep() {
-  const pick = (key: 'service' | 'org', labels: string[]): Option[] =>
+/** Próximos cinco días entre semana desde mañana, sin Navidad ni Año Nuevo. */
+function nextDays() {
+  const days: string[] = [];
+  for (let i = 1; days.length < 5; i++) {
+    const iso = mexicoDate(i);
+    if (![0, 6].includes(new Date(`${iso}T12:00:00Z`).getUTCDay()) && !/-(12-25|01-01)$/.test(iso)) days.push(formatDate(iso, data.lang));
+  }
+  return days;
+}
+
+function nextStep(intro = '') {
+  const pick = (key: 'service' | 'org' | 'date' | 'slot' | 'platform', labels: string[]): Option[] =>
     [...labels.map((label) => ({ label, run: () => { draft[key] = label; nextStep(); } })), menuOption()];
   if (!draft.service) {
     setStage('service');
-    return say(t.askService, pick('service', [...slugs.map((s) => data.services[s].title), data.serviceOther]));
+    return say(intro ? `${intro}\n\n${t.askService}` : t.askService, pick('service', [...slugs.map((s) => data.services[s].title), data.serviceOther]));
   }
   if (!draft.org) {
     setStage('org');
@@ -169,16 +182,23 @@ function nextStep() {
     setStage('detail');
     return say(t.askDetail, [{ label: t.skip, run: () => { draft.detail = ''; nextStep(); } }, menuOption()]);
   }
+  if (draft.video) {
+    if (!draft.date) { setStage('date'); return say(t.askDate, pick('date', nextDays())); }
+    if (!draft.slot) { setStage('slot'); return say(t.askSlot, pick('slot', data.slots)); }
+    if (!draft.platform) { setStage('platform'); return say(t.askPlatform, pick('platform', data.platforms)); }
+  }
   setStage(null);
   const s = t.summary;
   const lines = [`${s.name}: ${draft.name}`, `${s.service}: ${draft.service}`, `${s.org}: ${draft.org}`];
   if (draft.detail) lines.push(`${s.detail}: ${draft.detail}`);
-  const message = `${s.intro}\n\n${lines.join('\n')}`;
+  if (draft.video) lines.push(`${data.labels.date}: ${draft.date}`, `${data.labels.slot}: ${draft.slot}`, `${data.labels.platform}: ${draft.platform}`);
+  const again: TopicId = draft.video ? 'video' : 'quote';
+  const message = `${draft.video ? s.introVideo : s.intro}\n\n${lines.join('\n')}`;
   const mail: Link[] = data.email
     ? [{ label: t.sendEmail, href: `mailto:${data.email}?subject=${encodeURIComponent(t.mailSubject)}&body=${encodeURIComponent(message)}` }]
     : [];
   const links = [...waLink(t.sendWhatsapp, message), ...mail];
-  say(`${t.ready}\n\n${lines.join('\n')}`, [{ label: t.edit, run: () => answer('quote') }, menuOption()], links.length ? links : [formLink()]);
+  say(`${t.ready}\n\n${lines.join('\n')}`, [{ label: t.edit, run: () => answer(again) }, menuOption()], links.length ? links : [formLink()]);
 }
 
 /* ───────── Texto libre ───────── */
@@ -200,6 +220,7 @@ function handleText(raw: string) {
   bubble('user', raw);
   if (stage === 'name') { draft.name = raw.slice(0, 80); return nextStep(); }
   if (stage === 'detail') { draft.detail = raw; return nextStep(); }
+  if (stage === 'date' || stage === 'slot' || stage === 'platform') { draft[stage] = raw.slice(0, 120); return nextStep(); }
   if (stage === 'org') { draft.org = raw.slice(0, 120); return nextStep(); }
 
   const text = normalize(raw);

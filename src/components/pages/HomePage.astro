@@ -2,6 +2,9 @@
 import MainLayout from '@/layouts/MainLayout.astro';
 import Hero from '@/components/Hero.astro';
 import About from '@/components/About.astro';
+import Story from '@/components/Story.astro';
+import VideoCall from '@/components/VideoCall.astro';
+import Acronym from '@/components/Acronym.astro';
 import Services from '@/components/Services.astro';
 import Methodology from '@/components/Methodology.astro';
 import Sectors from '@/components/Sectors.astro';
@@ -12,12 +15,15 @@ import ContactForm from '@/components/ContactForm.astro';
 ---
 <MainLayout route="home">
   <Hero />
+  <Acronym />
   <About />
+  <Story />
   <Services />
   <Methodology />
   <Sectors />
   <MissionVision />
   <CTA />
+  <VideoCall />
   <Location />
   <ContactForm />
 </MainLayout>

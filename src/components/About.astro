@@ -24,11 +24,6 @@ const arc = 'M50 10 A40 40 0 1 1 10 50';
       <p class="scrub-text font-serif text-[1.45rem] leading-[1.45] text-navy sm:text-[1.7rem]" data-scrub>
         {words.map((w) => <span class="scrub-word">{w} </span>)}
       </p>
-      <div class="acronym mt-10 border-l-2 border-gold pl-5" data-reveal="fade">
-        <p class="text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-gold-ink">{t.acronymLabel}</p>
-        <p class="mt-2 font-serif text-xl leading-snug text-navy sm:text-2xl" lang="es" set:html={emphasize(t.acronym)} />
-        {t.acronymNote && <p class="mt-1.5 text-sm text-graphite-500">{t.acronymNote}</p>}
-      </div>
       <a href={sectionHref(lang, 'servicios')} class="group mt-10 inline-flex items-center gap-3 text-sm font-semibold text-navy" data-reveal="fade">
         <span class="inline-flex h-10 w-10 items-center justify-center rounded-full border border-navy/20 transition-[background-color,color,border-color,transform] duration-500 ease-editorial group-hover:rotate-[-45deg] group-hover:border-navy group-hover:bg-navy group-hover:text-gold">
           <Icon name="ArrowRight" size={16} />
@@ -131,7 +126,6 @@ const arc = 'M50 10 A40 40 0 1 1 10 50';
 </section>
 
 <style>
-  .acronym :global(em) { font-style: normal; font-weight: 600; color: var(--color-gold-ink); }
   @reference '../styles/global.css';
 
   .scrub-word { opacity: var(--o, 1); transition: opacity 0.25s linear; }

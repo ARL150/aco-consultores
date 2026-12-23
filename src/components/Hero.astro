@@ -45,7 +45,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
         ))}
       </h1>
 
-      <p class="lead mt-8 max-w-xl" data-reveal data-reveal-delay="0.45">{t.lead}</p>
+      <p class="lead hero-lead mt-8 max-w-xl" data-reveal data-reveal-delay="0.45" set:html={emphasize(t.lead)} />
 
       <div class="mt-10 flex flex-col gap-3 sm:flex-row sm:items-center" data-reveal data-reveal-delay="0.6">
         <a href={sectionHref(lang, 'servicios')} class="btn btn-primary group/hp gap-3 py-0 pl-7 pr-2">
@@ -120,7 +120,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
     <div class="flex items-center justify-between gap-3 border-t sm:gap-6 border-navy/10 py-6 sm:py-7">
       <p class="flex shrink-0 items-center gap-2.5 text-sm text-graphite-500">
         <Icon name="MapPin" size={16} class="text-gold-ink" />
-        Xalapa-Enríquez, Veracruz
+        {t.born}
       </p>
       <ol class="hidden items-center gap-6 text-[0.7rem] font-semibold uppercase tracking-[0.22em] text-graphite-500 lg:flex xl:gap-10" aria-hidden="true">
         {steps.map((st, i) => (
@@ -140,6 +140,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
 </section>
 
 <style>
+  .hero-lead :global(em) { font-style: normal; font-weight: 600; color: var(--color-navy); }
   #hero-title :global(em) {
     color: var(--color-navy-600);
     background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 300 20' preserveAspectRatio='none'%3E%3Cpath d='M3 14 C80 4 200 2 297 9' fill='none' stroke='%23B79B69' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E") no-repeat 0 96% / 100% 0.22em;

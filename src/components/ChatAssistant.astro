@@ -15,6 +15,10 @@ const data = {
   services: d.services.items,
   steps: d.method.steps,
   sectors: d.sectors.items.map((s) => s.title),
+  slots: Object.values(d.form.slots),
+  platforms: Object.values(d.form.platforms),
+  labels: { date: d.form.lblDate, slot: d.form.lblSlot, platform: d.form.platform },
+  lang,
   serviceOther: d.services.other,
   address: addressLines.join('\n'),
   directions: mapLinks.directions,
@@ -89,6 +93,19 @@ export type ChatData = typeof data;
   .chat-typing i:nth-child(2) { animation-delay: 0.2s; }
   .chat-typing i:nth-child(3) { animation-delay: 0.4s; }
   @keyframes chat-dot { from { opacity: 0.25; } }
+  @media (prefers-reduced-motion: no-preference) {
+    html:not(.a11y-motion) .chat-msg, html:not(.a11y-motion) .chat-actions > * { animation: chat-pop 0.4s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .chat-bot { transform-origin: 0 100%; }
+    .chat-user { transform-origin: 100% 100%; }
+    .chat-actions > :nth-child(2) { animation-delay: 0.05s !important; }
+    .chat-actions > :nth-child(3) { animation-delay: 0.1s !important; }
+    .chat-actions > :nth-child(4) { animation-delay: 0.15s !important; }
+    .chat-actions > :nth-child(n + 5) { animation-delay: 0.2s !important; }
+    html:not(.a11y-motion) #chat-open { animation: chat-launch 0.7s cubic-bezier(0.22, 1, 0.36, 1) 1.2s backwards; }
+    html:not(.a11y-motion) #chat-open::before { content: ''; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--color-gold); animation: pulse-ring 2.4s ease-out 2.5s 4 backwards; opacity: 0; pointer-events: none; }
+  }
+  @keyframes chat-pop { from { opacity: 0; transform: translateY(10px) scale(0.94); } }
+  @keyframes chat-launch { from { opacity: 0; transform: translateY(20px) scale(0.7); } }
   #chat-dialog[open] { animation: chat-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
   @keyframes chat-in { from { opacity: 0; transform: translateY(16px); } }
 </style>

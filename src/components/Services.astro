@@ -1,5 +1,6 @@
 ---
 import Icon from './Icon.astro';
+import ServiceArt from './ServiceArt.astro';
 import { serviceIcons, type ServiceSlug } from '@/config/site';
 import { getLang, sectionHref, ui } from '@/i18n/ui';
 import { contourPaths } from '@/lib/contours';
@@ -35,10 +36,10 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       <!-- Lista -->
       <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:block lg:gap-0 lg:border-t lg:border-paper/10" data-reveal="stagger">
         {items.map((s, i) => (
-          <li data-reveal-item>
+          <li data-reveal-item class="svc-item" style={`--i:${i}`}>
             <button
               type="button"
-              class="svc-row group relative flex w-full flex-col gap-4 overflow-hidden rounded-[2px] border border-paper/10 p-6 text-left transition-colors duration-500 ease-editorial lg:flex-row lg:items-center lg:gap-6 lg:rounded-none lg:border-0 lg:border-b lg:px-2 lg:py-6"
+              class="svc-row group relative flex h-full w-full flex-col gap-4 overflow-hidden rounded-xl border border-paper/15 p-5 text-left transition-colors duration-500 ease-editorial lg:flex-row lg:items-center lg:gap-6 lg:rounded-none lg:border-0 lg:border-b lg:border-paper/10 lg:px-2 lg:py-6"
               data-svc={i}
               aria-pressed={i === 0 ? 'true' : 'false'}
               aria-controls="svc-panel"
@@ -50,9 +51,14 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
                   <Icon name={s.icon} size={19} />
                 </span>
               </span>
+              <span class="flex h-36 items-center justify-center rounded-lg bg-black/15 lg:hidden"><ServiceArt slug={s.slug} class="h-32 w-full" /></span>
               <span class="min-w-0 flex-1">
-                <span class="svc-title block font-serif text-[1.35rem] leading-snug text-paper/90 transition-[color,transform] duration-500 ease-editorial lg:text-[1.75rem]">{s.title}</span>
-                <span class="mt-2 block text-[0.92rem] leading-relaxed text-paper/60 lg:sr-only">{s.description}</span>
+                <span class="svc-title block font-serif text-[1.6rem] leading-tight text-paper transition-[color,transform] duration-500 ease-editorial lg:text-[1.75rem]">{s.title}</span>
+                <span class="mt-2 block text-[0.95rem] leading-relaxed text-paper/75 lg:sr-only">{s.description}</span>
+              </span>
+              <span class="flex items-center justify-between gap-3 border-t border-paper/10 pt-4 text-sm font-semibold text-gold lg:hidden">
+                {t.request}
+                <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-navy-900"><Icon name="ArrowRight" size={16} /></span>
               </span>
               <span class="svc-arrow hidden h-10 w-10 shrink-0 items-center justify-center rounded-full border border-paper/15 text-paper/50 transition-[background-color,color,border-color,transform] duration-500 ease-editorial lg:inline-flex" aria-hidden="true">
                 <Icon name="ArrowRight" size={16} />
@@ -60,8 +66,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
             </button>
           </li>
         ))}
-        <li data-reveal-item class="sm:col-span-2 lg:mt-8">
-          <a href={contactHref} data-pick-service={t.other} class="group flex items-center justify-between gap-6 rounded-[2px] bg-gold p-6 text-navy-900 transition-[filter] duration-300 hover:brightness-105 lg:p-7">
+        <li data-reveal-item class="relative z-10 sm:col-span-2 lg:mt-8">
+          <a href={contactHref} data-pick-service={t.other} class="group flex items-center justify-between gap-6 rounded-xl bg-gold p-6 text-navy-900 lg:rounded-[2px] transition-[filter] duration-300 hover:brightness-105 lg:p-7">
             <span>
               <span class="block font-serif text-[1.3rem] leading-snug">{t.otherTitle}</span>
               <span class="mt-1 block text-sm text-navy-900/80">{t.otherText}</span>
@@ -74,12 +80,12 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </ul>
 
       <!-- Panel de detalle (escritorio) -->
-      <div class="hidden lg:col-span-5 lg:block">
-        <div id="svc-panel" class="panel-grad relative overflow-hidden rounded-[2px] border border-paper/10 bg-navy-900 lg:sticky lg:top-28" data-reveal data-reveal-delay="0.15">
+      <div class="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block lg:self-start">
+        <div id="svc-panel" class="panel-grad relative overflow-hidden rounded-[2px] border border-paper/10 bg-navy-900" data-reveal data-reveal-delay="0.15">
           <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.14]" viewBox="0 0 480 560" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
           </svg>
-          <div class="relative grid min-h-[30rem] p-10">
+          <div class="relative grid min-h-[34rem] p-10">
             {items.map((s, i) => (
               <article class="svc-card flex flex-col [grid-area:1/1]" data-card={i} data-active={i === 0 ? 'true' : 'false'} inert={i !== 0}>
                 <div class="flex items-start justify-between">
@@ -88,7 +94,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
                   </span>
                   <span class="font-serif text-[5.5rem] leading-none text-paper/[0.07]" aria-hidden="true">{num(i)}</span>
                 </div>
-                <h3 class="svc-reveal mt-auto pt-12 font-serif text-[2.1rem] leading-tight !text-paper">{s.title}</h3>
+                <ServiceArt slug={s.slug} class="svc-reveal my-6 w-full" />
+                <h3 class="svc-reveal mt-auto font-serif text-[2.1rem] leading-tight !text-paper">{s.title}</h3>
                 <p class="svc-reveal mt-4 max-w-sm leading-relaxed text-paper/70" style="--d:80ms">{s.description}</p>
                 <a href={contactHref} data-pick-service={s.title} class="svc-reveal btn btn-gold group/req mt-10 gap-3 self-start py-0 pl-6 pr-2" style="--d:160ms">
                   {t.request}
@@ -113,6 +120,22 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
 
 <style>
   @reference '../styles/global.css';
+
+  @media (max-width: 63.99rem) {
+    .svc-row { background: radial-gradient(120% 70% at 100% 0%, rgb(183 155 105 / 0.2), transparent 60%), var(--color-navy-900); }
+  }
+  /* Celular: baraja. Cada tarjeta se fija arriba y la siguiente se desliza encima.
+     Solo con letra normal y pantalla alta, para que ninguna tarjeta quede cortada. */
+  @media (max-width: 39.99rem) and (min-height: 40rem) {
+    :global(html:not([data-text-size='1'], [data-text-size='2'], [data-text-size='3'], .a11y-spacing)) .svc-item {
+      position: sticky;
+      top: calc(4.75rem + var(--i) * 0.5rem);
+    }
+    .svc-item { min-height: 28rem; display: grid; }
+    .svc-row { box-shadow: 0 -14px 34px -18px rgb(0 0 0 / 0.75); }
+  }
+
+  @media (max-width: 23.7rem) and (min-height: 40rem) { .svc-item { min-height: 30rem; } }
 
   .svc-row[aria-pressed='true'] .svc-fill { transform: scaleX(1); }
   .svc-row[aria-pressed='true'] .svc-num { color: var(--color-gold); }

@@ -129,6 +129,11 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
     .brand :global(> span) { gap: 0.5rem; }
     .brand :global(> span > span:nth-child(3)) { letter-spacing: 0.18em; }
   }
+  /* Con letra ampliada solo queda «ACO», para que el menú siempre quepa */
+  @media (max-width: 639px) {
+    :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(> span > span:nth-child(2)),
+    :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(> span > span:nth-child(3)) { display: none; }
+  }
   @media (max-width: 374px) {
     .brand :global(> span > span:nth-child(2)), .brand :global(> span > span:nth-child(3)) { display: none; }
   }

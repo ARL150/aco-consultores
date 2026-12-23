@@ -327,3 +327,34 @@ html.a11y-spacing p, html.a11y-spacing li { line-height: 1.95 !important; }
 }
 .grad-border:hover::after { opacity: 1; }
 @media print { .mesh-a, .mesh-b, .panel-grad, .section-dark-grad { background-image: none !important; } }
+
+/* ───────────── Transiciones ───────────── */
+@media (prefers-reduced-motion: no-preference) {
+  /* Cambio suave entre páginas (inicio, aviso, idioma) */
+  @view-transition { navigation: auto; }
+
+  /* Los paneles oscuros se despliegan al entrar en pantalla (donde el navegador lo admite) */
+  @supports (animation-timeline: view()) {
+    html:not(.a11y-motion) main section.on-dark {
+      animation: panel-open linear both;
+      animation-timeline: view();
+      animation-range: entry 0% entry 55%;
+    }
+  }
+}
+@keyframes panel-open {
+  from { clip-path: inset(3rem 5% 0 round 2rem); }
+  to { clip-path: inset(0 0 0 round 0); }
+}
+html.a11y-motion::view-transition-new(root) { animation: none; }
+
+/* Resaltado al pasar por el centro de la pantalla (táctil) */
+.is-near.grad-border::after { opacity: 1; }
+.is-near .sector-num { -webkit-text-stroke-color: var(--color-gold); }
+.pillar.is-near .pillar-bg { transform: scaleX(1); scale: 1; }
+#servicios li > :is(button, a) { transition: border-color 0.5s, box-shadow 0.5s; }
+#servicios li.is-near > button { border-color: var(--color-gold); box-shadow: inset 3px 0 0 var(--color-gold); }
+#videoconferencia li > span:first-child { transition: background-color 0.5s, border-color 0.5s, transform 0.5s var(--ease-editorial); }
+#videoconferencia li.is-near > span:first-child { border-color: var(--color-gold); background: rgb(183 155 105 / 0.18); transform: scale(1.1); }
+#significado li { transition: background-color 0.6s; }
+#significado li.is-near { background: linear-gradient(90deg, rgb(183 155 105 / 0.12), transparent); }

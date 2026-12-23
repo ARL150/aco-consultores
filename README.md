@@ -42,6 +42,9 @@ Requiere Node.js 22 o superior.
 (`src/lib/validation.ts`), descarta bots con un campo trampa y reenvía a Formspree. El ID del formulario nunca llega al
 navegador. Si JavaScript no está disponible, el formulario hace POST y redirige a `/solicitud?estado=…`.
 
+**Envío principal:** el formulario abre WhatsApp (`site.contact.whatsapp`) con el mensaje redactado. `/api/contact` y Formspree
+quedan como respaldo si no hay WhatsApp configurado o si el navegador no tiene JavaScript.
+
 Configuración de Formspree: cree una cuenta, cree un formulario con el correo de destino que confirme el cliente
 y copie el ID en `FORMSPREE_FORM_ID`.
 

@@ -1,0 +1,56 @@
+---
+/** Significado de ACO: cada letra enlaza con la sección de la página que la desarrolla. */
+import Icon from './Icon.astro';
+import { site } from '@/config/site';
+import { getLang, sectionHref, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang].acronym;
+const targets = ['servicios', 'metodologia', 'sectores'];
+---
+<section id="significado" class="mesh-b relative overflow-clip border-t border-navy/10 py-16 sm:py-24" aria-labelledby="acronym-title">
+  <div class="container-aco">
+    <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+    <h2 id="acronym-title" class="h-section mt-6 max-w-3xl" data-split>{t.title}</h2>
+    <p class="mt-5 max-w-2xl text-lg leading-relaxed text-graphite" data-reveal>
+      {t.intro} <strong class="font-semibold text-navy" lang="es">{site.fullName}</strong>{t.introEnd}
+    </p>
+
+    <ol class="mt-10 grid border-y border-navy/15 sm:mt-14 lg:grid-cols-3" data-reveal="stagger">
+      {t.items.map((it, i) => (
+        <li class="border-navy/15 max-lg:[&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-r" data-reveal-item>
+          <a href={sectionHref(lang, targets[i]!)} class="group grid h-full grid-cols-[4.25rem_minmax(0,1fr)] gap-x-4 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:py-9 lg:flex lg:flex-col lg:px-8 lg:py-10">
+            <span class="aco-letter self-start font-serif text-[4.5rem] leading-[0.85] text-gold-ink transition-transform duration-500 ease-editorial group-hover:-translate-y-1 sm:text-[6.5rem] lg:text-[8.5rem]" aria-hidden="true">{it.word[0]}</span>
+            <span class="min-w-0 lg:mt-8 lg:flex lg:flex-1 lg:flex-col">
+              <span class="block font-serif text-[1.6rem] leading-tight text-navy [overflow-wrap:anywhere] sm:text-3xl" lang="es">
+                {it.link && <span class="block font-sans text-sm text-graphite-500">{it.link}</span>}{it.word}
+              </span>
+              {it.gloss && <span class="mt-1 block text-sm italic text-graphite-500">{it.gloss}</span>}
+              <span class="mt-3 block leading-relaxed text-graphite">{it.text}</span>
+              <span class="mt-4 inline-flex items-center gap-2 text-sm font-semibold text-navy lg:mt-auto lg:pt-6">
+                <span class="underline decoration-gold underline-offset-4">{it.cta}</span>
+                <Icon name="ArrowRight" size={15} class="transition-transform duration-300 group-hover:translate-x-1" />
+              </span>
+            </span>
+          </a>
+        </li>
+      ))}
+    </ol>
+  </div>
+</section>
+
+<style>
+  /* Destello dorado que recorre las letras una tras otra */
+  .aco-letter {
+    padding-bottom: 0.08em;
+    background: linear-gradient(105deg, var(--color-gold-ink) 42%, color-mix(in srgb, var(--color-gold-ink) 30%, #fff) 50%, var(--color-gold-ink) 58%) 100% 0 / 300% 100%;
+    background-clip: text; -webkit-background-clip: text; color: transparent;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .aco-letter { animation: aco-shine 6s var(--ease-editorial) infinite; }
+    li:nth-child(2) .aco-letter { animation-delay: 0.35s; }
+    li:nth-child(3) .aco-letter { animation-delay: 0.7s; }
+  }
+  @keyframes aco-shine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
+  :global(html.a11y-motion) .aco-letter { animation: none; }
+  @media print { .aco-letter { background: none; color: #111; } }
+</style>

@@ -59,6 +59,15 @@ if (!reduced()) {
       el.style.opacity = '1';
       const items = el.querySelectorAll<HTMLElement>('[data-reveal-item]');
       items.forEach((i) => (i.style.opacity = '0'));
+      // En celular las tarjetas van apiladas: cada una se anima al llegar a ella, no todas de golpe.
+      if (matchMedia('(max-width: 639px)').matches) {
+        items.forEach((item) => {
+          inView(item, () => {
+            animate(item, { opacity: [0, 1], y: [40, 0], scale: [0.95, 1] }, { duration: 0.8, ease });
+          }, { amount: 0.15 });
+        });
+        return;
+      }
       inView(el, () => {
         animate(items, { opacity: [0, 1], y: [26, 0] }, { duration: 0.85, ease, delay: stagger(0.08, { startDelay: delay }) });
       }, { amount: 0.12 });
@@ -89,6 +98,15 @@ if (!reduced()) {
       scroll(animate(el, { y: [0, dist] }, { ease: 'linear' }), { target, offset: ['start start', 'end start'] });
     });
   }
+}
+
+// Pantallas táctiles: sin cursor no hay «hover», así que se resalta la tarjeta que pasa por el centro.
+if (matchMedia('(hover: none)').matches) {
+  const near = new IntersectionObserver(
+    (entries) => entries.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
+    { rootMargin: '-42% 0px -42% 0px' },
+  );
+  document.querySelectorAll('.grad-border, .pillar, #servicios li, #videoconferencia li, #significado li').forEach((el) => near.observe(el));
 }
 
 // Foco de luz en tarjetas (se activa aunque se reduzca el movimiento: no desplaza nada)
