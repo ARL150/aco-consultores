@@ -46,7 +46,8 @@ const quick = [
   <!-- Columnas -->
   <div class="container-aco grid gap-10 pb-12 pt-12 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
     <div class="lg:col-span-3">
-      <p class="max-w-xs text-sm leading-relaxed">{f.text}</p>
+      <Logo tone="light" variant="full" class="w-full max-w-[14.5rem]" />
+      <p class="mt-6 max-w-xs text-sm leading-relaxed">{f.text}</p>
       <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="group mt-6 inline-flex items-start gap-3 text-sm leading-relaxed transition-colors hover:text-paper">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold transition-colors group-hover:border-gold"><Icon name="MapPin" size={16} /></span>
         <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {f.mapsTab}</span></span>
@@ -100,19 +101,16 @@ const quick = [
   </div>
 
   <!-- App -->
-  <div class="install-band container-aco relative">
+  <div class="install-band container-aco relative pb-12">
     <div class="flex flex-col gap-5 rounded-2xl border border-gold/35 bg-gold/[0.08] p-5 sm:flex-row sm:items-center sm:p-6">
       <img src="/icon-192.png?v=3" alt="" width="72" height="72" loading="lazy" class="h-[72px] w-[72px] shrink-0 rounded-[1.1rem] shadow-[0_16px_30px_-12px_rgb(0_0_0/0.8)]" />
       <div class="flex-1">
         <p class="font-serif text-2xl leading-tight text-paper">{t.app.bandTitle}</p>
         <p class="mt-1.5 text-[0.95rem] leading-relaxed text-paper/75">{t.app.bandText}</p>
       </div>
-      <button type="button" data-install class="btn btn-gold w-full gap-2.5 sm:w-auto"><Icon name="Download" size={17} />{t.app.install}</button>
+      <button type="button" data-install class="btn btn-gold w-full gap-2.5 sm:mr-12 sm:w-auto"><Icon name="Download" size={17} />{t.app.install}</button>
     </div>
   </div>
-
-  <!-- Firma: logotipo completo a todo lo ancho -->
-  <div class="foot-mark container-aco relative py-14 sm:py-20"><Logo tone="light" variant="full" class="w-full" /></div>
 
   <!-- Barra inferior -->
   <div class="relative border-t border-paper/10 bg-navy-900">
@@ -143,16 +141,6 @@ const quick = [
 <style>
   @reference '../styles/global.css';
 
-  @supports (animation-timeline: view()) {
-    @media (prefers-reduced-motion: no-preference) {
-      :global(html:not(.a11y-motion)) .foot-mark :global(:is(.logo-letter, .logo-bar, .logo-tag)) { animation: foot-rise linear both; animation-timeline: view(); animation-range: entry 0% entry 90%; }
-      :global(html:not(.a11y-motion)) .foot-mark :global(.logo-bar) { animation-name: foot-open; }
-      :global(html:not(.a11y-motion)) .foot-mark :global(.logo-tag) { animation-name: foot-fade; }
-    }
-  }
-  @keyframes foot-rise { from { transform: translateY(calc(40px + var(--i) * 30px)); opacity: 0; } }
-  @keyframes foot-open { from { transform: scaleX(0); } }
-  @keyframes foot-fade { from { opacity: 0; } }
   .softnext:hover .softnext-name {
     background: linear-gradient(90deg, #5ab3ff, #7c5cff, #c35cff);
     -webkit-background-clip: text;
