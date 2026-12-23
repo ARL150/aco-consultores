@@ -68,7 +68,7 @@ Fotografía: `src/config/media.ts` (instrucciones dentro). Logotipo provisional:
 ## Pendiente de confirmar con el cliente
 
 1. **Ubicación exacta.** Google Maps reconoce «C. Río Tesechoacan 51, Cuauhtémoc, 91069 Xalapa-Enríquez» y coloca su pin (se usa en el mapa y los botones). El cliente debe confirmar que el pin de Google está en la puerta correcta; si no, copiar las coordenadas exactas en `site.geo.pin` con `verified: true`.
-2. **Teléfono** 228 224 3637: vigencia y si tiene WhatsApp (parece línea fija).
+2. **Teléfono** 228 224 3637: vigencia. (WhatsApp confirmado: 228 104 9913.)
 3. **Correo** vargasrubin@hotmail.com: vigencia y si debe recibir las solicitudes.
 4. **Servicios** propuestos (7 áreas).
 5. **Metodología**, **sectores**, **misión, visión y valores**.

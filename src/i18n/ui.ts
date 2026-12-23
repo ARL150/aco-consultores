@@ -25,7 +25,7 @@ const es = {
     ogLocale: 'es_MX',
     homeTitle: 'ACO Consultores | Consultoría empresarial en Xalapa, Veracruz',
     description:
-      'ACO Consultores ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz: análisis, planeación y soluciones estratégicas para organizaciones que buscan avanzar.',
+      'ACO Consultores, Asesoría para la Calidad de las Organizaciones, ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz.',
     skip: 'Saltar al contenido',
   },
   review: {
@@ -62,6 +62,9 @@ const es = {
   },
   about: {
     eyebrow: 'Presentación',
+    acronymLabel: 'Qué significa ACO',
+    acronym: '§A§sesoría para la §C§alidad de las §O§rganizaciones',
+    acronymNote: '',
     title: 'Soluciones estratégicas para organizaciones que buscan §avanzar.§',
     text: 'ACO Consultores es una firma orientada a ofrecer acompañamiento y soluciones en el ámbito empresarial. Su presencia digital busca acercar sus servicios a organizaciones que necesitan fortalecer su gestión, mejorar sus procesos y tomar decisiones con mayor claridad.',
     link: 'Ver áreas de servicio',
@@ -244,9 +247,6 @@ const es = {
     newTab: '(pestaña nueva)',
   },
   whatsapp: {
-    tip: 'Escríbenos por WhatsApp',
-    tipPending: 'WhatsApp (número por confirmar)',
-    newTab: 'se abre en una pestaña nueva',
     message: 'Hola, me gustaría obtener información sobre los servicios de ACO Consultores.',
   },
   ui: {
@@ -343,6 +343,9 @@ const en: Dict = {
   },
   about: {
     eyebrow: 'Introduction',
+    acronymLabel: 'What ACO stands for',
+    acronym: '§A§sesoría para la §C§alidad de las §O§rganizaciones',
+    acronymNote: 'Advisory for the Quality of Organizations',
     title: 'Strategic solutions for organizations ready to §move forward.§',
     text: 'ACO Consultores is a firm focused on providing guidance and solutions for businesses. Its online presence aims to bring its services closer to organizations that need to strengthen their management, improve their processes and make decisions with greater clarity.',
     link: 'See service areas',
@@ -525,9 +528,6 @@ const en: Dict = {
     newTab: '(new tab)',
   },
   whatsapp: {
-    tip: 'Message us on WhatsApp',
-    tipPending: 'WhatsApp (number to be confirmed)',
-    newTab: 'opens in a new tab',
     message: "Hello, I'd like to learn more about ACO Consultores' services.",
   },
   ui: {

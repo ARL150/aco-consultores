@@ -31,6 +31,10 @@ const t = useT(Astro.currentLocale);
   const btn = document.getElementById('to-top') as HTMLButtonElement;
   const label = btn.getAttribute('aria-label')!;
   let ticking = false;
+  // En celular solo aparece al subir, para no tapar el contenido mientras se lee.
+  const small = matchMedia('(max-width: 639px)');
+  let lastY = scrollY;
+  let goingUp = false;
 
   const update = () => {
     ticking = false;
@@ -40,7 +44,8 @@ const t = useT(Astro.currentLocale);
     ring.setAttribute('stroke-dashoffset', String(100 - p * 100));
     const n = Math.round(p * 100);
     pct.textContent = `${n}%`;
-    const visible = scrollY > innerHeight * 0.8;
+    if (Math.abs(scrollY - lastY) > 4) { goingUp = scrollY < lastY; lastY = scrollY; }
+    const visible = scrollY > innerHeight * 0.8 && (!small.matches || goingUp);
     if (btn.dataset.visible !== String(visible)) {
       btn.dataset.visible = String(visible);
       btn.tabIndex = visible ? 0 : -1;

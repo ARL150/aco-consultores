@@ -30,6 +30,8 @@ export interface ConfirmableValue {
 export const site = {
   name: 'ACO Consultores',
   shortName: 'ACO',
+  /** Significado de las siglas ACO. */
+  fullName: 'Asesoría para la Calidad de las Organizaciones',
   tagline: 'Consultoría empresarial en Xalapa, Veracruz',
   description:
     'ACO Consultores ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz: análisis, planeación y soluciones estratégicas para organizaciones que buscan avanzar.',
@@ -73,12 +75,9 @@ export const site = {
     phone: { value: '522282243637', display: '228 224 3637', confirmed: true },
     /** Correo de contacto. */
     email: { value: 'vargasrubin@hotmail.com', confirmed: true } satisfies ConfirmableValue,
-    /**
-     * WhatsApp: solo se activa si el cliente confirma que el número tiene WhatsApp.
-     * 228 224 3637 parece una línea fija de Xalapa; no se asume que tenga WhatsApp.
-     */
+    /** WhatsApp: 228 104 9913 (distinto del teléfono). Formato internacional sin «+». */
     whatsapp: {
-      number: '522282243637',
+      number: '522281049913',
       confirmed: true,
       // El mensaje predeterminado está en src/i18n/ui.ts (whatsapp.message), en ambos idiomas.
     },

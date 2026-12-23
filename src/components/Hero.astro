@@ -117,7 +117,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
 
   <!-- Franja editorial: ubicación, etapas y señal de scroll -->
   <div class="container-aco" data-reveal="fade" data-reveal-delay="0.9">
-    <div class="flex items-center justify-between gap-6 border-t border-navy/10 py-6 sm:py-7">
+    <div class="flex items-center justify-between gap-3 border-t sm:gap-6 border-navy/10 py-6 sm:py-7">
       <p class="flex shrink-0 items-center gap-2.5 text-sm text-graphite-500">
         <Icon name="MapPin" size={16} class="text-gold-ink" />
         Xalapa-Enríquez, Veracruz
@@ -129,7 +129,7 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
           </li>
         ))}
       </ol>
-      <a href={sectionHref(lang, 'nosotros')} class="group flex shrink-0 items-center gap-3 text-[0.7rem] font-semibold uppercase tracking-[0.28em] text-navy">
+      <a href={sectionHref(lang, 'nosotros')} class="group flex shrink-0 items-center gap-2 text-[0.7rem] font-semibold uppercase tracking-[0.14em] sm:gap-3 sm:tracking-[0.28em] text-navy">
         {t.scroll}
         <span class="relative inline-flex h-10 w-10 items-center justify-center overflow-hidden rounded-full border border-navy/15 transition-colors duration-300 group-hover:border-navy group-hover:bg-navy group-hover:text-paper">
           <Icon name="ArrowDown" size={16} class="scroll-cue" />

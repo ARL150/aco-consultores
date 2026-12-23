@@ -27,6 +27,7 @@ const jsonLd: Record<string, unknown> = {
   '@type': 'ProfessionalService',
   '@id': new URL('/#organizacion', Astro.site).href,
   name: site.name,
+  alternateName: [site.shortName, site.fullName],
   description: desc,
   url: new URL(routes.home[lang], Astro.site).href,
   image: ogUrl.href,

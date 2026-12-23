@@ -23,7 +23,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
   <div class="container-aco transition-[padding] duration-500 ease-editorial group-data-[solid=true]/header:pt-4">
     <div
       id="header-row"
-      class="relative flex h-20 items-center justify-between gap-4 rounded-full transition-[height,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
+      class="relative flex h-20 items-center justify-between gap-2 rounded-full sm:gap-4 transition-[height,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
     >
       <a href={routes.home[lang]} class="brand shrink-0 rounded-sm" aria-label={t.header.home}>
         <Logo size="md" />
@@ -58,7 +58,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
               lang={l.code}
               aria-current={l.current ? 'true' : undefined}
               title={l.name}
-              class:list={['relative z-10 inline-flex h-8 w-10 items-center justify-center rounded-full transition-colors duration-300', l.current ? 'text-navy' : 'text-graphite-500 hover:text-navy']}
+              class:list={['relative z-10 inline-flex h-8 w-8 items-center justify-center sm:w-10 rounded-full transition-colors duration-300', l.current ? 'text-navy' : 'text-graphite-500 hover:text-navy']}
             >
               {l.code}
               <span class="sr-only"> — {l.name}</span>
@@ -124,6 +124,14 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
 </header>
 
 <style>
+  /* Celular: el logotipo se compacta para que el botón de menú no se salga de la cápsula */
+  @media (max-width: 479px) {
+    .brand :global(> span) { gap: 0.5rem; }
+    .brand :global(> span > span:nth-child(3)) { letter-spacing: 0.18em; }
+  }
+  @media (max-width: 374px) {
+    .brand :global(> span > span:nth-child(2)), .brand :global(> span > span:nth-child(3)) { display: none; }
+  }
   #site-header[data-open='true'] .bar:first-child { transform: translateY(5.25px) rotate(45deg); }
   #site-header[data-open='true'] .bar:last-child { width: 1.25rem; transform: translateY(-5.25px) rotate(-45deg); }
   #site-header[data-open='true'] #menu-toggle { background: var(--color-gold); color: var(--color-navy-900); }

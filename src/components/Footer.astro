@@ -52,7 +52,8 @@ const quick = [
   <!-- Columnas -->
   <div class="container-aco grid gap-10 pb-16 pt-14 sm:grid-cols-2 lg:grid-cols-12 lg:gap-8">
     <div class="lg:col-span-3">
-      <p class="max-w-xs text-sm leading-relaxed">{f.text}</p>
+      <p class="max-w-xs font-serif text-lg leading-snug text-paper" lang="es">{site.fullName}</p>
+      <p class="mt-3 max-w-xs text-sm leading-relaxed">{f.text}</p>
       <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="group mt-6 inline-flex items-start gap-3 text-sm leading-relaxed transition-colors hover:text-paper">
         <span class="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full border border-paper/15 text-gold transition-colors group-hover:border-gold"><Icon name="MapPin" size={16} /></span>
         <span>{addressLines.map((l, i) => <>{l}{i < addressLines.length - 1 && <br />}</>)}<span class="sr-only"> {f.mapsTab}</span></span>

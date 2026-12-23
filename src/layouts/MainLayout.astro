@@ -7,7 +7,7 @@ import playfairWoff2 from '@fontsource-variable/playfair-display/files/playfair-
 import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
-import WhatsAppButton from '@/components/WhatsAppButton.astro';
+import ChatAssistant from '@/components/ChatAssistant.astro';
 import ScrollProgress from '@/components/ScrollProgress.astro';
 import A11yPanel from '@/components/A11yPanel.astro';
 import { useT, type RouteKey } from '@/i18n/ui';
@@ -61,7 +61,7 @@ const t = useT(Astro.currentLocale);
     </main>
     <Footer />
     <A11yPanel />
-    <WhatsAppButton />
+    <ChatAssistant />
     <script>
       import '@/lib/reveal';
     </script>

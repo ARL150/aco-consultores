@@ -1,0 +1,98 @@
+---
+/** Asistente con respuestas integradas; canaliza a WhatsApp cuando hace falta. Textos en src/i18n/chat.ts. */
+import Icon from './Icon.astro';
+import { site, canShow, addressLines, mapLinks } from '@/config/site';
+import { getLang, routes, sectionHref, ui } from '@/i18n/ui';
+import { chat } from '@/i18n/chat';
+
+const lang = getLang(Astro.currentLocale);
+const t = chat[lang];
+const d = ui[lang];
+const { phone, email, whatsapp } = site.contact;
+const waBase = canShow(whatsapp) ? `https://wa.me/${whatsapp.number}` : null;
+const data = {
+  t,
+  services: d.services.items,
+  steps: d.method.steps,
+  sectors: d.sectors.items.map((s) => s.title),
+  serviceOther: d.services.other,
+  address: addressLines.join('\n'),
+  directions: mapLinks.directions,
+  form: sectionHref(lang, 'contacto'),
+  wa: waBase,
+  waMessage: d.whatsapp.message,
+  tel: canShow(phone) ? `tel:+${phone.value}` : null,
+  phone: phone.display,
+  email: canShow(email) ? email.value : null,
+};
+export type ChatData = typeof data;
+---
+<button
+  id="chat-open"
+  type="button"
+  aria-haspopup="dialog"
+  aria-expanded="false"
+  aria-controls="chat-dialog"
+  aria-label={t.open}
+  class="group fixed bottom-5 right-5 z-40 flex h-14 w-14 items-center justify-center rounded-full bg-navy text-paper shadow-[0_14px_34px_-12px_rgb(13_27_38/0.6)] ring-1 ring-gold/40 transition-[transform,background-color] duration-300 ease-editorial hover:-translate-y-0.5 hover:bg-navy-700 sm:bottom-8 sm:right-8"
+>
+  <Icon name="MessagesSquare" size={24} />
+  <span class="pointer-events-none absolute right-[calc(100%+0.75rem)] top-1/2 hidden -translate-y-1/2 whitespace-nowrap rounded-full bg-navy-900 px-4 py-2 text-xs font-medium text-white opacity-0 transition-opacity duration-300 group-hover:opacity-100 group-focus-visible:opacity-100 sm:block" aria-hidden="true">{t.tip}</span>
+</button>
+
+<dialog
+  id="chat-dialog"
+  aria-labelledby="chat-title"
+  class="fixed inset-x-0 bottom-0 top-auto z-[60] m-0 h-[86dvh] max-h-[86dvh] w-full max-w-none flex-col overflow-hidden rounded-t-2xl border border-navy/10 bg-paper p-0 text-graphite shadow-2xl backdrop:bg-black/50 open:flex sm:inset-x-auto sm:bottom-8 sm:right-8 sm:h-[38rem] sm:max-h-[calc(100dvh-4rem)] sm:w-[24rem] sm:rounded-2xl"
+>
+  <header class="on-dark panel-grad flex shrink-0 items-center gap-3 px-4 py-3.5 text-paper">
+    <span class="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full bg-gold text-navy-900"><Icon name="MessagesSquare" size={18} /></span>
+    <div class="min-w-0 flex-1">
+      <h2 id="chat-title" class="font-serif text-lg leading-tight !text-paper">{t.title}</h2>
+      <p class="text-xs text-paper/70">{t.subtitle}</p>
+    </div>
+    <button type="button" id="chat-restart" class="chat-icon-btn" aria-label={t.restart} title={t.restart}><Icon name="RotateCcw" size={17} /></button>
+    <button type="button" id="chat-close" class="chat-icon-btn" aria-label={t.close} title={t.close}><Icon name="X" size={20} /></button>
+  </header>
+
+  <div id="chat-log" role="log" aria-label={t.log} tabindex="0" class="flex min-h-0 flex-1 flex-col gap-3 overflow-y-auto overscroll-contain px-4 py-5"></div>
+
+  <div class="shrink-0 border-t border-navy/10 px-4 pb-[max(0.75rem,env(safe-area-inset-bottom))] pt-3">
+    <form id="chat-form" class="flex items-center gap-2">
+      <input id="chat-input" type="text" autocomplete="off" enterkeyhint="send" maxlength="500" aria-label={t.placeholder} placeholder={t.placeholder} class="h-12 min-w-0 flex-1 rounded-full border border-navy/20 bg-white px-5 text-base text-navy placeholder:text-graphite-500" />
+      <button type="submit" aria-label={t.send} class="inline-flex h-12 w-12 shrink-0 items-center justify-center rounded-full bg-gold text-[#121214] transition-transform active:scale-95"><Icon name="Send" size={18} /></button>
+    </form>
+    <p class="mt-2.5 flex flex-wrap items-center justify-between gap-x-3 gap-y-1 text-xs text-graphite-500">
+      <span>{t.note} <a href={routes.privacy[lang]} class="underline underline-offset-2">{t.privacyLink}</a></span>
+      {waBase && <a href={`${waBase}?text=${encodeURIComponent(d.whatsapp.message)}`} target="_blank" rel="noopener noreferrer" class="font-semibold text-navy underline underline-offset-2">{t.direct}<span class="sr-only"> {t.newTab}</span></a>}
+    </p>
+  </div>
+</dialog>
+<script type="application/json" id="chat-data" is:inline set:html={JSON.stringify(data).replace(/</g, '\\u003c')} />
+
+<style is:global>
+  .chat-icon-btn { display: inline-flex; height: 2.75rem; width: 2.5rem; align-items: center; justify-content: center; border-radius: 999px; }
+  .chat-icon-btn:hover { background: rgb(255 255 255 / 0.12); }
+  .chat-msg { max-width: 88%; padding: 0.7rem 1rem; border-radius: 1.1rem; font-size: 0.95rem; line-height: 1.5; white-space: pre-line; overflow-wrap: anywhere; }
+  .chat-bot { align-self: flex-start; border-bottom-left-radius: 0.25rem; background: var(--color-stone); color: var(--color-graphite); }
+  .chat-user { align-self: flex-end; border-bottom-right-radius: 0.25rem; background: var(--color-navy); color: var(--color-paper); }
+  .chat-actions { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .chat-option, .chat-link { display: inline-flex; min-height: 2.75rem; align-items: center; border-radius: 1.4rem; padding: 0.5rem 1rem; text-align: left; font-size: 0.875rem; font-weight: 600; line-height: 1.3; transition: background-color 0.2s, border-color 0.2s; }
+  .chat-option { border: 1px solid color-mix(in srgb, var(--color-navy) 25%, transparent); color: var(--color-navy); }
+  .chat-option:hover { border-color: var(--color-navy); background: color-mix(in srgb, var(--color-navy) 8%, transparent); }
+  .chat-link { background: var(--color-navy); color: var(--color-paper); }
+  .chat-link:hover { background: var(--color-navy-700); }
+  .chat-link[data-wa] { background: #1f7a4d; color: #fff; }
+  .chat-link[data-wa]:hover { background: #196540; }
+  .chat-typing { display: flex; gap: 0.3rem; padding-block: 1rem; }
+  .chat-typing i { height: 0.4rem; width: 0.4rem; border-radius: 50%; background: var(--color-graphite-500); animation: chat-dot 1s infinite alternate; }
+  .chat-typing i:nth-child(2) { animation-delay: 0.2s; }
+  .chat-typing i:nth-child(3) { animation-delay: 0.4s; }
+  @keyframes chat-dot { from { opacity: 0.25; } }
+  #chat-dialog[open] { animation: chat-in 0.35s cubic-bezier(0.22, 1, 0.36, 1); }
+  @keyframes chat-in { from { opacity: 0; transform: translateY(16px); } }
+</style>
+
+<script>
+  import '@/lib/chat';
+</script>
