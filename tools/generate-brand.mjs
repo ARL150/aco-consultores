@@ -2,16 +2,20 @@
 import sharp from 'sharp';
 import { writeFile } from 'node:fs/promises';
 import { fileURLToPath } from 'node:url';
-import { bars, letters, logoPath, taglinePath } from '../src/config/logo.ts';
+import { bars, logoPath, taglinePath } from '../src/config/logo.ts';
 
 const out = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
 const PAPER = '#f8f7f4';
 const GOLD = '#b79b69';
 
-/** Favicon: la «A» en tinta sobre dorado, grande y sin detalles para que se lea a 16 px en pestañas claras y oscuras. */
-const favicon = () => {
-  const s = 48 / 132;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c9ab74"/><g transform="translate(8 ${(64 - 93 * s * 1.18) / 2}) scale(${s} ${s * 1.18})"><path fill="#121214" fill-rule="evenodd" d="${letters.A.d}"/></g></svg>`;
+/** Favicon: ACO con su barra dorada, como la app. `tall` estira las letras para que se lean en tamaños diminutos. */
+const favicon = (tall = 1.5) => {
+  const w = 58, gap = 3.5, bar = 7;
+  const s = w / 447;
+  const h = 93 * s * tall;
+  const x = (64 - w) / 2;
+  const y = (64 - h - gap - bar) / 2;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="13" fill="#17181b"/><path transform="translate(${x} ${y}) scale(${s} ${s * tall})" fill="#fff" fill-rule="evenodd" d="${logoPath}"/><rect x="${x}" y="${y + h + gap}" width="${w}" height="${bar}" fill="#c9a765"/></svg>`;
 };
 /** Icono de la app: ACO completo con su barra dorada. `w` es el ancho del logotipo sobre 64. */
 const appIcon = (w) => {
@@ -28,7 +32,7 @@ await writeFile(out('icon-maskable-512.png'), await png(appIcon(42), 512)); // a
 
 // favicon.ico con 16, 32 y 48 px (Google pide múltiplos de 48)
 const sizes = [16, 32, 48];
-const imgs = await Promise.all(sizes.map((n) => png(favicon(), n)));
+const imgs = await Promise.all(sizes.map((n) => png(favicon(n === 16 ? 2 : 1.5), n)));
 const head = Buffer.alloc(6 + 16 * sizes.length);
 head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
 let offset = head.length;
