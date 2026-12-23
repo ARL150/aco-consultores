@@ -27,7 +27,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
       class="relative flex h-20 items-center justify-between gap-2 rounded-full sm:gap-4 transition-[height,padding,background-color,box-shadow] duration-500 ease-editorial group-data-[solid=true]/header:h-16 group-data-[solid=true]/header:bg-paper/80 group-data-[solid=true]/header:pl-5 group-data-[solid=true]/header:pr-2 group-data-[solid=true]/header:shadow-[0_18px_40px_-24px_rgb(20_39_53/0.45),0_0_0_1px_rgb(20_39_53/0.07)] group-data-[solid=true]/header:backdrop-blur-xl group-data-[solid=true]/header:backdrop-saturate-150 sm:group-data-[solid=true]/header:pl-6"
     >
       <a href={routes.home[lang]} class="brand shrink-0 rounded-sm" aria-label={t.header.home}>
-        <Logo />
+        <Logo intro />
       </a>
 
       <!-- Navegación de escritorio con indicador deslizante -->
@@ -128,6 +128,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
         )}
         <a href={sectionHref(lang, 'contacto')} data-pick-meeting="video" class="menu-alt"><Icon name="Video" size={18} class="shrink-0 text-gold" />{t.video.eyebrow}</a>
       </div>
+      <button type="button" data-install class="menu-alt mt-3 w-full"><Icon name="Smartphone" size={18} class="shrink-0 text-gold" />{t.app.install}</button>
       <a href={mapLinks.google} target="_blank" rel="noopener noreferrer" class="mt-6 flex items-start gap-3 text-sm leading-relaxed text-paper/70">
         <Icon name="MapPin" size={16} class="mt-1 shrink-0 text-gold" />
         <span>{addressLines.join(', ')}<br />{t.hours.value}</span>
@@ -145,11 +146,10 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
   .menu-quote::after { content: ''; position: absolute; inset: 0; background: linear-gradient(105deg, transparent 40%, rgb(255 255 255 / 0.45) 50%, transparent 60%); transform: translateX(-100%); pointer-events: none; }
   @media (prefers-reduced-motion: no-preference) { :global(html:not(.a11y-motion)) .menu-quote::after { animation: menu-shine 4.5s ease-in-out 0.9s infinite; } }
   @keyframes menu-shine { 0% { transform: translateX(-100%); } 30%, 100% { transform: translateX(100%); } }
-  .brand :global(.logo) { width: 8rem; transition: opacity 0.3s; }
-  .brand:hover :global(.logo) { opacity: 0.8; }
+  .brand :global(.logo) { width: 9.25rem; }
   /* Medidas fijas en celular para que el botón de menú siempre quepa, también con letra ampliada */
   @media (max-width: 639px) {
-    .brand :global(.logo) { width: 112px; }
+    .brand :global(.logo) { width: min(130px, 34vw); }
     :global(html:is([data-text-size='1'], [data-text-size='2'], [data-text-size='3'])) .brand :global(.logo) { width: 76px; }
   }
   #site-header[data-open='true'] .bar:first-child { transform: translateY(5.25px) rotate(45deg); }
@@ -239,7 +239,7 @@ const langs = (Object.keys(languages) as Lang[]).map((l) => ({ code: l, href: ro
   }
 
   // Menú móvil accesible.
-  const focusables = () => [toggle, ...menu.querySelectorAll<HTMLElement>('a')];
+  const focusables = () => [toggle, ...menu.querySelectorAll<HTMLElement>('a, button')];
   const setOpen = (open: boolean) => {
     header.dataset.open = String(open);
     header.dataset.hidden = 'false';

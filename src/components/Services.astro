@@ -30,11 +30,18 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
       </div>
     </div>
 
-    <div class="mt-16 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-10" data-services>
+    <div class="mt-8 grid gap-10 lg:mt-12 lg:grid-cols-12 lg:gap-10" data-services>
       <!-- Lista -->
-      <ul class="grid gap-3 sm:grid-cols-2 lg:col-span-7 lg:block lg:gap-0 lg:border-t lg:border-paper/10" data-reveal="stagger">
+      <div class="min-w-0 lg:col-span-7">
+      <!-- Celular y tableta: accesos directos; el carrusel ocupa una sola pantalla -->
+      <div class="svc-tabs mb-4 grid grid-cols-7 gap-1.5 lg:hidden">
         {items.map((s, i) => (
-          <li data-reveal-item class="svc-item" style={`--i:${i}`}>
+          <button type="button" class="svc-tab" data-tab={i} aria-label={s.title} aria-current={i === 0 ? 'true' : undefined}><Icon name={s.icon} size={18} /></button>
+        ))}
+      </div>
+      <ul class="svc-track lg:border-t lg:border-paper/10" data-reveal="stagger">
+        {items.map((s, i) => (
+          <li data-reveal-item class="svc-item">
             <button
               type="button"
               class="svc-row group relative flex h-full w-full flex-col gap-4 overflow-hidden rounded-xl border border-paper/15 p-5 text-left transition-colors duration-500 ease-editorial lg:flex-row lg:items-center lg:gap-5 lg:rounded-none lg:border-0 lg:border-b lg:border-paper/10 lg:px-4 lg:py-[1.05rem]"
@@ -64,7 +71,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
             </button>
           </li>
         ))}
-        <li data-reveal-item class="relative z-10 sm:col-span-2 lg:mt-8">
+      </ul>
+        <div class="mt-5 lg:mt-8" data-reveal>
           <a href={contactHref} data-pick-service={t.other} class="group flex items-center justify-between gap-6 rounded-xl bg-gold p-6 text-navy-900 lg:rounded-[2px] transition-[filter] duration-300 hover:brightness-105 lg:p-7">
             <span>
               <span class="block font-serif text-[1.3rem] leading-snug">{t.otherTitle}</span>
@@ -74,8 +82,8 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
               <Icon name="ArrowRight" size={17} />
             </span>
           </a>
-        </li>
-      </ul>
+        </div>
+      </div>
 
       <!-- Panel de detalle (escritorio) -->
       <div class="hidden lg:sticky lg:top-24 lg:col-span-5 lg:block lg:self-start">
@@ -118,18 +126,15 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
   @media (max-width: 63.99rem) {
     .svc-row { background: radial-gradient(120% 70% at 100% 0%, rgb(183 155 105 / 0.2), transparent 60%), var(--color-navy-900); }
   }
-  /* Celular: baraja. Cada tarjeta se fija arriba y la siguiente se desliza encima.
-     Solo con letra normal y pantalla alta, para que ninguna tarjeta quede cortada. */
-  @media (max-width: 39.99rem) and (min-height: 40rem) {
-    :global(html:not([data-text-size='1'], [data-text-size='2'], [data-text-size='3'], .a11y-spacing)) .svc-item {
-      position: sticky;
-      top: calc(4.75rem + var(--i) * 0.5rem);
-    }
-    .svc-item { min-height: 28rem; display: grid; }
-    .svc-row { box-shadow: 0 -14px 34px -18px rgb(0 0 0 / 0.75); }
+  /* Celular y tableta: carrusel horizontal */
+  @media (max-width: 63.99rem) {
+    .svc-track { display: flex; gap: 0.75rem; margin-inline: -1.25rem; padding-inline: 1.25rem; overflow-x: auto; scroll-snap-type: x mandatory; scroll-padding-inline: 1.25rem; scrollbar-width: none; }
+    .svc-track::-webkit-scrollbar { display: none; }
+    .svc-item { flex: 0 0 min(86%, 24rem); scroll-snap-align: start; }
+    .svc-row[aria-pressed='true'] { border-color: var(--color-gold); }
   }
-
-  @media (max-width: 23.7rem) and (min-height: 40rem) { .svc-item { min-height: 30rem; } }
+  .svc-tab { display: inline-flex; height: 2.75rem; align-items: center; justify-content: center; border-radius: 0.75rem; border: 1px solid rgb(255 255 255 / 0.16); color: var(--color-gold); transition: background-color 0.35s, color 0.35s, border-color 0.35s; }
+  .svc-tab[aria-current='true'] { border-color: var(--color-gold); background: var(--color-gold); color: #121214; }
 
   .svc-row[aria-pressed='true'] .svc-num { color: var(--color-gold); }
   .svc-row[aria-pressed='true'] .svc-title { color: var(--color-paper); }
@@ -172,6 +177,10 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     const cards = [...root.querySelectorAll<HTMLElement>('[data-card]')];
     const dots = [...root.querySelectorAll<HTMLElement>('[data-dot]')];
     const desktop = matchMedia('(min-width: 64rem)');
+    const tabs = [...root.querySelectorAll<HTMLButtonElement>('[data-tab]')];
+    const track = root.querySelector<HTMLElement>('.svc-track')!;
+    const slides = [...track.children] as HTMLElement[];
+    const slideX = (i: number) => slides[i]!.offsetLeft - slides[0]!.offsetLeft;
     let current = 0;
 
     const select = (i: number) => {
@@ -182,6 +191,7 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
         c.dataset.active = String(j === i);
         c.inert = j !== i;
       });
+      tabs.forEach((b, j) => (j === i ? b.setAttribute('aria-current', 'true') : b.removeAttribute('aria-current')));
       paintDots();
     };
     const paintDots = () => dots.forEach((d, j) => {
@@ -202,6 +212,14 @@ const num = (i: number) => String(i + 1).padStart(2, '0');
     }, { threshold: 0.35 });
     auto.observe(root);
     ['pointerover', 'focusin', 'pointerdown'].forEach((ev) => root.addEventListener(ev, () => { auto.disconnect(); stop(); }, { once: true }));
+
+    tabs.forEach((b, i) => b.addEventListener('click', () => track.scrollTo({ left: slideX(i), behavior: reduced() ? 'auto' : 'smooth' })));
+    track.addEventListener('scroll', () => {
+      if (desktop.matches) return;
+      const end = track.scrollLeft + track.clientWidth >= track.scrollWidth - 8;
+      const x = track.scrollLeft;
+      select(end ? slides.length - 1 : slides.reduce((best, _, j) => (Math.abs(slideX(j) - x) < Math.abs(slideX(best) - x) ? j : best), 0));
+    }, { passive: true });
 
     rows.forEach((r, i) => {
       r.addEventListener('pointerenter', () => desktop.matches && select(i));

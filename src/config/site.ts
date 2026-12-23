@@ -89,6 +89,9 @@ export const site = {
   /** Perfiles sociales verificados. Vacío: no se inventan perfiles. */
   social: [] as { label: string; href: string }[],
 
+  /** Código de Google Search Console (solo el valor de `content` de la etiqueta de verificación). */
+  googleVerification: null as string | null,
+
   /** Responsable del tratamiento de datos para el aviso de privacidad. PENDIENTE. */
   privacyOwner: null as string | null,
 } as const;

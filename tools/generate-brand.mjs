@@ -5,31 +5,41 @@ import { fileURLToPath } from 'node:url';
 import { bars, letters, logoPath, taglinePath } from '../src/config/logo.ts';
 
 const out = (name) => fileURLToPath(new URL(`../public/${name}`, import.meta.url));
-const INK = '#17181b';
 const PAPER = '#f8f7f4';
 const GOLD = '#b79b69';
 
-/** Icono: la «A» del logotipo sobre su barra. `pad` deja aire para los iconos recortados en círculo. */
-const icon = (radius, pad = 0) => {
-  const s = (44 - pad * 2) / 132;
-  const h = 93 * s + 11 * s + 20 * s;
-  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="${radius}" fill="${INK}"/><g transform="translate(${(64 - 132 * s) / 2} ${(64 - h) / 2}) scale(${s})"><path fill="${PAPER}" fill-rule="evenodd" d="${letters.A.d}"/><rect y="104" width="132" height="20" fill="${GOLD}"/></g></svg>`;
+/** Favicon: la «A» en tinta sobre dorado, grande y sin detalles para que se lea a 16 px en pestañas claras y oscuras. */
+const favicon = () => {
+  const s = 48 / 132;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#c9ab74"/><g transform="translate(8 ${(64 - 93 * s * 1.18) / 2}) scale(${s} ${s * 1.18})"><path fill="#121214" fill-rule="evenodd" d="${letters.A.d}"/></g></svg>`;
+};
+/** Icono de la app: ACO completo con su barra dorada. `w` es el ancho del logotipo sobre 64. */
+const appIcon = (w) => {
+  const s = w / 447;
+  return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><radialGradient id="g" cx="50%" cy="35%" r="80%"><stop offset="0" stop-color="#3b352c"/><stop offset=".6" stop-color="#1c1c1f"/><stop offset="1" stop-color="#101012"/></radialGradient></defs><rect width="64" height="64" fill="url(#g)"/><g transform="translate(${(64 - w) / 2} ${(64 - 150 * s) / 2}) scale(${s})"><path fill="${PAPER}" fill-rule="evenodd" d="${logoPath}"/><rect y="112" width="447" height="38" fill="${GOLD}"/></g></svg>`;
 };
 const png = (svg, size) => sharp(Buffer.from(svg), { density: (72 * size) / 64 }).resize(size, size).png({ compressionLevel: 9 }).toBuffer();
 
-await writeFile(out('favicon.svg'), icon(12));
-await writeFile(out('apple-touch-icon.png'), await png(icon(0, 3), 180));
-await writeFile(out('icon-192.png'), await png(icon(0, 5), 192));
-await writeFile(out('icon-512.png'), await png(icon(0, 5), 512));
+await writeFile(out('favicon.svg'), favicon());
+await writeFile(out('apple-touch-icon.png'), await png(appIcon(50), 180));
+await writeFile(out('icon-192.png'), await png(appIcon(50), 192));
+await writeFile(out('icon-512.png'), await png(appIcon(50), 512));
+await writeFile(out('icon-maskable-512.png'), await png(appIcon(42), 512)); // aire para el recorte en círculo
 
-// favicon.ico con un PNG de 32 px dentro
-const p32 = await png(icon(12), 32);
-const head = Buffer.alloc(22);
-head.writeUInt16LE(1, 2); head.writeUInt16LE(1, 4);
-head.writeUInt8(32, 6); head.writeUInt8(32, 7);
-head.writeUInt16LE(1, 10); head.writeUInt16LE(32, 12);
-head.writeUInt32LE(p32.length, 14); head.writeUInt32LE(22, 18);
-await writeFile(out('favicon.ico'), Buffer.concat([head, p32]));
+// favicon.ico con 16, 32 y 48 px (Google pide múltiplos de 48)
+const sizes = [16, 32, 48];
+const imgs = await Promise.all(sizes.map((n) => png(favicon(), n)));
+const head = Buffer.alloc(6 + 16 * sizes.length);
+head.writeUInt16LE(1, 2); head.writeUInt16LE(sizes.length, 4);
+let offset = head.length;
+sizes.forEach((n, i) => {
+  const o = 6 + i * 16;
+  head.writeUInt8(n, o); head.writeUInt8(n, o + 1);
+  head.writeUInt16LE(1, o + 4); head.writeUInt16LE(32, o + 6);
+  head.writeUInt32LE(imgs[i].length, o + 8); head.writeUInt32LE(offset, o + 12);
+  offset += imgs[i].length;
+});
+await writeFile(out('favicon.ico'), Buffer.concat([head, ...imgs]));
 
 // Imagen para compartir (1200 × 630): centrada, porque WhatsApp puede recortarla en cuadrado.
 const sans = "font-family=\"'Avenir Next', 'Helvetica Neue', Arial, sans-serif\"";
@@ -39,7 +49,7 @@ const og = `<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630">
   <rect width="1200" height="630" fill="url(#g)"/>${rings}
   <g transform="translate(324 158) scale(1.235)" fill="${PAPER}">
     <path fill-rule="evenodd" d="${logoPath}"/>
-    <path d="${taglinePath}"/><path d="${bars.full.d}"/><path fill="#1e1e21" d="${bars.full.word}"/>
+    <path d="${taglinePath}"/><path fill="${GOLD}" d="${bars.full.d}"/><path fill="#121214" d="${bars.full.word}"/>
   </g>
   <rect x="570" y="418" width="60" height="3" fill="${GOLD}"/>
   <text x="600" y="474" text-anchor="middle" ${sans} font-size="30" font-weight="500" fill="${PAPER}">Consultoría empresarial en Xalapa, Veracruz</text>

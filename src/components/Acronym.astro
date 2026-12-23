@@ -22,10 +22,10 @@ const targets = ['servicios', 'metodologia', 'sectores'];
       {t.intro} <strong class="font-semibold text-navy" lang="es">{site.fullName}</strong>{t.introEnd}
     </p>
 
-    <ol class="mt-10 grid border-y border-navy/15 sm:mt-14 lg:grid-cols-3" data-reveal="stagger">
+    <ol class="aco-list mt-10 grid border-y border-navy/15 sm:mt-14 lg:grid-cols-3" data-reveal="stagger">
       {t.items.map((it, i) => (
         <li class="border-navy/15 max-lg:[&:not(:last-child)]:border-b lg:[&:not(:last-child)]:border-r" data-reveal-item>
-          <a href={sectionHref(lang, targets[i]!)} class="group grid h-full grid-cols-[72px_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:py-9 lg:flex lg:flex-col lg:px-8 lg:py-10">
+          <a href={sectionHref(lang, targets[i]!)} class="aco-card group grid h-full grid-cols-[72px_minmax(0,1fr)] gap-x-5 py-7 sm:grid-cols-[7rem_minmax(0,1fr)] sm:py-9 lg:flex lg:flex-col lg:px-8 lg:py-10">
             <span class="aco-letter h-[40px] transition-transform duration-500 ease-editorial group-hover:-translate-y-1 sm:h-16 lg:h-20" style={letterStyle(it.word[0] as Letter)} aria-hidden="true"></span>
             <span class="min-w-0 lg:mt-8 lg:flex lg:flex-1 lg:flex-col">
               <span class="block font-serif text-[1.6rem] leading-tight text-navy [overflow-wrap:anywhere] sm:text-3xl" lang="es">
@@ -59,5 +59,37 @@ const targets = ['servicios', 'metodologia', 'sectores'];
   }
   @keyframes aco-shine { 0%, 45% { background-position: 100% 0; } 85%, 100% { background-position: 0 0; } }
   :global(html.a11y-motion) .aco-letter { animation: none; }
+  /* Celular: tarjetas con la letra en grande que se llena de dorado al pasar por el centro */
+  @media (max-width: 63.99rem) and (hover: none) {
+    .aco-list { gap: 1rem; border: 0; }
+    .aco-list > li { border: 0 !important; background: none !important; }
+    .aco-card {
+      position: relative; display: flex; flex-direction: column; gap: 1.5rem; overflow: hidden; border-radius: 1.25rem;
+      border: 1px solid color-mix(in srgb, var(--color-navy) 15%, transparent); background: var(--color-white); padding: 1.75rem 1.5rem;
+      transition: border-color 0.5s, transform 0.7s var(--ease-editorial), box-shadow 0.7s;
+    }
+    .aco-card::before {
+      content: ''; position: absolute; inset: 0; opacity: 0; transition: opacity 0.7s;
+      background: radial-gradient(20rem 13rem at 15% 0%, rgb(183 155 105 / 0.28), transparent 70%);
+    }
+    .aco-card > span { position: relative; }
+    .aco-letter {
+      height: 5.5rem; animation: none;
+      background: linear-gradient(var(--color-gold-ink), var(--color-gold-ink)) left / 0% 100% no-repeat, color-mix(in srgb, var(--color-navy) 16%, transparent);
+      transition: background-size 0.9s var(--ease-editorial);
+    }
+    .is-near .aco-card { border-color: var(--color-gold); transform: scale(1.015); box-shadow: 0 30px 50px -34px rgb(0 0 0 / 0.8); }
+    .is-near .aco-card::before { opacity: 1; }
+    .is-near .aco-letter { background-size: 100% 100%, auto; }
+    :global(html.a11y-motion) .aco-letter { background-size: 100% 100%, auto; }
+    :global(html.a11y-motion) .aco-card { transform: none; }
+    @supports (animation-timeline: view()) {
+      @media (prefers-reduced-motion: no-preference) {
+        :global(html:not(.a11y-motion)) .aco-letter { animation: aco-slide linear both; animation-timeline: view(); animation-range: entry 0% cover 45%; }
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) { .aco-letter { background-size: 100% 100%, auto; transition: none; } }
+  @keyframes aco-slide { from { transform: translateX(45%); } }
   @media print { .aco-letter { background: #111; print-color-adjust: exact; } }
 </style>

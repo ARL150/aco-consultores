@@ -27,9 +27,9 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
       <p class="mt-6 text-lg leading-relaxed text-graphite" data-reveal>{t.contact.text}</p>
     </div>
 
-    <div class="mt-14 grid gap-8 lg:grid-cols-12 lg:gap-10">
+    <div class="mt-8 grid gap-8 lg:mt-14 lg:grid-cols-12 lg:gap-10">
       <!-- Panel de contacto -->
-      <aside class="on-dark panel-grad relative overflow-hidden rounded-[2px] bg-navy p-6 text-paper sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
+      <aside class="on-dark panel-grad relative overflow-hidden rounded-2xl bg-navy p-5 text-paper max-lg:order-last sm:p-10 lg:sticky lg:top-28 lg:col-span-4 lg:self-start" data-reveal>
         <svg class="contour-drift pointer-events-none absolute inset-0 h-full w-full opacity-[0.16]" viewBox="0 0 480 640" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
           {rings.map((d, i) => <path d={d} fill="none" stroke="#B79B69" stroke-width={i % 4 === 0 ? 1.1 : 0.6} />)}
         </svg>
@@ -39,9 +39,9 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
             <span class="pulse-ring absolute inset-0 rounded-full border border-gold" aria-hidden="true"></span>
             <Icon name="Headset" size={20} />
           </span>
-          <p class="mt-8 font-serif text-[1.9rem] leading-tight text-paper">{t.contact.panelTitle}</p>
+          <p class="mt-5 font-serif text-[1.9rem] sm:mt-8 leading-tight text-paper">{t.contact.panelTitle}</p>
 
-          <ul class="mt-8 border-t border-paper/10" data-reveal="stagger">
+          <ul class="mt-5 border-t border-paper/10 sm:mt-8" data-reveal="stagger">
             {rows.map((r) => (
               <li data-reveal-item>
                 <a
@@ -54,7 +54,7 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
                   </span>
                   <span class="min-w-0 flex-1">
                     <span class="block text-[0.66rem] font-semibold uppercase tracking-[0.2em] text-paper/50">{r.label}</span>
-                    <span class="mt-1 block text-[0.95rem] text-paper [overflow-wrap:anywhere]">{r.value}</span>
+                    <span class="mt-1 block text-[0.95rem] text-paper [overflow-wrap:anywhere]">{r.value.includes('@') ? <>{r.value.split('@')[0]}<wbr />@{r.value.split('@')[1]}</> : r.value}</span>
                     {r.pending && <span class="mt-1 block text-[0.65rem] uppercase tracking-[0.14em] text-gold/80">{t.contact.pending}</span>}
                   </span>
                   <Icon name="ArrowUpRight" size={16} class="shrink-0 text-paper/35 transition-[color,transform] duration-500 ease-editorial group-hover:-translate-y-0.5 group-hover:translate-x-0.5 group-hover:text-gold" />
@@ -73,7 +73,8 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
         </div>
       </aside>
 
-      <div id="contact-form" class="min-w-0 lg:col-span-8" data-reveal data-reveal-delay="0.1">
+      <!-- Sin aparición animada: es muy alto y dejaba un hueco vacío antes de mostrarse -->
+      <div id="contact-form" class="min-w-0 lg:col-span-8">
         <ContactFormIsland client:load services={serviceOptions(lang)} lang={lang} t={t.form} privacyHref={routes.privacy[lang]} whatsapp={canShow(whatsapp) ? whatsapp.number : undefined} email={canShow(email) ? email.value : undefined} />
         <noscript>
           <p class="mt-4 rounded-[2px] border border-navy/15 p-4 text-sm">{t.contact.noscript}</p>
@@ -87,6 +88,9 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
   /* En celular, los botones flotantes se ocultan mientras se llena el formulario para no tapar los campos. */
   @media (max-width: 639px) {
     html[data-form-view] :is(#chat-open, #a11y-open, #to-top) { visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }
+    /* El encabezado tampoco tapa los campos al subir */
+    html[data-form-view] #site-header:not([data-open='true']) { transform: translateY(-120%); }
+    html[data-form-view] .app-tabs { visibility: hidden; }
   }
 </style>
 

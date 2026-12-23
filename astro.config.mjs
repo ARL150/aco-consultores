@@ -31,7 +31,10 @@ export default defineConfig({
   prefetch: { prefetchAll: false, defaultStrategy: 'hover' },
   integrations: [
     react(),
-    sitemap({ filter: (page) => !/\/(404|solicitud|request)\/?$/.test(page) }),
+    sitemap({
+      filter: (page) => !/\/(404|solicitud|request)\/?$/.test(page),
+      i18n: { defaultLocale: 'es', locales: { es: 'es-MX', en: 'en' } },
+    }),
   ],
   env: {
     schema: {

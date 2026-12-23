@@ -1,15 +1,29 @@
 {
+  "id": "/",
   "name": "ACO Consultores",
   "short_name": "ACO",
-  "description": "Asesoría para la Calidad en las Organizaciones",
+  "description": "Consultoría empresarial en Xalapa, Veracruz. Asesoría para la Calidad en las Organizaciones.",
   "lang": "es-MX",
+  "dir": "ltr",
   "start_url": "/",
-  "display": "browser",
+  "scope": "/",
+  "display": "standalone",
   "background_color": "#1e1e21",
   "theme_color": "#1e1e21",
+  "categories": ["business", "productivity"],
   "icons": [
-    { "src": "/icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
-    { "src": "/icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+    { "src": "/icon-192.png?v=3", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-512.png?v=3", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "/icon-maskable-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ],
+  "shortcuts": [
+    { "name": "Solicitar asesoría", "url": "/#contacto", "icons": [{ "src": "/icon-192.png?v=3", "sizes": "192x192" }] },
+    { "name": "Servicios", "url": "/#servicios", "icons": [{ "src": "/icon-192.png?v=3", "sizes": "192x192" }] },
+    { "name": "Cómo llegar", "url": "/#ubicacion", "icons": [{ "src": "/icon-192.png?v=3", "sizes": "192x192" }] }
+  ],
+  "screenshots": [
+    { "src": "/images/app-1.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Inicio" },
+    { "src": "/images/app-2.webp", "sizes": "780x1688", "type": "image/webp", "form_factor": "narrow", "label": "Servicios" },
+    { "src": "/images/app-3.webp", "sizes": "1280x800", "type": "image/webp", "form_factor": "wide", "label": "ACO Consultores" }
   ]
 }

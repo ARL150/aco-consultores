@@ -1,23 +1,35 @@
 ---
 /**
- * Logotipo oficial de ACO Consultores (trazo en src/config/logo.ts). Toma el color del texto,
- * así que funciona en blanco o en tinta; el texto de la barra va calado para dejar ver el fondo.
+ * Logotipo oficial de ACO Consultores (trazo en src/config/logo.ts). Las letras toman el color del texto
+ * (blanco en oscuro, tinta en claro) y la barra siempre es dorada, igual que en los iconos.
  *  - compact: letras y barra «Consultores» (encabezado, donde el lema no se leería).
  *  - full: composición completa, con el lema.
+ * `intro` anima la entrada: suben las letras y se abre la barra.
  */
 import { site } from '@/config/site';
-import { bars, LOGO_W, logoPath, taglinePath } from '@/config/logo';
-interface Props { tone?: 'dark' | 'light'; variant?: 'compact' | 'full'; class?: string }
-const { tone = 'dark', variant = 'compact', class: className = '' } = Astro.props;
+import { bars, letters, LOGO_W, logoPath, taglinePath } from '@/config/logo';
+interface Props { tone?: 'dark' | 'light'; variant?: 'compact' | 'full'; intro?: boolean; class?: string }
+const { tone = 'dark', variant = 'compact', intro = false, class: className = '' } = Astro.props;
 const bar = bars[variant];
-const id = `logo-bar-${variant}`;
+const id = `logo-clip-${variant}`;
 ---
-<svg viewBox={`0 0 ${LOGO_W} ${bar.y + bar.h}`} class:list={['logo block h-auto', tone === 'dark' ? 'text-navy' : 'text-paper', className]} fill="currentColor" role="img" aria-label={site.name}>
-  <path fill-rule="evenodd" d={logoPath} />
-  {variant === 'full' && <path d={taglinePath} />}
-  <mask id={id} maskUnits="userSpaceOnUse" x="0" y={bar.y} width={LOGO_W} height={bar.h}>
-    <path fill="#fff" d={bar.d} />
-    <path fill="#000" d={bar.word} />
-  </mask>
-  <path d={bar.d} mask={`url(#${id})`} />
+<svg viewBox={`0 0 ${LOGO_W} ${bar.y + bar.h}`} class:list={['logo block h-auto', intro && 'logo-intro', tone === 'dark' ? 'text-navy' : 'text-paper', className]} fill="currentColor" role="img" aria-label={site.name}>
+  <clipPath id={id}><path clip-rule="evenodd" d={logoPath} /><path d={bar.d} /></clipPath>
+  {Object.values(letters).map((l, i) => <path class="logo-letter" style={`--i:${i}`} fill-rule="evenodd" d={l.d} />)}
+  {variant === 'full' && <path class="logo-tag" d={taglinePath} />}
+  <g class="logo-bar"><path fill="#b79b69" d={bar.d} /><path fill="#121214" d={bar.word} /></g>
+  <g clip-path={`url(#${id})`}><path class="logo-shine" d={`M-150 0H-70L-120 ${bar.y + bar.h}H-200Z`} fill="#fff" fill-opacity="0.75" /></g>
 </svg>
+
+<style>
+  .logo { overflow: hidden; }
+  .logo-shine { transform: translateX(0); mix-blend-mode: soft-light; }
+  .logo-bar { transform-origin: 0 0; }
+  @media (prefers-reduced-motion: no-preference) {
+    :global(html:not(.a11y-motion)) :global(a:hover) .logo-shine { transform: translateX(700px); transition: transform 0.9s var(--ease-editorial); }
+    :global(html:not(.a11y-motion)) .logo-intro .logo-letter { animation: logo-rise 0.9s var(--ease-editorial) calc(0.1s + var(--i) * 0.09s) backwards; }
+    :global(html:not(.a11y-motion)) .logo-intro .logo-bar { animation: logo-open 0.8s var(--ease-editorial) 0.5s backwards; }
+  }
+  @keyframes logo-rise { from { transform: translateY(100px); } }
+  @keyframes logo-open { from { transform: scaleX(0); } }
+</style>

@@ -23,9 +23,9 @@ const es = {
   meta: {
     htmlLang: 'es-MX',
     ogLocale: 'es_MX',
-    homeTitle: 'ACO Consultores | Consultoría empresarial en Xalapa, Veracruz',
+    homeTitle: 'Consultoría empresarial en Xalapa, Veracruz | ACO Consultores',
     description:
-      'ACO Consultores, Asesoría para la Calidad en las Organizaciones, ofrece consultoría y acompañamiento empresarial en Xalapa, Veracruz.',
+      'Consultoría empresarial en Xalapa: análisis de costos, procesos, planeación y presupuestos. Atención en oficina o por videoconferencia. Solicita asesoría.',
     skip: 'Saltar al contenido',
   },
   review: {
@@ -299,6 +299,31 @@ const es = {
     mapsTab: '(Google Maps, pestaña nueva)',
     newTab: '(pestaña nueva)',
   },
+  app: {
+    install: 'Instalar la app',
+    bandTitle: 'Lleva ACO en tu celular.',
+    bandText: 'Instala la app gratis desde aquí: abre directo desde tu pantalla de inicio.',
+    title: 'Instala la app de ACO',
+    close: 'Entendido',
+    tabs: 'Accesos de la app',
+    steps: {
+      ios: ['Abre esta página en Safari y toca Compartir.', 'Elige «Agregar a inicio».', 'Toca «Agregar». El icono de ACO queda en tu pantalla.'],
+      android: ['Abre el menú ⋮ de Chrome.', 'Toca «Agregar a pantalla principal» o «Instalar app».', 'Confirma. El icono de ACO queda en tu pantalla.'],
+      desktop: ['Abre esta página en Chrome o Edge.', 'Haz clic en el icono de instalar, en la barra de direcciones.', 'Para tenerla en el celular, abre esta página desde ahí.'],
+    },
+  },
+  faq: {
+    eyebrow: 'Preguntas frecuentes',
+    title: 'Lo que suelen preguntarnos.',
+    items: [
+      { q: '¿Qué servicios de consultoría ofrece ACO Consultores?', a: 'Consultoría empresarial, administración y gestión, análisis de costos, planeación y presupuestos, organización empresarial, optimización de procesos y asesoría estratégica.' },
+      { q: '¿Dónde está la oficina en Xalapa?', a: 'En Calle Río Tesechoacan 51, Colonia Cuauhtémoc, C.P. 91069, Xalapa-Enríquez, Veracruz.' },
+      { q: '¿Cuál es el horario de atención?', a: 'De lunes a viernes, de 10:00 a 19:00. Si vas a visitarnos, te conviene agendar antes por WhatsApp.' },
+      { q: '¿Atienden por videoconferencia?', a: 'Sí. En el formulario eliges el día, el horario y la plataforma que prefieres, y te contactamos para confirmar la hora.' },
+      { q: '¿Cuánto cuesta una asesoría?', a: 'Depende de tu organización y del alcance que necesites. Cuéntanos tu caso en el formulario o por WhatsApp para preparar una cotización.' },
+      { q: '¿Qué significa ACO?', a: 'Asesoría para la Calidad en las Organizaciones.' },
+    ],
+  },
   whatsapp: {
     message: 'Hola, me gustaría obtener información sobre los servicios de ACO Consultores.',
   },
@@ -357,9 +382,9 @@ const en: Dict = {
   meta: {
     htmlLang: 'en',
     ogLocale: 'en_US',
-    homeTitle: 'ACO Consultores | Business Consulting in Xalapa, Veracruz',
+    homeTitle: 'Business Consulting in Xalapa, Veracruz | ACO Consultores',
     description:
-      'ACO Consultores provides business consulting and advisory support in Xalapa, Veracruz, Mexico: analysis, planning and strategic solutions for organizations ready to move forward.',
+      'Business consulting in Xalapa, Mexico: cost analysis, processes, planning and budgets. Meet at our office or by video call. Request a consultation.',
     skip: 'Skip to content',
   },
   review: {
@@ -632,6 +657,31 @@ const en: Dict = {
     mail: 'Send an email',
     mapsTab: '(Google Maps, new tab)',
     newTab: '(new tab)',
+  },
+  app: {
+    install: 'Install the app',
+    bandTitle: 'Take ACO with you.',
+    bandText: 'Install the free app from here and open it straight from your home screen.',
+    title: 'Install the ACO app',
+    close: 'Got it',
+    tabs: 'App shortcuts',
+    steps: {
+      ios: ['Open this page in Safari and tap Share.', 'Choose “Add to Home Screen”.', 'Tap “Add”. The ACO icon stays on your screen.'],
+      android: ['Open the ⋮ menu in Chrome.', 'Tap “Add to Home screen” or “Install app”.', 'Confirm. The ACO icon stays on your screen.'],
+      desktop: ['Open this page in Chrome or Edge.', 'Click the install icon in the address bar.', 'To have it on your phone, open this page there.'],
+    },
+  },
+  faq: {
+    eyebrow: 'Frequently asked questions',
+    title: 'What people usually ask us.',
+    items: [
+      { q: 'What consulting services does ACO Consultores offer?', a: 'Business consulting, administration and management, cost analysis, planning and budgets, business organization, process optimization and strategic advice.' },
+      { q: 'Where is the office in Xalapa?', a: 'At Calle Río Tesechoacan 51, Colonia Cuauhtémoc, 91069, Xalapa-Enríquez, Veracruz, Mexico.' },
+      { q: 'What are the opening hours?', a: 'Monday to Friday, 10:00 am to 7:00 pm. If you plan to visit, we suggest booking ahead on WhatsApp.' },
+      { q: 'Do you meet by video call?', a: 'Yes. Choose your preferred day, time and platform in the form, and we will contact you to confirm.' },
+      { q: 'How much does a consultation cost?', a: 'It depends on your organization and the scope you need. Tell us about your case in the form or on WhatsApp so we can prepare a quote.' },
+      { q: 'What does ACO mean?', a: '“Asesoría para la Calidad en las Organizaciones”: advisory for quality in organizations.' },
+    ],
   },
   whatsapp: {
     message: "Hello, I'd like to learn more about ACO Consultores' services.",

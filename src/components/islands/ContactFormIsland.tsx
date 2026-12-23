@@ -200,7 +200,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
 
   if (status === 'whatsapp') {
     return (
-      <div ref={statusRef} tabIndex={-1} role="status" className="form-success rounded-[2px] border border-navy/10 bg-white p-6 outline-none sm:p-12">
+      <div ref={statusRef} tabIndex={-1} role="status" className="form-success rounded-xl border border-navy/10 bg-white p-6 outline-none sm:p-12">
         <span className="inline-flex h-14 w-14 items-center justify-center rounded-full bg-[#1f7a4d] text-[#fff]">
           <MessageCircle size={26} aria-hidden="true" />
         </span>
@@ -228,7 +228,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
         ref={statusRef}
         tabIndex={-1}
         role="status"
-        className="form-success relative flex min-h-[32rem] flex-col items-start justify-center overflow-hidden rounded-[2px] border border-navy/10 bg-white p-10 outline-none sm:p-14"
+        className="form-success relative flex min-h-[32rem] flex-col items-start justify-center overflow-hidden rounded-xl border border-navy/10 bg-white p-10 outline-none sm:p-14"
       >
         <svg viewBox="0 0 64 64" className="success-check h-16 w-16" aria-hidden="true">
           <circle cx="32" cy="32" r="30" fill="none" stroke="#B79B69" strokeWidth="2" />
@@ -245,7 +245,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
 
   const inputCls = (k: Key) =>
     [
-      'block min-h-12 w-full rounded-[2px] border bg-white px-4 py-3 text-base text-navy outline-none transition-[border-color,box-shadow] duration-300',
+      'block min-h-12 w-full rounded-xl border bg-white px-4 py-3 text-base text-navy outline-none transition-[border-color,box-shadow] duration-300',
       'focus:border-navy focus:shadow-[0_0_0_4px_rgb(183_155_105/0.18)]',
       errors[k] ? 'border-[#a33a2b]' : 'border-navy/15 hover:border-navy/35',
     ].join(' ');
@@ -253,7 +253,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
   const labelCls = 'mb-2 block text-sm font-semibold leading-snug text-navy';
   const choiceCls = (checked: boolean, error = false) =>
     [
-      'flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 text-[0.95rem] font-medium leading-snug text-navy transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
+      'flex min-h-12 cursor-pointer items-center gap-3 rounded-xl border px-4 py-3 text-[0.95rem] font-medium leading-snug text-navy transition-colors duration-300 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
       checked ? 'border-gold bg-gold/15 shadow-[0_0_0_1px_var(--color-gold)]' : error ? 'border-[#a33a2b]/50 bg-white' : 'border-navy/15 bg-white hover:border-navy/40',
     ].join(' ');
   const okMark = (k: Key) =>
@@ -271,7 +271,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
       action="/api/contact"
       noValidate
       aria-describedby={id('required-note')}
-      className="relative overflow-hidden rounded-[2px] border border-navy/10 bg-white/70 p-5 shadow-[0_40px_80px_-50px_rgb(20_39_53/0.45)] backdrop-blur sm:p-10"
+      className="relative overflow-hidden rounded-xl border border-navy/10 bg-white/70 p-5 shadow-[0_40px_80px_-50px_rgb(20_39_53/0.45)] backdrop-blur sm:p-10"
     >
       {/* Barra de progreso */}
       <div className="mb-8">
@@ -334,7 +334,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
         <p id={id('service-hint')} className="-mt-2 mb-4 text-sm text-graphite-500">
           {t.serviceHint} <span aria-hidden="true" className="text-gold-ink">*</span>
         </p>
-        <div className="grid grid-cols-1 gap-2 min-[480px]:grid-cols-2 md:grid-cols-4 md:gap-2.5">
+        <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-2 md:grid-cols-4 md:gap-2.5">
           {services.map((s, i) => {
             const Icon = serviceIcons[i] ?? CircleHelp;
             const checked = values.service === s;
@@ -342,7 +342,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
               <label
                 key={s}
                 className={[
-                  'service-chip group relative flex min-h-12 cursor-pointer items-center gap-3 rounded-[2px] border px-4 py-3 min-[480px]:min-h-[6.5rem] min-[480px]:flex-col min-[480px]:items-stretch min-[480px]:justify-between min-[480px]:p-3.5 text-[0.95rem] min-[480px]:text-[0.84rem] font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
+                  'service-chip group relative flex min-h-[5.75rem] cursor-pointer flex-col items-stretch justify-between gap-3 rounded-xl border p-3 text-[0.84rem] sm:min-h-[6.5rem] sm:p-3.5 font-medium leading-snug transition-[border-color,background-color,color,transform,box-shadow] duration-300 hover:-translate-y-0.5 has-[:focus-visible]:outline has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-offset-2 has-[:focus-visible]:outline-gold-ink',
                   checked
                     ? 'border-gold bg-gold/15 text-navy shadow-[0_0_0_1px_var(--color-gold),0_14px_30px_-18px_rgb(0_0_0/0.5)]'
                     : errors.service
@@ -359,11 +359,11 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                   onChange={() => update('service', s)}
                   className="sr-only"
                 />
-                <span className="contents min-[480px]:flex min-[480px]:items-center min-[480px]:justify-between">
+                <span className="flex items-center justify-between">
                   <Icon size={18} strokeWidth={1.6} className={`shrink-0 ${checked ? 'text-navy' : 'text-gold-ink'}`} aria-hidden="true" />
                   <span
                     className={[
-                      'order-last inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-300 min-[480px]:order-none',
+                      'inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full border transition-colors duration-300',
                       checked ? 'border-gold bg-gold text-navy-900' : 'border-navy/25',
                     ].join(' ')}
                     aria-hidden="true"
@@ -371,7 +371,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                     {checked && <Check size={10} strokeWidth={3.5} />}
                   </span>
                 </span>
-                <span className="min-w-0 flex-1 min-[480px]:flex-none">{s}</span>
+                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{s}</span>
               </label>
             );
           })}
@@ -436,11 +436,14 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
               <legend className={labelCls}>
                 {t.slot} <span aria-hidden="true" className="text-gold-ink">*</span>
               </legend>
-              <div className="grid gap-2 min-[360px]:grid-cols-2">
+              <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-2">
                 {SLOTS.map((k, i) => (
                   <label key={k} className={choiceCls(values.slot === k, !!errors.slot)}>
                     <input id={i === 0 ? id('slot') : undefined} type="radio" name="slot" value={k} checked={values.slot === k} onChange={() => update('slot', k)} className="sr-only" />
-                    <span className="min-w-0 flex-1">{t.slots[k]}</span>
+                    <span className="min-w-0 flex-1">
+                      {t.slots[k].split(' (')[0]}
+                      <span className="mt-0.5 block text-xs font-normal text-graphite-500">{t.slots[k].split(' (')[1]?.replace(')', '')}</span>
+                    </span>
                     {values.slot === k && <Check size={16} strokeWidth={2.5} className="shrink-0 text-gold-ink" aria-hidden="true" />}
                   </label>
                 ))}
@@ -489,7 +492,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
 
       <div ref={statusRef} tabIndex={-1} aria-live="assertive" className="outline-none">
         {status === 'error' && fallback && (
-          <div role="alert" className="form-error mt-6 rounded-[2px] border border-gold/40 bg-gold/[0.08] p-5">
+          <div role="alert" className="form-error mt-6 rounded-xl border border-gold/40 bg-gold/[0.08] p-5">
             <p className="font-serif text-xl text-navy">{t.fallbackTitle}</p>
             <p className="mt-1.5 text-sm leading-relaxed text-graphite-500">{t.fallbackText}</p>
             <div className="mt-4 flex flex-col gap-2.5 sm:flex-row">
@@ -507,7 +510,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
           </div>
         )}
         {status === 'error' && !fallback && serverError && (
-          <p role="alert" className="form-error mt-6 flex items-start gap-2 rounded-[2px] border border-[#a33a2b]/30 bg-[#a33a2b]/5 p-4 text-sm text-[#7d2a1f]">
+          <p role="alert" className="form-error mt-6 flex items-start gap-2 rounded-xl border border-[#a33a2b]/30 bg-[#a33a2b]/5 p-4 text-sm text-[#7d2a1f]">
             <CircleAlert size={18} className="mt-px shrink-0" aria-hidden="true" />
             {serverError}
           </p>
@@ -536,7 +539,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
           ) : (
             <>
               {whatsapp ? t.submitWa : t.submit}
-              <span className="inline-flex h-9 w-9 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/send:rotate-[-45deg]">
+              <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-gold text-navy-900 transition-transform duration-500 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/send:rotate-[-45deg]">
                 {whatsapp ? <MessageCircle size={16} aria-hidden="true" /> : <ArrowRight size={16} aria-hidden="true" />}
               </span>
             </>

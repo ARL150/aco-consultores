@@ -1,0 +1,88 @@
+---
+/**
+ * App instalable (PWA): registro del service worker, ayuda para instalar y, solo dentro de la app,
+ * pantalla de entrada y barra inferior. Cualquier botón con `data-install` abre la instalación.
+ */
+import Icon from './Icon.astro';
+import Logo from './Logo.astro';
+import { site, canShow } from '@/config/site';
+import { getLang, sectionHref, routes, ui } from '@/i18n/ui';
+const lang = getLang(Astro.currentLocale);
+const t = ui[lang];
+const a = t.app;
+const wa = site.contact.whatsapp;
+const tabs = [
+  { href: routes.home[lang], icon: 'House', label: t.nav.inicio },
+  { href: sectionHref(lang, 'servicios'), icon: 'LayoutGrid', label: t.nav.servicios },
+  canShow(wa) && { href: `https://wa.me/${wa.number}?text=${encodeURIComponent(t.whatsapp.message)}`, icon: 'MessageCircle', label: 'WhatsApp', main: true },
+  { href: sectionHref(lang, 'ubicacion'), icon: 'MapPin', label: t.nav.ubicacion },
+  { href: sectionHref(lang, 'contacto'), icon: 'Send', label: t.nav.contacto },
+].filter(Boolean) as { href: string; icon: string; label: string; main?: boolean }[];
+---
+<div class="app-splash" aria-hidden="true"><Logo tone="light" intro class="w-56" /></div>
+
+<nav class="app-tabs" aria-label={a.tabs}>
+  {tabs.map((x) => (
+    <a href={x.href} class:list={['app-tab', x.main && 'app-tab-main']} {...(x.main ? { target: '_blank', rel: 'noopener noreferrer' } : {})}>
+      <span><Icon name={x.icon} size={x.main ? 24 : 21} /></span>{x.label}
+    </a>
+  ))}
+</nav>
+
+<dialog id="install-dialog" class="install on-dark" aria-labelledby="install-title">
+  <img src="/icon-192.png?v=3" alt="" width="76" height="76" loading="lazy" class="rounded-[1.1rem]" />
+  <h2 id="install-title" class="mt-5 font-serif text-[1.8rem] leading-tight !text-paper">{a.title}</h2>
+  {(['ios', 'android', 'desktop'] as const).map((k) => (
+    <ol class="install-steps" data-os={k} hidden>
+      {a.steps[k].map((s, i) => <li><span aria-hidden="true">{i + 1}</span>{s}</li>)}
+    </ol>
+  ))}
+  <form method="dialog"><button class="btn btn-gold mt-7 w-full">{a.close}</button></form>
+</dialog>
+
+<style is:global>
+  .app-splash, .app-tabs { display: none; }
+  .install { margin: auto; width: min(26rem, calc(100vw - 2rem)); border-radius: 1.5rem; border: 1px solid rgb(255 255 255 / 0.14); background: #1e1e21; padding: 1.75rem; color: #f8f7f4; }
+  .install::backdrop { background: rgb(0 0 0 / 0.65); backdrop-filter: blur(6px); }
+  .install-steps { margin-top: 1.25rem; display: grid; gap: 0.9rem; line-height: 1.45; }
+  .install-steps[hidden] { display: none; }
+  .install-steps li { display: flex; align-items: center; gap: 0.85rem; }
+  .install-steps span { display: inline-flex; height: 2rem; width: 2rem; flex: none; align-items: center; justify-content: center; border-radius: 999px; background: #b79b69; color: #121214; font-weight: 700; }
+
+  /* Dentro de la app */
+  html.is-app [data-install], html.is-app .install-band { display: none !important; }
+  html.app-start .app-splash { position: fixed; inset: 0; z-index: 200; display: flex; align-items: center; justify-content: center; background: #1e1e21; color: #f8f7f4; pointer-events: none; animation: splash-out 0.5s ease 1.25s forwards; }
+  @keyframes splash-out { to { opacity: 0; visibility: hidden; } }
+  @media (max-width: 63.99rem) {
+    html.is-app .app-tabs { position: fixed; inset: auto 0 0; z-index: 40; display: grid; grid-template-columns: repeat(5, 1fr); align-items: end; border-top: 1px solid rgb(255 255 255 / 0.12); background: rgb(24 24 27 / 0.96); padding: 0.4rem 0.25rem calc(0.5rem + env(safe-area-inset-bottom)); }
+    html.is-app body > footer { padding-bottom: 4.25rem; }
+    html.is-app :is(#chat-open, #a11y-open, #to-top) { margin-bottom: 4.25rem; }
+  }
+  .app-tab { display: flex; min-width: 0; flex-direction: column; align-items: center; gap: 0.2rem; font-size: 11px; font-weight: 600; color: rgb(248 247 244 / 0.75); }
+  .app-tab > span { display: inline-flex; height: 30px; align-items: center; }
+  .app-tab:active { color: #d4b98b; }
+  .app-tab-main > span { height: 50px; width: 50px; justify-content: center; margin-top: -24px; border-radius: 999px; border: 4px solid #18181b; background: #b79b69; color: #121214; }
+</style>
+
+<script>
+  type InstallEvent = Event & { prompt: () => Promise<void> };
+  let ready: InstallEvent | null = null;
+  const dialog = document.getElementById('install-dialog') as HTMLDialogElement;
+
+  addEventListener('beforeinstallprompt', (e) => { e.preventDefault(); ready = e as InstallEvent; });
+  addEventListener('appinstalled', () => { ready = null; document.querySelectorAll<HTMLElement>('[data-install]').forEach((b) => (b.hidden = true)); });
+
+  const os = () => {
+    const ua = navigator.userAgent;
+    if (/iPhone|iPad|iPod/.test(ua) || (/Macintosh/.test(ua) && navigator.maxTouchPoints > 1)) return 'ios';
+    return /Android/.test(ua) ? 'android' : 'desktop';
+  };
+  document.querySelectorAll('[data-install]').forEach((b) => b.addEventListener('click', () => {
+    if (ready) { void ready.prompt(); ready = null; return; }
+    dialog.querySelectorAll<HTMLElement>('[data-os]').forEach((o) => (o.hidden = o.dataset.os !== os()));
+    dialog.showModal();
+  }));
+  dialog.addEventListener('click', (e) => { if (e.target === dialog) dialog.close(); });
+
+  if ('serviceWorker' in navigator && import.meta.env.PROD) addEventListener('load', () => void navigator.serviceWorker.register('/sw.js').catch(() => {}));
+</script>

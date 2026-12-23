@@ -1,0 +1,38 @@
+---
+/** Preguntas frecuentes: solo datos ya confirmados del despacho. También alimentan los datos estructurados (SEO.astro). */
+import Icon from './Icon.astro';
+import { useT } from '@/i18n/ui';
+const t = useT(Astro.currentLocale).faq;
+---
+<section id="preguntas" class="section relative" aria-labelledby="faq-title">
+  <div class="container-aco grid gap-10 lg:grid-cols-12">
+    <div class="lg:col-span-4">
+      <p class="eyebrow" data-reveal="fade">{t.eyebrow}</p>
+      <h2 id="faq-title" class="h-section mt-6" data-split>{t.title}</h2>
+    </div>
+    <div class="border-t border-navy/15 lg:col-span-7 lg:col-start-6">
+      {t.items.map((q, i) => (
+        <details class="faq border-b border-navy/15" name="faq" open={i === 0}>
+          <summary class="flex cursor-pointer list-none items-center justify-between gap-5 py-5 font-serif text-[1.3rem] leading-snug text-navy sm:py-6 sm:text-[1.55rem]">
+            {q.q}
+            <span class="faq-icon inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-full border border-navy/15 text-gold-ink"><Icon name="Plus" size={18} /></span>
+          </summary>
+          <p class="max-w-2xl pb-7 pr-6 text-lg leading-relaxed text-graphite">{q.a}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>
+
+<style>
+  summary::-webkit-details-marker { display: none; }
+  .faq-icon { transition: transform 0.5s var(--ease-editorial), background-color 0.3s, color 0.3s; }
+  .faq[open] .faq-icon { transform: rotate(45deg); background: var(--color-gold); color: #121214; }
+  @supports (interpolate-size: allow-keywords) {
+    @media (prefers-reduced-motion: no-preference) {
+      .faq { interpolate-size: allow-keywords; }
+      .faq::details-content { height: 0; overflow: hidden; transition: height 0.45s var(--ease-editorial), content-visibility 0.45s allow-discrete; }
+      .faq[open]::details-content { height: auto; }
+    }
+  }
+</style>

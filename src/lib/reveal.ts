@@ -106,7 +106,7 @@ if (matchMedia('(hover: none)').matches) {
     (entries) => entries.forEach((e) => e.target.classList.toggle('is-near', e.isIntersecting)),
     { rootMargin: '-42% 0px -42% 0px' },
   );
-  document.querySelectorAll('.value-row, .pillar, #servicios li, #videoconferencia li, #significado li').forEach((el) => near.observe(el));
+  document.querySelectorAll('.value-row, .pillar, #videoconferencia li, #significado li').forEach((el) => near.observe(el));
 }
 
 // Foco de luz en tarjetas (se activa aunque se reduzca el movimiento: no desplaza nada)

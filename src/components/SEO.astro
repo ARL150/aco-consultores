@@ -10,29 +10,28 @@ interface Props {
   ogImage?: string;
 }
 
-const { title, description, noindex = false, route, ogImage = '/og-aco.png' } = Astro.props;
+const { title, description, noindex = false, route, ogImage = '/og-aco.png?v=3' } = Astro.props;
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang];
 const desc = description ?? t.meta.description;
 const pageTitle = title ? `${title} | ${site.name}` : t.meta.homeTitle;
 const canonical = new URL(routes[route][lang], Astro.site);
 const ogUrl = new URL(ogImage, Astro.site);
-const robots = reviewMode || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large';
+const robots = reviewMode || noindex ? 'noindex, nofollow' : 'index, follow, max-image-preview:large, max-snippet:-1, max-video-preview:-1';
 
 const c = site.contact;
 const a = site.address;
 // JSON-LD: solo datos verificados. Sin ratings, reseñas ni perfiles no confirmados.
+const orgId = new URL('/#organizacion', Astro.site).href;
 const jsonLd: Record<string, unknown> = {
-  '@context': 'https://schema.org',
   '@type': 'ProfessionalService',
-  '@id': new URL('/#organizacion', Astro.site).href,
+  '@id': orgId,
   name: site.name,
   alternateName: [site.shortName, site.fullName],
-  description: desc,
-  url: new URL(routes.home[lang], Astro.site).href,
+  description: t.meta.description,
+  url: new URL('/', Astro.site).href,
   image: ogUrl.href,
-  logo: new URL('/icon-512.png', Astro.site).href,
-  inLanguage: t.meta.htmlLang,
+  logo: new URL('/icon-512.png?v=3', Astro.site).href,
   address: {
     '@type': 'PostalAddress',
     streetAddress: a.street,
@@ -47,6 +46,16 @@ const jsonLd: Record<string, unknown> = {
     { '@type': 'State', name: 'Veracruz' },
   ],
   hasMap: mapLinks.google,
+  slogan: site.fullName,
+  knowsLanguage: 'es',
+  hasOfferCatalog: {
+    '@type': 'OfferCatalog',
+    name: t.nav.servicios,
+    itemListElement: Object.values(t.services.items).map((s) => ({
+      '@type': 'Offer',
+      itemOffered: { '@type': 'Service', name: s.title, description: s.description, areaServed: a.state, provider: { '@id': orgId } },
+    })),
+  },
   openingHoursSpecification: { '@type': 'OpeningHoursSpecification', dayOfWeek: site.openingHours.days, opens: site.openingHours.opens, closes: site.openingHours.closes },
 };
 if (c.phone.confirmed) jsonLd.telephone = `+${c.phone.value}`;
@@ -55,6 +64,17 @@ if (site.geo.verified && site.geo.pin) {
   jsonLd.geo = { '@type': 'GeoCoordinates', latitude: site.geo.pin.lat, longitude: site.geo.pin.lng };
 }
 if (site.social.length) jsonLd.sameAs = site.social.map((s) => s.href);
+
+const siteId = new URL('/#sitio', Astro.site).href;
+const graph: Record<string, unknown>[] = [
+  jsonLd,
+  // Nombre del sitio que Google muestra en los resultados
+  { '@type': 'WebSite', '@id': siteId, name: site.name, alternateName: [site.shortName, site.fullName], url: new URL('/', Astro.site).href, inLanguage: ['es-MX', 'en'], publisher: { '@id': orgId } },
+  { '@type': 'WebPage', '@id': `${canonical.href}#pagina`, url: canonical.href, name: pageTitle, description: desc, inLanguage: t.meta.htmlLang, isPartOf: { '@id': siteId }, about: { '@id': orgId }, primaryImageOfPage: ogUrl.href },
+];
+if (route === 'home') {
+  graph.push({ '@type': 'FAQPage', '@id': `${canonical.href}#preguntas`, inLanguage: t.meta.htmlLang, mainEntity: t.faq.items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a } })) });
+}
 ---
 <title>{pageTitle}</title>
 <meta name="description" content={desc} />
@@ -63,6 +83,7 @@ if (site.social.length) jsonLd.sameAs = site.social.map((s) => s.href);
 <link rel="alternate" hreflang="en" href={new URL(routes[route].en, Astro.site).href} />
 <link rel="alternate" hreflang="x-default" href={new URL(routes[route].es, Astro.site).href} />
 <meta name="robots" content={robots} />
+{site.googleVerification && <meta name="google-site-verification" content={site.googleVerification} />}
 <meta name="geo.region" content={`${a.countryCode}-${a.stateCode}`} />
 <meta name="geo.placename" content={a.city} />
 <meta name="author" content={site.name} />
@@ -84,4 +105,4 @@ if (site.social.length) jsonLd.sameAs = site.social.map((s) => s.href);
 <meta name="twitter:description" content={desc} />
 <meta name="twitter:image" content={ogUrl.href} />
 
-<script type="application/ld+json" is:inline set:html={JSON.stringify(jsonLd)} />
+<script type="application/ld+json" is:inline set:html={JSON.stringify({ '@context': 'https://schema.org', '@graph': graph })} />

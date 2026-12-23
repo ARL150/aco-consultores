@@ -351,7 +351,6 @@ html.a11y-motion::view-transition-new(root) { animation: none; }
 /* Resaltado al pasar por el centro de la pantalla (táctil) */
 .pillar.is-near .pillar-bg { transform: scaleX(1); scale: 1; }
 #servicios li > :is(button, a) { transition: border-color 0.5s, box-shadow 0.5s; }
-#servicios li.is-near > button { border-color: var(--color-gold); box-shadow: inset 3px 0 0 var(--color-gold); }
 #videoconferencia li > span:first-child { transition: background-color 0.5s, border-color 0.5s, transform 0.5s var(--ease-editorial); }
 #videoconferencia li.is-near > span:first-child { border-color: var(--color-gold); background: rgb(183 155 105 / 0.18); transform: scale(1.1); }
 #significado li { transition: background-color 0.6s; }

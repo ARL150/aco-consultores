@@ -9,6 +9,7 @@ Hecho con Astro 7, TypeScript, Tailwind CSS 4, React (solo en el formulario), Mo
 - Panel de accesibilidad: tamaño de texto (90–140 %), alto contraste, reducir animaciones, subrayar enlaces y espaciado de lectura. Se guarda en el dispositivo.
 - Barra de progreso de lectura, botón «volver arriba» con anillo de progreso y header que se oculta al bajar y reaparece al subir.
 - Animaciones con Motion: títulos palabra por palabra, apariciones escalonadas, parallax sutil y foco de luz en tarjetas. Respetan `prefers-reduced-motion` y la opción del panel.
+- App instalable (PWA) con el nombre «ACO»: `public/site.webmanifest`, `public/sw.js` y `src/components/AppShell.astro`.
 - Mapa de Google Maps con carga diferida y botones de Cómo llegar, Google Maps y Apple Maps.
 - Header adaptable: si la navegación no cabe (p. ej. con texto ampliado), pasa a menú hamburguesa automáticamente.
 

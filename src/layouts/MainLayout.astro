@@ -9,6 +9,7 @@ import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
 import ChatAssistant from '@/components/ChatAssistant.astro';
 import ScrollProgress from '@/components/ScrollProgress.astro';
+import AppShell from '@/components/AppShell.astro';
 import A11yPanel from '@/components/A11yPanel.astro';
 import { useT, type RouteKey } from '@/i18n/ui';
 
@@ -28,9 +29,14 @@ const t = useT(Astro.currentLocale);
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="theme-color" content="#1e1e21" />
     <meta name="format-detection" content="telephone=no" />
-    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
-    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="icon" href="/favicon.ico?v=3" sizes="48x48" />
+    <link rel="icon" href="/favicon.svg?v=3" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png?v=3" />
+    <meta name="application-name" content="ACO" />
+    <meta name="apple-mobile-web-app-title" content="ACO" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black" />
     <link rel="manifest" href="/site.webmanifest" />
     <link rel="preload" href={manropeWoff2} as="font" type="font/woff2" crossorigin />
     <link rel="preload" href={playfairWoff2} as="font" type="font/woff2" crossorigin />
@@ -42,6 +48,11 @@ const t = useT(Astro.currentLocale);
         var d = document.documentElement;
         d.classList.add('js');
         d.dataset.theme = 'dark';
+          // Abierta como app instalada: barra inferior y, una vez por sesión, pantalla de entrada
+          if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) {
+            d.classList.add('is-app');
+            try { if (!sessionStorage.getItem('aco-splash')) { sessionStorage.setItem('aco-splash', '1'); d.classList.add('app-start'); } } catch (e) {}
+          }
         try {
           var p = JSON.parse(localStorage.getItem('aco-a11y') || '{}');
           if (p.size) d.dataset.textSize = String(p.size);
@@ -65,6 +76,7 @@ const t = useT(Astro.currentLocale);
     <Footer />
     <A11yPanel />
     <ChatAssistant />
+    <AppShell />
     <script>
       import '@/lib/reveal';
     </script>

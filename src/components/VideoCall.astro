@@ -1,7 +1,7 @@
 ---
 /** Atención por videoconferencia: explica el proceso y abre el formulario con esa opción elegida. */
 import Icon from './Icon.astro';
-import { LOGO_H, LOGO_W, logoPath } from '@/config/logo';
+import Logo from './Logo.astro';
 import { getLang, sectionHref, ui } from '@/i18n/ui';
 const lang = getLang(Astro.currentLocale);
 const t = ui[lang].video;
@@ -39,8 +39,8 @@ const icons = ['CalendarDays', 'MailCheck', 'Video'];
         </div>
         <div class="mt-4 grid grid-cols-2 gap-3" data-reveal="stagger">
           <div data-reveal-item class="relative col-span-2 flex aspect-[16/9] items-center justify-center rounded-lg bg-paper/[0.07]">
-            <svg viewBox={`0 0 ${LOGO_W} ${LOGO_H}`} class="w-1/2 text-gold" fill="currentColor"><path fill-rule="evenodd" d={logoPath} /></svg>
-            <span class="absolute bottom-3 left-3 rounded-md bg-black/40 px-2.5 py-1 text-xs text-white">ACO Consultores</span>
+            <Logo tone="light" class="w-1/2" />
+            
             <span class="voice absolute bottom-3 right-3 flex h-5 items-center gap-[3px]"><i></i><i></i><i></i><i></i></span>
           </div>
           <div data-reveal-item class="relative flex aspect-[4/3] items-center justify-center rounded-lg bg-paper/[0.07] text-paper/60"><Icon name="UserRound" size={38} strokeWidth={1.2} /><span class="absolute bottom-2 left-2 rounded-md bg-black/40 px-2 py-0.5 text-xs text-white">{t.you}</span></div>

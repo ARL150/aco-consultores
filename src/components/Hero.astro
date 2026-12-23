@@ -3,7 +3,7 @@ import { Picture } from 'astro:assets';
 import Icon from './Icon.astro';
 import { contourPaths } from '@/lib/contours';
 import { heroImage } from '@/config/media';
-import { letters, LOGO_H, LOGO_W } from '@/config/logo';
+import { bars, letters, LOGO_W } from '@/config/logo';
 import { emphasize, getLang, sectionHref, ui } from '@/i18n/ui';
 
 const lang = getLang(Astro.currentLocale);
@@ -105,8 +105,9 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
             </svg>
           )}
           {!heroImage && (
-            <svg viewBox={`-3 -3 ${LOGO_W + 6} ${LOGO_H + 6}`} class="hero-mark absolute left-1/2 top-[34%] w-[66%] -translate-x-1/2 -translate-y-1/2 sm:top-[42%] sm:w-[46%] lg:top-[24%] lg:w-[66%]" aria-hidden="true">
+            <svg viewBox={`-3 -3 ${LOGO_W + 6} ${bars.compact.y + bars.compact.h + 6}`} class="hero-mark absolute left-1/2 top-[34%] w-[66%] -translate-x-1/2 -translate-y-1/2 sm:top-[42%] sm:w-[46%] lg:top-[24%] lg:w-[66%]" aria-hidden="true">
               {Object.values(letters).map((l, i) => <path d={l.d} pathLength="100" fill-rule="evenodd" style={`--i:${i}`} />)}
+              <g class="hero-bar"><path d={bars.compact.d} /><path d={bars.compact.word} /></g>
             </svg>
           )}
           <div class="absolute inset-x-0 top-0 flex items-start justify-between gap-3 overflow-hidden p-6 text-[0.68rem] uppercase tracking-[0.22em] text-paper/60 sm:p-8">
@@ -156,13 +157,17 @@ const rings = contourPaths({ cx: 300, cy: 360, rings: 16, minR: 18, maxR: 330, s
     background: radial-gradient(600px circle at var(--gx, 70%) var(--gy, 30%), rgb(183 155 105 / 0.12), transparent 60%);
     transition: background 0.2s;
   }
-  .hero-mark path { fill: var(--color-paper); stroke: #b79b69; stroke-width: 2; }
+  .hero-bar path { fill: #b79b69; }
+  .hero-bar path + path { fill: #121214; }
+  .hero-mark > path { fill: var(--color-paper); stroke: #b79b69; stroke-width: 2; }
   @media (prefers-reduced-motion: no-preference) {
-    :global(html:not(.a11y-motion)) .hero-mark path {
+    :global(html:not(.a11y-motion)) .hero-mark > path {
       stroke-dasharray: 100;
       animation: mark-draw 1.8s var(--ease-editorial) calc(0.5s + var(--i) * 0.25s) backwards, mark-fill 0.9s ease calc(1.7s + var(--i) * 0.25s) backwards;
     }
   }
+  @media (prefers-reduced-motion: no-preference) { :global(html:not(.a11y-motion)) .hero-bar { animation: hero-open 0.9s var(--ease-editorial) 2.2s backwards; } }
+  @keyframes hero-open { from { transform: scaleX(0); } }
   @keyframes mark-draw { from { stroke-dashoffset: 100; } to { stroke-dashoffset: 0; } }
   @keyframes mark-fill { from { fill: transparent; } }
   .hero-badge { animation: hero-spin 20s linear infinite; }
