@@ -85,6 +85,10 @@ rows.push({ icon: 'MapPin', label: t.contact.address, value: addressLines.join('
 </section>
 
 <style is:global>
+  /* Safari parte palabras cortas con guion: solo se permite en pantallas muy angostas o con letra grande. */
+  .chip-text { hyphens: manual; -webkit-hyphens: manual; }
+  html:is([data-text-size='2'], [data-text-size='3']) .chip-text { hyphens: auto; -webkit-hyphens: auto; }
+  @media (max-width: 359px) { .chip-text { hyphens: auto; -webkit-hyphens: auto; } }
   /* En celular, los botones flotantes se ocultan mientras se llena el formulario para no tapar los campos. */
   @media (max-width: 639px) {
     html[data-form-view] :is(#chat-open, #a11y-open, #to-top) { visibility: hidden; opacity: 0; transition: opacity 0.3s, visibility 0.3s; }

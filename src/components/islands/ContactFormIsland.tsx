@@ -191,7 +191,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
     ) : null;
 
   const StepTitle = ({ n, children }: { n: number; children: string }) => (
-    <span className="mb-5 flex items-center gap-3">
+    <span className="pb-5 flex items-center gap-3">
       <span className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-full bg-navy text-[0.8rem] font-bold text-paper ring-4 ring-gold/20">{n}</span>
       <span className="min-w-0 font-serif text-xl leading-snug text-navy">{children}</span>
       <span className="hidden h-px flex-1 bg-navy/10 sm:block" aria-hidden="true" />
@@ -328,10 +328,10 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
         aria-describedby={[id('service-hint'), errors.service ? id('service-error') : ''].filter(Boolean).join(' ')}
         aria-invalid={!!errors.service}
       >
-        <legend className="w-full">
+        <legend className="block w-full p-0">
           <StepTitle n={2}>{t.step2}</StepTitle>
         </legend>
-        <p id={id('service-hint')} className="-mt-2 mb-4 text-sm text-graphite-500">
+        <p id={id('service-hint')} className="mb-4 text-sm text-graphite-500">
           {t.serviceHint} <span aria-hidden="true" className="text-gold-ink">*</span>
         </p>
         <div className="grid grid-cols-[repeat(auto-fill,minmax(7rem,1fr))] gap-2 md:grid-cols-4 md:gap-2.5">
@@ -371,7 +371,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
                     {checked && <Check size={10} strokeWidth={3.5} />}
                   </span>
                 </span>
-                <span className="min-w-0 hyphens-auto [overflow-wrap:anywhere]">{s}</span>
+                <span className="chip-text min-w-0 [overflow-wrap:anywhere]">{s}</span>
               </label>
             );
           })}
@@ -381,7 +381,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
 
       {/* 3. Forma de atención */}
       <fieldset className="mt-10">
-        <legend className="w-full">
+        <legend className="block w-full p-0">
           <StepTitle n={3}>{t.step3}</StepTitle>
         </legend>
         <div className="grid gap-2 sm:grid-cols-3 sm:gap-2.5">
@@ -433,7 +433,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
               )}
             </div>
             <fieldset className="mt-5" aria-describedby={errors.slot ? id('slot-error') : undefined}>
-              <legend className={labelCls}>
+              <legend className={labelCls.replace('mb-2', 'pb-2')}>
                 {t.slot} <span aria-hidden="true" className="text-gold-ink">*</span>
               </legend>
               <div className="grid grid-cols-[repeat(auto-fit,minmax(7.5rem,1fr))] gap-2">
@@ -530,7 +530,7 @@ export default function ContactFormIsland({ services, lang, t, privacyHref, what
           type="submit"
           disabled={status === 'sending'}
           aria-busy={status === 'sending'}
-          className="btn btn-primary group/send w-full sm:w-auto sm:min-w-[14rem] gap-3 py-0 pl-7 pr-2 disabled:cursor-wait disabled:opacity-80"
+          className="btn btn-primary group/send w-full sm:w-auto sm:min-w-[14rem] gap-3 py-0 pl-5 pr-2 min-[360px]:pl-7 disabled:cursor-wait disabled:opacity-80"
         >
           {status === 'sending' ? (
             <>

@@ -84,7 +84,7 @@ const badge = `${t.valuesLabel} · ${site.name} · `.toUpperCase();
   .mv-sea { fill: var(--color-navy-900); }
   .mv-rays { transform-origin: 280px 172px; }
 
-  /* Valores: el renglón se llena de dorado con el cursor o al pasar por el centro en celular */
+  /* Valores: el renglón se llena de dorado solo con el cursor; en celular se queda quieto */
   .value-row > * { transition: color 0.45s, border-color 0.45s, transform 0.6s var(--ease-editorial); }
   .value-fill { transform: scaleX(0); transform-origin: right; }
   @media (hover: hover) {
@@ -93,14 +93,6 @@ const badge = `${t.valuesLabel} · ${site.name} · `.toUpperCase();
     .value-row:hover .value-icon { border-color: rgb(18 18 20 / 0.4); transform: translateX(0.75rem) rotate(-10deg); }
     .value-row:hover .value-name { transform: translateX(0.75rem); }
     .value-row:hover .value-idx { transform: translateX(-0.9rem); }
-  }
-  /* Táctil: sin bloque de color. Al pasar por el centro se enciende el icono y se dibuja una línea dorada. */
-  @media (hover: none) {
-    .value-fill { top: auto; height: 2px; transform-origin: left; transition: transform 0.9s var(--ease-editorial); }
-    .value-row.is-near .value-fill { transform: none; }
-    .value-icon { transition: background-color 0.45s, color 0.45s, border-color 0.45s, transform 0.6s cubic-bezier(0.34, 1.56, 0.64, 1); }
-    .value-row.is-near .value-icon { border-color: var(--color-gold); background: var(--color-gold); color: #121214; }
-    .value-row.is-near :is(.value-name, .value-idx) { color: var(--color-gold-ink); }
   }
 
   @media (prefers-reduced-motion: no-preference) {
