@@ -4,6 +4,7 @@ import '@fontsource-variable/playfair-display';
 import '@/styles/global.css';
 import manropeWoff2 from '@fontsource-variable/manrope/files/manrope-latin-wght-normal.woff2?url';
 import playfairWoff2 from '@fontsource-variable/playfair-display/files/playfair-display-latin-wght-normal.woff2?url';
+import Analytics from '@vercel/analytics/astro';
 import SEO from '@/components/SEO.astro';
 import Header from '@/components/Header.astro';
 import Footer from '@/components/Footer.astro';
@@ -77,6 +78,7 @@ const t = useT(Astro.currentLocale);
     <A11yPanel />
     <ChatAssistant />
     <AppShell />
+    <Analytics />
     <script>
       import '@/lib/reveal';
     </script>
