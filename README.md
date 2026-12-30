@@ -72,7 +72,7 @@ Fotografía: `src/config/media.ts` (instrucciones dentro). Logotipo: `src/config
 ## Pendiente de confirmar con el cliente
 
 1. **Ubicación exacta.** Google Maps reconoce «C. Río Tesechoacan 51, Cuauhtémoc, 91069 Xalapa-Enríquez» y coloca su pin (se usa en el mapa y los botones). El cliente debe confirmar que el pin de Google está en la puerta correcta; si no, copiar las coordenadas exactas en `site.geo.pin` con `verified: true`.
-2. **Teléfono y WhatsApp** 228 212 3906: confirmado (dic. 2026).
+2. **Teléfono y WhatsApp** 228 104 9913: confirmado (dic. 2026).
 3. **Correo** vargasrubin@acoconsultores.com: verificar que el buzón ya exista y reciba mensajes.
 4. **Servicios** propuestos (7 áreas).
 5. **Metodología**, **sectores**, **misión, visión y valores**.

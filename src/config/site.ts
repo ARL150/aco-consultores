@@ -72,12 +72,12 @@ export const site = {
 
   contact: {
     /** Teléfono de contacto. Formato E.164 sin «+». */
-    phone: { value: '522282123906', display: '228 212 3906', confirmed: true },
+    phone: { value: '522281049913', display: '228 104 9913', confirmed: true },
     /** Correo de contacto. */
     email: { value: 'vargasrubin@acoconsultores.com', confirmed: true } satisfies ConfirmableValue,
-    /** WhatsApp del despacho: 228 212 3906 (el mismo número del teléfono). Formato internacional sin «+». */
+    /** WhatsApp del despacho: 228 104 9913 (el mismo número del teléfono). Formato internacional sin «+». */
     whatsapp: {
-      number: '522282123906',
+      number: '522281049913',
       confirmed: true,
       // El mensaje predeterminado está en src/i18n/ui.ts (whatsapp.message), en ambos idiomas.
     },
